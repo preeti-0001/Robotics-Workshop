@@ -1,0 +1,22 @@
+import serial
+import time
+
+ser = serial.Serial('COM5', 115200)
+
+time.sleep(2)
+
+ser.write(b'F')  # Forward
+time.sleep(2)
+
+ser.write(b'B')  # Backward
+time.sleep(2)
+
+ser.write(b'L')  # Left
+time.sleep(2)
+
+ser.write(b'R')  # Right
+time.sleep(2)
+
+ser.write(b'S')  # Stop
+
+ser.close()

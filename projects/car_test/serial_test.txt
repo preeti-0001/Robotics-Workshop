@@ -1,0 +1,119 @@
+#define ENA D5
+#define IN1 D6
+#define IN2 D7
+
+#define ENB D1
+#define IN3 D2
+#define IN4 D3
+
+int pwmValue = 400;
+
+unsigned long lastCommandTime = 0;
+const unsigned long timeout = 500; // 500 milliseconds
+
+void stopRobot() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+void moveForward() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  analogWrite(ENA, pwmValue);
+  analogWrite(ENB, pwmValue);
+}
+
+void moveBackward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  analogWrite(ENA, pwmValue);
+  analogWrite(ENB, pwmValue);
+}
+
+void turnLeft() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  analogWrite(ENA, pwmValue);
+  analogWrite(ENB, pwmValue);
+}
+
+void turnRight() {
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
+  analogWrite(ENA, pwmValue);
+  analogWrite(ENB, pwmValue);
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  analogWriteRange(1023);
+
+  stopRobot();
+  lastCommandTime = millis();
+}
+
+void loop() {
+
+  // Read commands from Python
+  while (Serial.available() > 0) {
+    char command = Serial.read();
+
+    switch (command) {
+      case 'F':
+        moveForward();
+        lastCommandTime = millis();
+        break;
+
+      case 'B':
+        moveBackward();
+        lastCommandTime = millis();
+        break;
+
+      case 'L':
+        turnLeft();
+        lastCommandTime = millis();
+        break;
+
+      case 'R':
+        turnRight();
+        lastCommandTime = millis();
+        break;
+
+      case 'S':
+        stopRobot();
+        lastCommandTime = millis();
+        break;
+    }
+  }
+
+  // Stop if no valid command is received within 500 ms
+  if (millis() - lastCommandTime > timeout) {
+    stopRobot();
+  }
+}

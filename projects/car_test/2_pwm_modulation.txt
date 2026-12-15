@@ -1,0 +1,40 @@
+// NodeMCU ESP8266 + L298N
+
+#define ENA D5
+#define IN1 D6
+#define IN2 D7
+
+#define ENB D1
+#define IN3 D2
+#define IN4 D3
+
+// Change this value: 0 to 255
+int pwmValue = 128;
+
+void setup() {
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+
+  pinMode(ENB, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  // Set PWM range to 0-255
+  analogWriteRange(255);
+
+  // Set both motors to forward direction
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+
+  // Apply PWM speed
+  analogWrite(ENA, pwmValue);
+  analogWrite(ENB, pwmValue);
+}
+
+void loop() {
+  // No repeated operation required
+}
