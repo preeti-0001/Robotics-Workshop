@@ -1,0 +1,314 @@
+
+<section id="microros">
+<h2><span class="num">11</span>micro-ROS: make ROSBot a ROS 2 robot</h2>
+<p class="kicker">A microcontroller can't run full ROS 2, but it can run <b>micro-ROS</b>, a slimmed-down ROS 2 client. A small program on the laptop called the <b>agent</b> relays its messages into the normal ROS 2 world. To every other node, the ESP32 looks like an ordinary ROS node called <code>/rosbot</code>.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 960 270" role="img" aria-label="micro-ROS architecture: ESP32 client to agent over WiFi, agent into DDS where ROS 2 nodes live">
+  <defs><marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <g font-size="13">
+  <rect x="20" y="20" width="270" height="230" rx="12" fill="#111827"/>
+  <text x="155" y="46" fill="#fff" font-weight="800" text-anchor="middle" font-size="15">ESP32 (ROSBot)</text>
+  <rect x="40" y="60" width="230" height="38" rx="6" fill="#1d4ed8"/><text x="155" y="84" fill="#fff" text-anchor="middle">your code: callbacks, motors</text>
+  <rect x="40" y="104" width="230" height="38" rx="6" fill="#2563eb"/><text x="155" y="128" fill="#fff" text-anchor="middle">rclc (ROS 2 C API)</text>
+  <rect x="40" y="148" width="230" height="38" rx="6" fill="#3b82f6"/><text x="155" y="172" fill="#fff" text-anchor="middle">Micro XRCE-DDS client</text>
+  <rect x="40" y="192" width="230" height="38" rx="6" fill="#60a5fa"/><text x="155" y="216" fill="#0f172a" text-anchor="middle">WiFi (UDP)</text>
+  <path d="M292 211 H 388" stroke="#334155" stroke-width="3" marker-end="url(#arM)" marker-start="url(#arM)"/>
+  <text x="340" y="200" text-anchor="middle" font-weight="700">UDP :8888</text>
+  <rect x="390" y="150" width="190" height="100" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+  <text x="485" y="185" text-anchor="middle" font-weight="800">micro-ROS agent</text>
+  <text x="485" y="205" text-anchor="middle" font-size="12" fill="#4338ca">(Docker on the laptop)</text>
+  <text x="485" y="225" text-anchor="middle" font-size="12" fill="#4338ca">translates XRCE ↔ DDS</text>
+  <path d="M580 200 H 640" stroke="#334155" stroke-width="3" marker-end="url(#arM)" marker-start="url(#arM)"/>
+  <rect x="640" y="20" width="300" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="790" y="46" text-anchor="middle" font-weight="800" font-size="15">ROS 2 (DDS network)</text>
+  <path d="M665 200 H 915" stroke="#94a3b8" stroke-width="6"/>
+  <g text-anchor="middle" font-size="12">
+  <ellipse cx="720" cy="100" rx="60" ry="24" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="720" y="104">teleop</text>
+  <ellipse cx="860" cy="100" rx="66" ry="24" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="860" y="104">ball_tracker</text>
+  <ellipse cx="720" cy="150" rx="60" ry="22" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="720" y="154">wanderer</text>
+  <ellipse cx="860" cy="150" rx="66" ry="22" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="860" y="154">rqt / ros2 CLI</text>
+  </g>
+  <path d="M720 124 V 196 M860 124 V196" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="790" y="232" text-anchor="middle" font-size="12" fill="#475569">every node sees /rosbot like any other node</text>
+  </g>
+</svg>
+<figcaption>The agent is the bridge. Start it before the robot, and keep it running.</figcaption>
+</figure>
+
+<h3>What ROSBot exposes to ROS 2</h3>
+<div class="tablewrap"><table>
+<tr><th>Topic</th><th>Direction</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>/cmd_vel</code></td><td>→ robot</td><td><code>geometry_msgs/msg/Twist</code></td><td>linear.x (m/s) and angular.z (rad/s). The robot stops if nothing arrives for 0.5 s, and refuses to go forward if an obstacle is &lt; 15 cm away.</td></tr>
+<tr><td><code>/servo_angle</code></td><td>→ robot</td><td><code>std_msgs/msg/Int32</code></td><td>Ultrasonic head angle, 0–180 (90 = ahead)</td></tr>
+<tr><td><code>/distance</code></td><td>robot →</td><td><code>std_msgs/msg/Float32</code></td><td>cm, 10 Hz, −1 = no echo</td></tr>
+<tr><td><code>/yaw</code></td><td>robot →</td><td><code>std_msgs/msg/Float32</code></td><td>Heading in degrees from the gyro (−180…180)</td></tr>
+<tr><td><code>/left_ticks</code>, <code>/right_ticks</code></td><td>robot →</td><td><code>std_msgs/msg/Int32</code></td><td>Encoder counts (if encoder sensors are fitted)</td></tr>
+</table></div>
+
+<h3>Differential drive: from a Twist to two wheels</h3>
+<div class="grid g2">
+<figure class="figure" style="margin:0">
+<svg viewBox="0 0 420 260" role="img" aria-label="Differential drive kinematics">
+  <defs><marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+  <g font-size="13">
+  <rect x="140" y="60" width="140" height="150" rx="24" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <rect x="112" y="105" width="22" height="60" rx="5" fill="#1f2937"/><rect x="286" y="105" width="22" height="60" rx="5" fill="#1f2937"/>
+  <path d="M210 135 V 40" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arK)"/><text x="210" y="22" fill="#dc2626" font-weight="800" text-anchor="middle">v (linear.x)</text>
+  <path d="M250 190 A 50 50 0 0 1 170 190" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arK)"/><text x="210" y="240" fill="#7c3aed" font-weight="800" text-anchor="middle">ω (angular.z, + = left)</text>
+  <path d="M123 92 V 60" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arK)"/><text x="123" y="52" text-anchor="middle">v_L</text>
+  <path d="M297 92 V 50" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arK)"/><text x="297" y="42" text-anchor="middle">v_R</text>
+  <path d="M123 178 H 297" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/><text x="210" y="173" text-anchor="middle" fill="#475569">L = track width</text>
+  </g>
+</svg>
+</figure>
+<div class="card">
+<p>The firmware does this maths in <code>applyDrive()</code>:</p>
+<pre class="sh" data-lang="cpp"><code>v_left  = v - w * L / 2;
+v_right = v + w * L / 2;
+pwm     = speed / MAX_SPEED * MAX_PWM;</code></pre>
+<p>Example: v = 0.2 m/s, ω = 1 rad/s, L = 0.13 m → left 0.135, right 0.265 m/s. The right wheel is faster, so the robot curves <b>left</b>.</p>
+<p><b>Calibrate MAX_SPEED:</b> send <code>linear.x = 0.2</code> for 5 s and measure how far it went. If it actually went 0.3 m/s, multiply <code>MAX_SPEED</code> by 0.3/0.2.</p>
+</div>
+</div>
+
+<h3>Step by step</h3>
+<ol class="steps">
+<li><b>Install the library.</b> Download the <code>micro_ros_arduino</code> release whose name ends in <b>-jazzy</b> (or your distro) from <a href="https://github.com/micro-ROS/micro_ros_arduino/releases" target="_blank" rel="noopener">github.com/micro-ROS/micro_ros_arduino/releases</a>. In Arduino IDE: <i>Sketch → Include Library → Add .ZIP Library…</i>. Make sure the <b>esp32</b> boards package is version <b>2.0.x</b> (2.0.17 recommended).</li>
+<li><b>Pick a network.</b> The ESP32 only does <b>2.4 GHz</b> WiFi. Campus and enterprise networks often block device-to-device traffic or need a login page, so use a <b>phone hotspot</b> or a small router, and connect the laptop to the same network.</li>
+<li><b>Find the laptop's IP:</b> <code>hostname -I</code> (e.g. 192.168.43.25). Put it, the SSID and the password into sketch 10.</li>
+<li><b>Start the agent</b> on the laptop and leave it running:
+<pre class="sh" data-lang="bash"><code>sudo docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888 -v6</code></pre></li>
+<li><b>Flash sketch 10</b> with the robot lifted, then press <kbd>EN</kbd>. The blue LED blinks while it searches for the agent and stays solid once connected. The agent terminal prints <i>session established</i>.</li>
+<li><b>Check it from ROS 2</b> in a new terminal:
+<pre class="sh" data-lang="bash"><code>ros2 node list                         # → /rosbot
+ros2 topic list                        # → /cmd_vel /distance /yaw /servo_angle ...
+ros2 topic echo /distance              # wave your hand in front of the sensor
+ros2 topic pub --once /servo_angle std_msgs/msg/Int32 "{data: 150}"   # look left</code></pre></li>
+<li><b>Drive it!</b> Put it on the floor:
+<pre class="sh" data-lang="bash"><code>ros2 run teleop_twist_keyboard teleop_twist_keyboard
+#   i = forward   , = back   j / l = turn   k = stop
+#   press  z  a few times first to lower the speed</code></pre></li>
+<li><b>Watch the data:</b> <code>rqt_plot /yaw/data /distance/data</code>, and <code>rqt_graph</code> to see teleop → /cmd_vel → /rosbot.</li>
+<li><b>Hand the brain to ROS 2:</b> stop teleop (two nodes publishing /cmd_vel at once fight each other) and run the wanderer:
+<pre class="sh" data-lang="bash"><code>ros2 run workshop_bot wanderer --ros-args -p speed:=0.15 -p safe_distance:=30.0</code></pre></li>
+</ol>
+
+<!--CODE:10_rosbot_microros/10_rosbot_microros.ino-->
+<!--CODE:ros2_ws/src/workshop_bot/workshop_bot/wanderer.py-->
+
+<div class="callout warn"><p><b>If you restart the agent, press EN on the ESP32</b>, because the firmware doesn't reconnect by itself. (A good stretch goal: use <code>rmw_uros_ping_agent()</code> in <code>loop()</code> to detect a lost agent and re-create the entities. The micro-ROS “reconnection” example shows how.)</p></div>
+</section>
+
+<section id="vision">
+<h2><span class="num">12</span>Orange-ball vision with ROS 2</h2>
+<p class="kicker">Your <code>projects/ball_control/ball_robot.py</code> already finds the orange ball and sends F/B/L/R over serial. Here the same idea becomes a ROS 2 node that publishes <code>/cmd_vel</code>, so it can drive ROSBot over WiFi with no code changes on the robot.</p>
+
+<div class="grid g2">
+<div class="card">
+<h4>Why HSV?</h4>
+<p>In RGB, “orange” changes completely when the light gets dimmer. In <b>HSV</b>, <b>H</b>ue is the colour itself, <b>S</b>aturation is how strong it is, and <b>V</b>alue is the brightness. So “orange” is a narrow slice of H with fairly high S, whatever the lighting.</p>
+<svg viewBox="0 0 400 70" role="img" aria-label="OpenCV hue scale with the orange range highlighted">
+  <defs><linearGradient id="hue" x1="0" x2="1"><stop offset="0" stop-color="#f00"/><stop offset=".17" stop-color="#ff0"/><stop offset=".33" stop-color="#0f0"/><stop offset=".5" stop-color="#0ff"/><stop offset=".67" stop-color="#00f"/><stop offset=".83" stop-color="#f0f"/><stop offset="1" stop-color="#f00"/></linearGradient></defs>
+  <rect x="10" y="10" width="380" height="24" rx="4" fill="url(#hue)"/>
+  <rect x="20.6" y="6" width="42.2" height="32" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  <g font-size="11" fill="#0f172a"><text x="10" y="52">0</text><text x="200" y="52" text-anchor="middle">90</text><text x="390" y="52" text-anchor="end">179</text><text x="42" y="66" text-anchor="middle" font-weight="700">orange ≈ 5–25</text></g>
+</svg>
+</div>
+<div class="card">
+<h4>Two ways to play</h4>
+<p><b>Joystick mode</b> (default): the laptop webcam watches <i>you</i>. Hold the ball high to go forward and low to reverse. Move it left or right to turn, and put it in the centre to stop.</p>
+<p><b>Follow mode</b>: put a camera <i>on</i> the robot (a phone running an IP-webcam app, strapped to the front). ROSBot turns towards the ball, drives up to it, and spins slowly to search when it loses it.</p>
+</div>
+</div>
+
+<pre class="sh" data-lang="bash"><code># 1. find the right colour range under the room's light
+python3 path/to/IIT_Robotics_Workshop/course/code/tools/hsv_tuner.py
+
+# 2. joystick mode with the laptop webcam
+ros2 run workshop_bot ball_tracker --ros-args -p mode:=joystick -p camera:=0
+
+# 3. follow mode with a phone camera on the robot
+ros2 run workshop_bot ball_tracker --ros-args -p mode:=follow \
+     -p camera:=http://PHONE_IP:8080/video -p target_radius:=70.0
+
+# or with the launch file
+ros2 launch workshop_bot ball_game.launch.py mode:=joystick</code></pre>
+
+<!--CODE:ros2_ws/src/workshop_bot/workshop_bot/ball_tracker.py-->
+<details class="code"><summary>Launch file and HSV tuner</summary>
+<!--CODE:ros2_ws/src/workshop_bot/launch/ball_game.launch.py-->
+<!--CODE:tools/hsv_tuner.py-->
+</details>
+<div class="callout tip"><p><b>Use apt's OpenCV inside ROS 2</b> (<code>python3-opencv</code>, already installed). Installing <code>opencv-python</code> with pip into the system Python can pull in a NumPy version that breaks ROS 2's own packages.</p></div>
+</section>
+
+<section id="challenges">
+<h2><span class="num">13</span>Demo-day challenges</h2>
+<div class="grid g2">
+<div class="card"><h4>1 · LineBot time trial</h4><p>Fastest clean lap of the track. Leaving the line costs a +5 s penalty, and you get three attempts. A thick black bar marks the finish (the robot stops itself).</p><p><b>Shows:</b> PD tuning, sensor placement.</p></div>
+<div class="card"><h4>2 · Gesture slalom</h4><p>Drive LineBot with the gesture remote around 5 cones and back. Each touched cone costs +3 s. Bonus: press FLASH to hand over to line-following for the last straight.</p><p><b>Shows:</b> ESP-NOW, IMU tilt, mode switching.</p></div>
+<div class="card"><h4>3 · ROSBot ball rally</h4><p>Using only the orange ball (joystick mode), guide ROSBot through a gate, around a box and into a parking square. The firmware's 15 cm obstacle stop must never be triggered.</p><p><b>Shows:</b> OpenCV, ROS 2 topics, micro-ROS.</p></div>
+<div class="card"><h4>4 · Autonomous explorer</h4><p>ROSBot runs the wanderer node in a box “arena” for 2 minutes. Each wall touch costs a point. Show <code>rqt_graph</code> and a live <code>rqt_plot</code> of /distance while it runs.</p><p><b>Shows:</b> closed-loop autonomy in ROS 2.</p></div>
+</div>
+<div class="callout note"><p><b>Stretch goals for fast teams:</b> turn exactly 90° using <code>/yaw</code> in a Python node • publish odometry (x, y, θ) from the encoder ticks • scan with the servo and build a polar “radar” plot in Python • make LineBot report its mode to ROS 2 through the NodeMCU • add a reconnect loop to the micro-ROS firmware.</p></div>
+</section>
+
+<section id="troubleshooting">
+<h2><span class="num">14</span>Troubleshooting</h2>
+<div class="tablewrap"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>No COM / tty port appears</td><td>Charge-only USB cable, or missing driver</td><td>Try another cable. Install the CH340 or CP210x driver. Linux: join the <code>dialout</code> group.</td></tr>
+<tr><td>UNO: <i>avrdude: not in sync</i> / no port</td><td>Wrong port, CH340 driver missing, or something on D0/D1</td><td>Install the CH340 driver, pick the right port, unplug wires from D0/D1 while uploading</td></tr>
+<tr><td>Robot dead though cells are charged</td><td>BMS tripped or never activated</td><td>Check all 4 BMS cell wires; briefly connect the charger to wake it; measure P+ to P−</td></tr>
+<tr><td>Random resets, sparks, a hot battery on LineBot</td><td>A board or wire touching the metal chassis</td><td>Switch off at once. Insulate with standoffs and tape.</td></tr>
+<tr><td>ESP32 upload stuck at “Connecting…”</td><td>Auto-reset not working</td><td>Hold <kbd>BOOT</kbd> until uploading starts. Disconnect anything on GPIO0/2/12.</td></tr>
+<tr><td>Motors don't move, LEDs on</td><td>ENA/ENB jumpers still in, or no common GND</td><td>Remove the jumpers, wire ENA/ENB to PWM pins, connect all GNDs</td></tr>
+<tr><td>Motors move only at full speed</td><td>ENA/ENB jumpers still fitted</td><td>Remove them</td></tr>
+<tr><td>One wheel runs backwards</td><td>Motor wires reversed</td><td>Swap that motor's two wires at OUT1/2 or OUT3/4</td></tr>
+<tr><td>Robot drives in a curve at equal PWM</td><td>Motors are never identical</td><td>Normal. Use feedback (line, yaw, encoders) or trim one side's PWM.</td></tr>
+<tr><td>ESP32 resets when motors or the servo start</td><td>Voltage dip (brown-out)</td><td>Fully charged battery, 470 µF capacitor on the 5 V rail, 100 nF on the motors, shorter power wires</td></tr>
+<tr><td>Nothing powers on from the battery</td><td>Battery flat, switch wired wrong, 5V-EN jumper missing</td><td>Measure the pack (&gt; 9 V) and check the L298N 5V terminal (≈ 5 V)</td></tr>
+<tr><td>IR sensor LED always on or always off</td><td>Threshold or height wrong</td><td>Turn the pot slowly over black and white. Height 3–10 mm. Avoid sunlight.</td></tr>
+<tr><td>LineBot spins in circles</td><td><code>LINE_IS_HIGH</code> inverted, or left/right sensors swapped</td><td>Re-run sketch 01 and check A0 = left</td></tr>
+<tr><td>Distance always −1 or 0</td><td>ECHO not connected, divider wrong, sensor on 3.3 V</td><td>HC-SR04 VCC = 5 V. Check the divider output (~3.3 V pulses).</td></tr>
+<tr><td>IMU: WHO_AM_I = 0xFF or 0x00</td><td>SDA/SCL swapped, or no power</td><td>SDA → 21, SCL → 22, VCC → 3V3</td></tr>
+<tr><td>Yaw slowly creeps</td><td>Gyro drift</td><td>Normal. Keep still during startup calibration, and reset yaw at the start of each task.</td></tr>
+<tr><td>micro-ROS LED keeps blinking</td><td>Agent unreachable</td><td>Same 2.4 GHz network? Correct laptop IP? Agent running? Is the firewall blocking UDP 8888? Is the VM on bridged networking?</td></tr>
+<tr><td><code>ros2 node list</code> doesn't show /rosbot</td><td>Agent restarted, or different ROS_DOMAIN_ID</td><td>Press EN on the ESP32. Leave <code>ROS_DOMAIN_ID</code> unset (0).</td></tr>
+<tr><td>micro-ROS sketch won't compile</td><td>esp32 package 3.x, or wrong library version</td><td>Boards Manager → esp32 2.0.17. Use the micro_ros_arduino release matching your distro.</td></tr>
+<tr><td>Robot moves for 0.5 s, then stops</td><td>Commands not repeated</td><td>That's the safety timeout. Publish continuously (teleop and the nodes do, <code>--once</code> doesn't).</td></tr>
+<tr><td>Ball tracker sees “orange” everywhere</td><td>HSV range too wide (skin and wood are orange-ish)</td><td>Raise S low and V low using <code>hsv_tuner.py</code></td></tr>
+</table></div>
+</section>
+
+<section id="quiz">
+<h2><span class="num">15</span>Check your understanding</h2>
+<details class="q"><summary>1. Why can't you connect the HC-SR04 Echo pin straight to the ESP32?</summary><p>Echo outputs 5 V, and ESP32 inputs are only rated for 3.3 V. A 1 kΩ/2 kΩ divider scales 5 V to 3.33 V.</p></details>
+<details class="q"><summary>2. What does analogWrite(5, 64) do to a motor through the L298N?</summary><p>It sets ENA to a 25 % duty-cycle PWM signal, so the motor gets about a quarter of the available voltage on average and runs slowly (it may not move at all if 25 % is below its starting threshold).</p></details>
+<details class="q"><summary>3. Why must every GND be connected together?</summary><p>Voltages are measured relative to a reference. If two boards don't share GND, a HIGH from one has no defined meaning for the other, and signals become random or don't work.</p></details>
+<details class="q"><summary>4. In the PD line follower, what does the D term do?</summary><p>It reacts to how fast the error is changing and opposes sudden changes, which damps the wobble that a P-only controller has at higher speeds.</p></details>
+<details class="q"><summary>5. A Twist has linear.x = 0 and angular.z = −1.0. What does ROSBot do?</summary><p>It spins on the spot clockwise (to the right) at about 1 rad/s. The left wheel goes forward and the right goes backward.</p></details>
+<details class="q"><summary>6. Name the difference between a topic and a service.</summary><p>A topic is a continuous one-way stream (publish/subscribe, many-to-many). A service is a one-off request with a response, like calling a function on another node.</p></details>
+<details class="q"><summary>7. Why does ROSBot need a micro-ROS agent but the laptop nodes don't?</summary><p>Full ROS 2 (DDS) is too heavy for a microcontroller. micro-ROS uses the lightweight XRCE-DDS protocol, and the agent translates between it and normal DDS.</p></details>
+<details class="q"><summary>8. Encoder disc with 20 slots, 65 mm wheel: how far is 100 ticks?</summary><p>100 × π × 0.065 / 20 ≈ 1.02 m.</p></details>
+<details class="q"><summary>9. Why does the yaw value drift but pitch and roll don't?</summary><p>Yaw comes from integrating the gyro, so any small offset adds up over time. Pitch and roll come from the direction of gravity measured by the accelerometer, which is an absolute reference. Yaw has no gravity reference.</p></details>
+<details class="q"><summary>10. What two safety features stop ROSBot from driving into a wall when the laptop crashes?</summary><p>(1) The command timeout: no /cmd_vel for 0.5 s → motors stop. (2) The firmware refuses forward motion when /distance &lt; 15 cm.</p></details>
+</section>
+
+<section id="glossary">
+<h2><span class="num">16</span>Glossary and further reading</h2>
+<div class="grid g2">
+<div class="card"><dl class="gl">
+<dt><b>Agent</b></dt><dd>Laptop program bridging micro-ROS devices into ROS 2</dd>
+<dt><b>Duty cycle</b></dt><dd>% of time a PWM signal is HIGH</dd>
+<dt><b>ESP-NOW</b></dt><dd>Direct radio messaging between ESP boards, no router needed</dd>
+<dt><b>H-bridge</b></dt><dd>Four switches that drive a motor in either direction</dd>
+<dt><b>I²C</b></dt><dd>Two-wire sensor bus (SDA data, SCL clock)</dd>
+<dt><b>Interrupt</b></dt><dd>Hardware event that immediately runs a small function</dd>
+<dt><b>Odometry</b></dt><dd>Estimating position from wheel rotation</dd>
+</dl></div>
+<div class="card"><dl class="gl">
+<dt><b>PD / PID</b></dt><dd>Feedback controller using the error (P), its change (D) and its sum (I)</dd>
+<dt><b>Regulator</b></dt><dd>Chip that makes a steady lower voltage (78M05 → 5 V)</dd>
+<dt><b>Twist</b></dt><dd>ROS message for velocity: linear and angular, 3 axes each</dd>
+<dt><b>Voltage divider</b></dt><dd>Two resistors that scale a voltage down</dd>
+<dt><b>Yaw / pitch / roll</b></dt><dd>Rotation about the vertical / sideways / forward axis</dd>
+<dt><b>XRCE-DDS</b></dt><dd>Lightweight DDS protocol for microcontrollers</dd>
+<dt><b>colcon</b></dt><dd>The tool that builds ROS 2 workspaces</dd>
+</dl></div>
+</div>
+<h3>Links</h3>
+<ul>
+<li>ROS 2 Jazzy documentation and tutorials: <a href="https://docs.ros.org/en/jazzy/" target="_blank" rel="noopener">docs.ros.org/en/jazzy</a> (do the “Beginner: CLI tools” and “Beginner: Client libraries” tutorials)</li>
+<li>micro-ROS: <a href="https://micro.ros.org/" target="_blank" rel="noopener">micro.ros.org</a> · Arduino library: <a href="https://github.com/micro-ROS/micro_ros_arduino" target="_blank" rel="noopener">github.com/micro-ROS/micro_ros_arduino</a></li>
+<li>Arduino language reference: <a href="https://docs.arduino.cc/language-reference/" target="_blank" rel="noopener">docs.arduino.cc/language-reference</a></li>
+<li>ESP32 Arduino core: <a href="https://docs.espressif.com/projects/arduino-esp32/" target="_blank" rel="noopener">docs.espressif.com/projects/arduino-esp32</a></li>
+<li>OpenCV colour thresholding: <a href="https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html" target="_blank" rel="noopener">docs.opencv.org: Changing colourspaces</a></li>
+<li>Next steps after this course: <b>Nav2</b> (autonomous navigation), <b>TF2</b> (coordinate frames), <b>Gazebo</b> (simulation), and adding a <b>LiDAR</b>.</li>
+</ul>
+<p class="kicker" style="margin-top:30px">Edit the sketches in <code>course/code/</code>, then rebuild this page with <code>python course/build.py</code>.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function () {
+  // ---------- syntax highlighting (tiny, no dependencies) ----------
+  var KW = {
+    cpp: 'void|int|long|float|double|bool|char|const|unsigned|uint8_t|uint16_t|uint32_t|int16_t|int32_t|int64_t|size_t|volatile|static|struct|typedef|enum|return|if|else|for|while|switch|case|break|default|true|false|HIGH|LOW|INPUT|OUTPUT|INPUT_PULLUP|NULL|sizeof|auto|IRAM_ATTR',
+    python: 'import|from|as|def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|try|except|finally|with|lambda|pass|self|super',
+    bash: 'sudo|cd|mkdir|cp|echo|export|source|ros2|colcon|docker|apt|curl|python3'
+  };
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function highlight(el, lang) {
+    var src = el.textContent, re;
+    if (lang === 'cpp') {
+      re = new RegExp('(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|("(?:[^"\\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\\n]|\\\\.)\')|(#\\s*[a-z]+)|\\b(' + KW.cpp + ')\\b|\\b(\\d+(?:\\.\\d+)?(?:UL|L|f)?)\\b|\\b([A-Za-z_]\\w*)(?=\\s*\\()', 'g');
+    } else if (lang === 'python') {
+      re = new RegExp('(#[^\\n]*)|("""[\\s\\S]*?"""|f?"(?:[^"\\\\\\n]|\\\\.)*"|f?\'(?:[^\'\\\\\\n]|\\\\.)*\')|(@\\w+)|\\b(' + KW.python + ')\\b|\\b(\\d+(?:\\.\\d+)?)\\b|\\b([A-Za-z_]\\w*)(?=\\s*\\()', 'g');
+    } else if (lang === 'bash') {
+      re = new RegExp('((?:^|\\s)#[^\\n]*)|("(?:[^"\\\\]|\\\\.)*"|\'[^\']*\')|(\\$\\{?\\w+\\}?)|\\b(' + KW.bash + ')\\b', 'gm');
+    } else { return; }
+    var out = '', last = 0, m;
+    while ((m = re.exec(src)) !== null) {
+      if (m[0] === '') { re.lastIndex++; continue; }
+      out += esc(src.slice(last, m.index));
+      var cls = m[1] ? 'tok-c' : m[2] ? 'tok-s' : m[3] ? 'tok-p' : m[4] ? 'tok-k' : m[5] ? 'tok-n' : 'tok-f';
+      out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    el.innerHTML = out + esc(src.slice(last));
+  }
+  document.querySelectorAll('.codeblock').forEach(function (b) { highlight(b.querySelector('code'), b.dataset.lang); });
+  document.querySelectorAll('pre[data-lang] > code').forEach(function (c) { highlight(c, c.parentElement.dataset.lang); });
+
+  // ---------- copy buttons ----------
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.codeblock').querySelector('code').textContent;
+      var done = function () { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done); }
+      else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+    });
+  });
+
+  // ---------- checklists (saved in this browser) ----------
+  var KEY = 'robot-course-checks-v1', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var boxes = document.querySelectorAll('.checks input[type=checkbox]');
+  function progress() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    document.getElementById('progress-text').textContent = n + ' / ' + boxes.length;
+    document.getElementById('progress-bar').style.width = (boxes.length ? 100 * n / boxes.length : 0) + '%';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      progress();
+    });
+  });
+  progress();
+
+  // ---------- highlight the current section in the sidebar ----------
+  var links = {};
+  document.querySelectorAll('nav.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.filter.call(document.querySelectorAll('section[id], header[id], article[id]'), function (s) { return links[s.id]; });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    targets.forEach(function (t) { obs.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>

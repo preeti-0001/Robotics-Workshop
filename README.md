@@ -6,6 +6,10 @@ This repository contains projects involving computer vision, gesture recognition
 
 Whether you're exploring robotics for the first time or experimenting with hardware and software integration, this repository provides a practical starting point.
 
+## 📘 5-Day Workshop Coursework
+
+Open [`course/index.html`](course/index.html) in a browser: a complete 5-day course (ROS 2 basics, Arduino, ESP32, micro-ROS) for building two robots, **LineBot** (Arduino UNO line follower + gesture remote) and **ROSBot** (ESP32 running micro-ROS, ultrasonic, IMU, encoders, orange-ball vision). All sketches and the `workshop_bot` ROS 2 package are in [`course/code/`](course/code/). Photos of the real parts are in [`course/img/`](course/img/); keep that folder next to `index.html`. After editing code, rebuild the page with `python course/build.py`.
+
 ## 📁 Repository Structure
 
 ```text

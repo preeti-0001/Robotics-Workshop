@@ -1,0 +1,128 @@
+
+<section id="ros2">
+<h2><span class="num">10</span>ROS 2 basics</h2>
+<p class="kicker">ROS 2 (Robot Operating System 2) isn't an operating system. It's a framework that lets many small programs on one or more computers share data in a standard way. Nearly every research and industrial robot uses it.</p>
+
+<h3>Why bother?</h3>
+<div class="grid g3">
+<div class="card"><h4>Split the problem</h4><p>Instead of one giant sketch, you write small <b>nodes</b>: one reads the camera, one decides, one drives. Each can be tested, replaced or restarted on its own.</p></div>
+<div class="card"><h4>Standard messages</h4><p>A velocity command is always a <code>geometry_msgs/msg/Twist</code>. Any node that produces one can drive any robot that accepts one. That's why teleop works on ROSBot without changes.</p></div>
+<div class="card"><h4>Tools for free</h4><p>See the whole system (<code>rqt_graph</code>), plot live data (<code>rqt_plot</code>), record and replay (<code>ros2 bag</code>), and visualise in 3D (<code>rviz2</code>).</p></div>
+</div>
+
+<h3>The core concepts</h3>
+<figure class="figure">
+<svg viewBox="0 0 960 330" role="img" aria-label="ROS 2 graph: nodes connected by topics, a service and parameters">
+  <defs><marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <g font-size="14">
+  <ellipse cx="130" cy="90" rx="105" ry="38" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/><text x="130" y="88" text-anchor="middle" font-weight="800">/teleop</text><text x="130" y="106" text-anchor="middle" font-size="12" fill="#4338ca">node</text>
+  <ellipse cx="130" cy="240" rx="105" ry="38" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/><text x="130" y="238" text-anchor="middle" font-weight="800">/ball_tracker</text><text x="130" y="256" text-anchor="middle" font-size="12" fill="#4338ca">node</text>
+  <rect x="330" y="140" width="190" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><text x="425" y="163" text-anchor="middle" font-weight="800">/cmd_vel</text><text x="425" y="181" text-anchor="middle" font-size="11.5" fill="#c2410c">topic · geometry_msgs/Twist</text>
+  <ellipse cx="720" cy="165" rx="115" ry="44" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><text x="720" y="160" text-anchor="middle" font-weight="800">/rosbot</text><text x="720" y="178" text-anchor="middle" font-size="12" fill="#1d4ed8">node (on the ESP32!)</text>
+  <rect x="600" y="262" width="150" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><text x="675" y="289" text-anchor="middle" font-weight="800">/distance</text>
+  <rect x="780" y="262" width="120" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><text x="840" y="289" text-anchor="middle" font-weight="800">/yaw</text>
+  <path d="M220 110 L 328 155" stroke="#334155" stroke-width="2.5" marker-end="url(#arG)"/>
+  <path d="M220 222 L 328 178" stroke="#334155" stroke-width="2.5" marker-end="url(#arG)"/>
+  <path d="M520 165 H 602" stroke="#334155" stroke-width="2.5" marker-end="url(#arG)"/>
+  <path d="M690 208 L 678 260" stroke="#334155" stroke-width="2.5" marker-end="url(#arG)"/>
+  <path d="M760 206 L 820 260" stroke="#334155" stroke-width="2.5" marker-end="url(#arG)"/>
+  <text x="262" y="118" font-size="12" fill="#475569">publishes</text><text x="545" y="155" font-size="12" fill="#475569">subscribes</text>
+  <rect x="620" y="22" width="300" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <text x="635" y="48" font-size="13" font-weight="700">Parameters (settings of a node)</text>
+  <text x="635" y="70" font-size="12" fill="#475569">ball_tracker: mode=joystick, max_linear=0.25</text>
+  <text x="335" y="60" font-size="12.5" fill="#475569">Many publishers → one topic → many subscribers.</text>
+  <text x="335" y="78" font-size="12.5" fill="#475569">Nobody needs to know who is on the other end.</text>
+  </g>
+</svg>
+<figcaption>The ROS graph you'll have on Day 5. Ovals are nodes, boxes are topics. Arrows show who publishes and who subscribes.</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+<tr><th>Concept</th><th>What it is</th><th>In this course</th></tr>
+<tr><td><b>Node</b></td><td>One program with one job</td><td><code>/rosbot</code> (ESP32), <code>/ball_tracker</code>, <code>/wanderer</code>, <code>/teleop_twist_keyboard</code></td></tr>
+<tr><td><b>Topic</b></td><td>A named data stream. Publish/subscribe, one-way, continuous.</td><td><code>/cmd_vel</code>, <code>/distance</code>, <code>/yaw</code></td></tr>
+<tr><td><b>Message</b></td><td>The data type sent on a topic</td><td><code>geometry_msgs/msg/Twist</code>, <code>std_msgs/msg/Float32</code></td></tr>
+<tr><td><b>Service</b></td><td>Request → response, like a function call</td><td>turtlesim's <code>/spawn</code></td></tr>
+<tr><td><b>Action</b></td><td>A long task with feedback that can be cancelled (“drive to X”)</td><td>Used by Nav2 (next step after this course)</td></tr>
+<tr><td><b>Parameter</b></td><td>A setting of a node, changeable at start or run time</td><td><code>speed</code>, <code>safe_distance</code>, <code>hsv_low</code></td></tr>
+<tr><td><b>Package</b></td><td>A folder of nodes, launch files and config that you build</td><td><code>workshop_bot</code></td></tr>
+<tr><td><b>Workspace</b></td><td>A folder of packages, built with <code>colcon</code></td><td><code>~/ros2_ws</code></td></tr>
+<tr><td><b>Launch file</b></td><td>Starts several nodes with their parameters in one command</td><td><code>ball_game.launch.py</code></td></tr>
+<tr><td><b>DDS</b></td><td>The networking layer underneath. Nodes on the same network find each other automatically.</td><td>Why the laptop and robot “just see” each other</td></tr>
+<tr><td><b>QoS</b></td><td>Delivery rules: reliable vs best-effort, queue depth</td><td>Defaults (reliable, depth 10)</td></tr>
+</table></div>
+
+<h3 id="ros2-install">Install ROS 2 Jazzy (Ubuntu 24.04)</h3>
+<p>ROS 2 Jazzy Jalisco is the long-term-support release for Ubuntu 24.04. These are the official Debian-package steps. If anything has changed, follow <a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html" target="_blank" rel="noopener">docs.ros.org → Jazzy → Installation</a>.</p>
+<pre class="sh" data-lang="bash"><code># 1. Locale, tools, and the "universe" repository
+sudo apt update &amp;&amp; sudo apt install -y locales software-properties-common curl
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+sudo add-apt-repository -y universe
+
+# 2. Add the ROS 2 package source
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F\" '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release &amp;&amp; echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+
+# 3. Install ROS 2 + the extras this course uses
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y ros-jazzy-desktop ros-dev-tools \
+                    ros-jazzy-teleop-twist-keyboard python3-opencv docker.io
+
+# 4. Load ROS in every new terminal
+echo "source /opt/ros/jazzy/setup.bash" &gt;&gt; ~/.bashrc
+source ~/.bashrc
+ros2 --help        # if this prints help, you're done</code></pre>
+
+<div class="callout warn">
+<p><b>On a Windows laptop?</b> Best option: dual-boot or a bootable USB with Ubuntu 24.04. A <b>virtual machine</b> works if its network adapter is set to <b>Bridged</b>, because the ESP32 must be able to reach the laptop's IP. <b>WSL2</b> works for learning ROS (turtlesim, talker/listener) and, with <code>networkingMode=mirrored</code> in <code>.wslconfig</code> plus a firewall rule for UDP 8888, also for micro-ROS. It can't easily use the webcam, though, so run the ball tracker on a native Ubuntu machine.</p>
+</div>
+
+<h3>Hands-on 1: turtlesim and the <code>ros2</code> command line</h3>
+<p>Open several terminals. Each one is a different program in the ROS graph.</p>
+<pre class="sh" data-lang="bash"><code># Terminal 1: a simulated robot
+ros2 run turtlesim turtlesim_node
+
+# Terminal 2: drive it with the arrow keys
+ros2 run turtlesim turtle_teleop_key
+
+# Terminal 3: explore!
+ros2 node list                                  # who is running?
+ros2 topic list -t                              # which topics exist, and their types
+ros2 topic echo /turtle1/pose                   # watch live data (Ctrl+C to stop)
+ros2 topic hz /turtle1/pose                     # how often is it published?
+ros2 interface show geometry_msgs/msg/Twist     # what's inside a Twist?
+ros2 topic pub --rate 1 /turtle1/cmd_vel geometry_msgs/msg/Twist \
+     "{linear: {x: 2.0}, angular: {z: 1.8}}"    # publish from the command line
+ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.0, name: 'turtle2'}"
+ros2 param set /turtlesim background_r 150      # change a parameter live
+rqt_graph                                       # SEE the graph</code></pre>
+<div class="callout tip"><p><b>Understand Twist now, because ROSBot uses it tomorrow.</b> <code>linear.x</code> = forward speed in m/s. <code>angular.z</code> = turning speed in rad/s, where <b>positive = turn left</b> (counter-clockwise seen from above). All other fields are 0 for a ground robot.</p></div>
+
+<h3>Hands-on 2: your own workspace and nodes</h3>
+<pre class="sh" data-lang="bash"><code>mkdir -p ~/ros2_ws/src
+cp -r path/to/IIT_Robotics_Workshop/course/code/ros2_ws/src/workshop_bot ~/ros2_ws/src/
+cd ~/ros2_ws
+colcon build --symlink-install      # build every package in src/
+source install/setup.bash            # do this in EVERY new terminal (or add to ~/.bashrc)
+
+ros2 run workshop_bot talker         # terminal 1
+ros2 run workshop_bot listener       # terminal 2</code></pre>
+<p>Here's what a ROS 2 node looks like in Python. Read the comments: the pattern is always <i>create a node → create publishers, subscribers and timers → spin</i>.</p>
+<!--CODE:ros2_ws/src/workshop_bot/workshop_bot/talker.py-->
+<!--CODE:ros2_ws/src/workshop_bot/workshop_bot/listener.py-->
+<details class="code"><summary>How the package is put together (setup.py, package.xml)</summary>
+<p><code>package.xml</code> declares the dependencies. <code>setup.py</code> lists the <b>entry points</b>, which is what makes <code>ros2 run workshop_bot talker</code> work.</p>
+<!--CODE:ros2_ws/src/workshop_bot/package.xml-->
+<!--CODE:ros2_ws/src/workshop_bot/setup.py-->
+<p>To start a brand-new package of your own: <code>ros2 pkg create --build-type ament_python my_pkg --dependencies rclpy std_msgs</code></p>
+</details>
+
+<h3>Exercises</h3>
+<ol>
+<li>Change the talker to publish every 0.1 s. Check with <code>ros2 topic hz /chatter</code>.</li>
+<li>Run two listeners at once. Do both get every message? What does <code>rqt_graph</code> show?</li>
+<li>Write a node that publishes a Twist on <code>/turtle1/cmd_vel</code> that makes the turtle draw a square. (Hint: a timer, a counter, and alternate “forward” and “turn 90°” phases.)</li>
+</ol>
+</section>

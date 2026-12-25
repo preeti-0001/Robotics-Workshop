@@ -1,0 +1,93 @@
+
+<section id="safety">
+<h2><span class="num">3</span>Safety and electronics basics</h2>
+<p class="kicker">Ten minutes here saves a burnt board later.</p>
+
+<div class="callout danger">
+<p><b>Lithium-ion (18650) battery rules</b></p>
+<ul>
+<li><b>Never short the terminals.</b> An 18650 can deliver more than 10 A. A loose wire touching both ends gets red-hot in seconds.</li>
+<li>Check polarity <b>twice</b> before inserting cells. The flat end is <b>−</b>, the button end is <b>+</b>. Match the springs (<b>−</b>) in the holder.</li>
+<li>Charge only with a proper Li-ion charger, and never leave cells charging unattended. Stop using any cell that is dented, swollen or hot.</li>
+<li>Below about 3.2 V per cell (<b>9.6 V for the pack</b>), stop and recharge. Over-discharged cells get damaged. Your EASTAR ICR18650 cells have no built-in protection, so the <a href="#c-bms">3S BMS board</a> must be wired with all four cell wires.</li>
+<li>Switch off or unplug the battery <b>before</b> changing any wiring.</li>
+<li><b>The red LineBot chassis is metal.</b> A bare wire, screw terminal or board underside touching it can short the battery. Mount boards on standoffs or tape, and tape over the battery holder's metal contacts.</li>
+</ul>
+</div>
+
+<div class="grid g2">
+<div class="card"><h4>Bench habits</h4><ul>
+<li>Test motors with the robot <b>lifted</b> (wheels in the air) the first time.</li>
+<li>Use red for +, black for GND, and colours for signals. It makes debugging far easier.</li>
+<li>Touch the L298N heatsink after a run. Too hot to hold means a stalled motor or too much current.</li>
+<li>Never connect USB <b>and</b> battery power to the same 5 V pin unless the wiring guide says so. (In this course it does, and it is safe; see <a href="#power">§6</a>.)</li>
+</ul></div>
+<div class="card"><h4>Before every power-on</h4><ol>
+<li>Are all GNDs connected together?</li>
+<li>Is anything 5 V going into an ESP32/ESP8266 input pin?</li>
+<li>Is the battery + going only to the switch → L298N 12 V?</li>
+<li>Are the motor wires on OUT1–OUT4 only?</li>
+<li>Any bare wire ends that could touch each other or the metal chassis?</li>
+</ol></div>
+</div>
+
+<h3>Electricity in six ideas</h3>
+<div class="grid g3">
+<div class="card"><h4>Voltage (V)</h4><p>The “pressure” that pushes electricity, measured between two points. Battery pack: about 11.1 V. Arduino logic: 5 V. ESP logic: 3.3 V.</p></div>
+<div class="card"><h4>Current (A)</h4><p>How much electricity flows. A TT motor draws about 0.15–0.25 A when running and up to about 1 A when stalled. An LED draws about 0.02 A (20 mA).</p></div>
+<div class="card"><h4>Resistance (Ω)</h4><p>How hard it is for current to flow. <b>Ohm’s law: V = I × R.</b> Example: 5 V across 1 kΩ gives 5 mA.</p></div>
+<div class="card"><h4>Power (W)</h4><p><b>P = V × I.</b> Two motors at 0.25 A from 10 V use about 5 W. Batteries are rated in mAh: 2000 mAh ≈ 2 A for 1 hour.</p></div>
+<div class="card"><h4>Common ground</h4><p>A signal is a voltage <i>relative to GND</i>. If the UNO’s GND and the NodeMCU’s GND aren’t connected, their signals mean nothing to each other. <b>Connect all GNDs.</b></p></div>
+<div class="card"><h4>Digital vs analog</h4><p>Digital pins read or write only HIGH or LOW. Analog inputs read any voltage as a number (UNO: 0–1023). PWM fakes an analog output by switching very fast.</p></div>
+</div>
+
+<h3 id="logic-levels">5 V vs 3.3 V logic: the one rule that saves boards</h3>
+<div class="tablewrap"><table>
+<tr><th>Board</th><th>Logic level</th><th>Inputs tolerate 5 V?</th><th>Power it from</th></tr>
+<tr><td>Arduino UNO</td><td>5 V</td><td>Yes</td><td>5V pin (regulated 5 V) or VIN (7–12 V) or USB</td></tr>
+<tr><td>ESP32 DevKit</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN / 5V pin (5 V) or USB</td></tr>
+<tr><td>ESP8266 NodeMCU</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN (5 V) or USB</td></tr>
+</table></div>
+<p>A 3.3 V output driving a 5 V input (ESP → UNO, ESP → L298N) is fine, because 3.3 V is still read as HIGH. A <b>5 V output into a 3.3 V input</b> (HC-SR04 ECHO → ESP32) slowly damages the ESP. Fix it with a <b>voltage divider</b>:</p>
+
+<figure class="figure">
+<svg viewBox="0 0 760 270" role="img" aria-label="Voltage divider: HC-SR04 ECHO through 1 kilo-ohm to the ESP32 pin, with 2 kilo-ohm from the pin to ground">
+  <g font-family="system-ui, sans-serif">
+  <rect x="20" y="40" width="150" height="70" rx="8" fill="#1e40af"/>
+  <text x="95" y="70" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">HC-SR04</text>
+  <text x="95" y="92" text-anchor="middle" fill="#bfdbfe" font-size="13">ECHO = 5 V pulse</text>
+  <path d="M170 75 H300" stroke="#eab308" stroke-width="4"/>
+  <!-- R1 -->
+  <path d="M300 75 l10 -14 l16 28 l16 -28 l16 28 l16 -28 l16 28 l10 -14" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="350" y="45" text-anchor="middle" font-size="15" font-weight="700">R1 = 1 kΩ</text>
+  <path d="M400 75 H470" stroke="#eab308" stroke-width="4"/>
+  <circle cx="470" cy="75" r="6" fill="#0f172a"/>
+  <path d="M470 75 H600" stroke="#22c55e" stroke-width="4"/>
+  <rect x="600" y="40" width="140" height="70" rx="8" fill="#111827"/>
+  <text x="670" y="70" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">ESP32</text>
+  <text x="670" y="92" text-anchor="middle" fill="#86efac" font-size="13">GPIO18 ≈ 3.3 V</text>
+  <!-- R2 -->
+  <path d="M470 75 V110 l-14 10 l28 16 l-28 16 l28 16 l-28 16 l14 10 V230" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="500" y="170" font-size="15" font-weight="700">R2 = 2 kΩ</text>
+  <text x="500" y="190" font-size="13" fill="#475569">(two of your 1 kΩ in series)</text>
+  <path d="M440 230 H500 M450 240 H490 M462 250 H478" stroke="#0f172a" stroke-width="3"/>
+  <text x="520" y="245" font-size="14">GND</text>
+  <rect x="20" y="150" width="380" height="90" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="40" y="180" font-size="15" font-weight="700" fill="#3730a3">Vout = Vin × R2 / (R1 + R2)</text>
+  <text x="40" y="205" font-size="15" fill="#3730a3">= 5 V × 2k / (1k + 2k) = 3.33 V ✓</text>
+  <text x="40" y="228" font-size="13" fill="#475569">Same trick for any 5 V signal into an ESP board.</text>
+  </g>
+</svg>
+<figcaption>A voltage divider made of two resistors scales the 5 V ECHO pulse down to a safe 3.3 V.</figcaption>
+</figure>
+
+<h3>How to read a pinout</h3>
+<p>Every pin has a <b>name printed on the board</b> (D5, A0, GPIO25, VIN). Code uses those names or numbers. Some pins are special:</p>
+<ul>
+<li><b>PWM pins</b> (UNO: D3, D5, D6, D9, D10, D11, marked with <code>~</code>) can output speed control. On ESP32 almost any output pin can do PWM.</li>
+<li><b>Interrupt pins</b> react instantly to a change (UNO: D2, D3; ESP32: any GPIO). They are used for encoders.</li>
+<li><b>I²C pins</b> (SDA/SCL) are a 2-wire bus for sensors like the IMU: UNO A4/A5 (also the SDA/SCL pins by AREF), ESP32 GPIO21/22, NodeMCU D2/D1.</li>
+<li><b>Input-only pins:</b> ESP32 GPIO34–39 can only read. That is perfect for encoders.</li>
+<li><b>Boot-sensitive pins:</b> ESP32 GPIO0, 2, 12 and 15 affect booting, so avoid using them for inputs that might be HIGH at power-on.</li>
+</ul>
+</section>

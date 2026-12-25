@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Robots in Five Days: ROS 2, Arduino &amp; ESP32 Workshop</title>
+<style>
+:root{
+  --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
+  --accent:#4338ca; --accent-soft:#eef2ff; --orange:#ea580c; --orange-soft:#fff7ed;
+  --green:#15803d; --green-soft:#f0fdf4; --red:#b91c1c; --red-soft:#fef2f2; --amber:#b45309; --amber-soft:#fffbeb;
+  --code:#0b1220; --code-ink:#e2e8f0;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+body{margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg); line-height:1.62; font-size:16.5px}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+svg text{font-family:var(--sans)}
+dl.gl{margin:0} dl.gl dt{margin-top:8px} dl.gl dd{margin:0; color:var(--muted)}
+
+/* ---------- layout ---------- */
+.layout{display:grid; grid-template-columns:280px minmax(0,1fr); min-height:100vh}
+nav.toc{position:sticky; top:0; height:100vh; overflow-y:auto; background:#0f172a; color:#cbd5e1; padding:22px 16px 40px; font-size:14px}
+nav.toc .brand{color:#fff; font-weight:800; font-size:17px; line-height:1.25; margin:0 6px 4px}
+nav.toc .brand small{display:block; color:#94a3b8; font-weight:500; font-size:12.5px; margin-top:4px}
+nav.toc ol{list-style:none; padding:0; margin:18px 0 0}
+nav.toc li a{display:block; color:#cbd5e1; text-decoration:none; padding:6px 10px; border-radius:7px; border-left:3px solid transparent}
+nav.toc li a:hover{background:#1e293b; color:#fff}
+nav.toc li a.active{background:#1e293b; color:#fff; border-left-color:#fb923c}
+nav.toc li.sub a{padding-left:24px; font-size:13px; color:#94a3b8}
+nav.toc .progress{margin:18px 6px 0; font-size:12.5px; color:#94a3b8}
+nav.toc .bar{height:6px; background:#1e293b; border-radius:9px; margin-top:6px; overflow:hidden}
+nav.toc .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#fb923c,#f97316); transition:width .3s}
+main{padding:0 44px 80px; max-width:1060px}
+
+/* ---------- typography ---------- */
+section{padding-top:30px; border-top:1px solid var(--line); margin-top:46px}
+section:first-of-type{border-top:0}
+h1{font-size:42px; line-height:1.1; margin:0 0 14px; letter-spacing:-.02em}
+h2{font-size:30px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em}
+h2 .num{color:var(--orange); font-weight:800; margin-right:10px}
+h3{font-size:21px; margin:34px 0 8px}
+h4{font-size:16.5px; margin:20px 0 6px}
+p{margin:10px 0}
+.lead{font-size:18.5px; color:var(--muted); max-width:760px}
+.kicker{color:var(--soft); font-size:15px; margin:0 0 18px}
+code{font-family:var(--mono); font-size:.9em; background:#eef2f7; padding:1px 6px; border-radius:5px}
+kbd{font-family:var(--mono); font-size:.85em; border:1px solid #cbd5e1; border-bottom-width:2px; padding:0 6px; border-radius:5px; background:#fff}
+ul,ol{padding-left:24px} li{margin:4px 0}
+hr{border:0; border-top:1px solid var(--line); margin:28px 0}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 18px}
+.hero .eyebrow{display:inline-block; background:var(--orange-soft); color:var(--orange); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; padding:5px 12px; border-radius:99px; margin-bottom:16px}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 6px}
+.chip{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; min-width:120px}
+.chip b{display:block; font-size:24px; line-height:1.1}
+.chip span{font-size:13px; color:var(--soft)}
+
+/* ---------- cards, grids, callouts ---------- */
+.grid{display:grid; gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+.card h4{margin-top:0}
+.callout{border-radius:12px; padding:14px 18px 14px 52px; margin:18px 0; position:relative; border:1px solid}
+.callout::before{position:absolute; left:16px; top:13px; font-weight:800; font-size:17px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:14px}
+.callout p:first-child{margin-top:0} .callout p:last-child{margin-bottom:0}
+.tip{background:var(--green-soft); border-color:#bbf7d0} .tip::before{content:"✓"; background:var(--green)}
+.note{background:var(--accent-soft); border-color:#c7d2fe} .note::before{content:"i"; background:var(--accent)}
+.warn{background:var(--amber-soft); border-color:#fde68a} .warn::before{content:"!"; background:var(--amber)}
+.danger{background:var(--red-soft); border-color:#fecaca} .danger::before{content:"⚡"; background:var(--red)}
+.figure{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:20px 0}
+.figure svg{display:block; width:100%; height:auto}
+.figure figcaption, .figcap{font-size:14px; color:var(--soft); margin-top:10px; text-align:center}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; margin:14px 0}
+table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card); border-radius:12px; overflow:hidden; border:1px solid var(--line)}
+th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:#f1f5f9; font-weight:700; font-size:14px}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+
+/* ---------- component cards ---------- */
+.comp{display:grid; grid-template-columns:330px minmax(0,1fr); gap:22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:22px 0}
+.comp .pic{background:linear-gradient(180deg,#f8fafc,#eef2f7); border-radius:12px; padding:10px; display:flex; flex-direction:column; justify-content:center}
+.comp .pic svg{width:100%; height:auto}
+.comp .pic .photo{margin:0 0 10px}
+.photo img{display:block; width:100%; max-height:300px; object-fit:contain; border-radius:10px; background:#e5e7eb}
+.photo figcaption{font-size:12px; color:var(--soft); text-align:center; margin-top:4px}
+.comp .pic .drawlbl{font-size:12px; color:var(--soft); text-align:center; margin-top:2px}
+.photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:16px 0}
+.photos figure{margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px}
+.comp h3{margin:0 0 2px}
+.comp .qty{display:inline-block; background:var(--accent-soft); color:var(--accent); font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:99px; margin-bottom:8px}
+.comp dl{display:grid; grid-template-columns:120px minmax(0,1fr); gap:6px 14px; margin:10px 0 0; font-size:15px}
+.comp dt{font-weight:700; color:var(--muted)} .comp dd{margin:0}
+
+/* ---------- schedule ---------- */
+.day{background:var(--card); border:1px solid var(--line); border-radius:16px; margin:18px 0; overflow:hidden}
+.day header{display:flex; align-items:center; gap:14px; padding:14px 20px; background:linear-gradient(90deg,#0f172a,#312e81); color:#fff}
+.day header .d{font-weight:800; font-size:13px; background:#fb923c; color:#0f172a; border-radius:8px; padding:4px 10px; letter-spacing:.05em}
+.day header h3{margin:0; font-size:19px; color:#fff}
+.day .body{display:grid; grid-template-columns:1fr 1fr; gap:0}
+.day .body > div{padding:14px 20px}
+.day .body > div + div{border-left:1px solid var(--line)}
+.day h4{margin:4px 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--soft)}
+.day .goal{grid-column:1 / -1; background:var(--orange-soft); border-top:1px solid #fed7aa; padding:10px 20px; font-size:15px}
+.checks{list-style:none; padding:0}
+.checks li{display:flex; gap:9px; align-items:flex-start}
+.checks input{margin-top:5px; accent-color:var(--orange); width:16px; height:16px; flex:none}
+.checks label{cursor:pointer}
+
+/* ---------- steps ---------- */
+ol.steps{counter-reset:s; list-style:none; padding-left:0}
+ol.steps > li{counter-increment:s; position:relative; padding-left:44px; margin:12px 0}
+ol.steps > li::before{content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px}
+
+/* ---------- code ---------- */
+.codeblock{margin:16px 0; border-radius:12px; overflow:hidden; background:var(--code); border:1px solid #1e293b}
+.codehead{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 12px; background:#111a2e; border-bottom:1px solid #1e293b; font-size:12.5px}
+.codehead .fname{font-family:var(--mono); color:#93c5fd}
+.codeacts{display:flex; gap:8px; align-items:center}
+.codeacts a{color:#cbd5e1; text-decoration:none; font-size:12px}
+.codeacts a:hover{color:#fff}
+button.copy{font:inherit; font-size:12px; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:6px; padding:3px 10px; cursor:pointer}
+button.copy:hover{background:#334155}
+pre{font-variant-ligatures:none; margin:0; padding:14px 16px; overflow-x:auto; font-family:var(--mono); font-size:13.5px; line-height:1.55; color:var(--code-ink); tab-size:2}
+pre code{background:none; padding:0; font-size:inherit; color:inherit}
+pre.sh{background:var(--code); border-radius:12px; margin:14px 0; border:1px solid #1e293b}
+.tok-c{color:#7dd3a8; font-style:italic} .tok-s{color:#fcd34d} .tok-k{color:#c4b5fd} .tok-n{color:#fda4af} .tok-p{color:#67e8f9} .tok-f{color:#93c5fd}
+details.code{margin:14px 0}
+details.code > summary{cursor:pointer; font-weight:700; color:var(--accent); padding:4px 0}
+
+/* ---------- quiz ---------- */
+details.q{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0}
+details.q summary{cursor:pointer; font-weight:600}
+details.q[open] summary{margin-bottom:6px}
+
+.pill{display:inline-block; font-size:12px; font-weight:700; padding:1px 9px; border-radius:99px; vertical-align:middle}
+.pill.a{background:#dbeafe; color:#1d4ed8} .pill.b{background:#ffedd5; color:#c2410c} .pill.c{background:#dcfce7; color:#15803d}
+.legend{display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; color:var(--muted); margin:8px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{display:inline-block; width:22px; height:4px; border-radius:2px}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:relative; height:auto; max-height:none}
+  nav.toc ol{display:flex; flex-wrap:wrap; gap:4px} nav.toc li.sub{display:none}
+  main{padding:0 18px 60px}
+  .g2,.g3,.comp,.day .body{grid-template-columns:1fr}
+  .day .body > div + div{border-left:0; border-top:1px solid var(--line)}
+  h1{font-size:32px}
+}
+@media print{
+  nav.toc{display:none} .layout{display:block} main{max-width:none; padding:0}
+  .codehead .codeacts{display:none} section{break-inside:auto} .comp,.figure,.day{break-inside:avoid}
+  pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Course contents">
+  <div class="brand">Two Robots in Five Days<small>ROS 2 · Arduino · ESP32 workshop</small></div>
+  <ol>
+    <li><a href="#overview">0 · Overview</a></li>
+    <li><a href="#kit">1 · Your kit &amp; the two robots</a></li>
+    <li><a href="#schedule">2 · 5-day plan</a></li>
+    <li><a href="#safety">3 · Safety &amp; electronics basics</a></li>
+    <li><a href="#components">4 · Component guide</a></li>
+    <li class="sub"><a href="#c-uno">Arduino UNO</a></li>
+    <li class="sub"><a href="#c-esp32">ESP32</a></li>
+    <li class="sub"><a href="#c-esp8266">ESP8266 NodeMCU</a></li>
+    <li class="sub"><a href="#c-l298n">L298N driver</a></li>
+    <li class="sub"><a href="#c-motor">Motors &amp; chassis</a></li>
+    <li class="sub"><a href="#c-battery">Battery &amp; switch</a></li>
+    <li class="sub"><a href="#c-bms">3S BMS board</a></li>
+    <li class="sub"><a href="#c-ir">IR sensor</a></li>
+    <li class="sub"><a href="#c-encoder">Optical encoder</a></li>
+    <li class="sub"><a href="#c-servo">Servo</a></li>
+    <li class="sub"><a href="#c-ultra">Ultrasonic</a></li>
+    <li class="sub"><a href="#c-imu">IMU</a></li>
+    <li class="sub"><a href="#c-proto">Breadboard, LEDs, resistors</a></li>
+    <li class="sub"><a href="#c-misc">Ball, wires</a></li>
+    <li><a href="#arduino">5 · Arduino fundamentals</a></li>
+    <li><a href="#power">6 · Power system</a></li>
+    <li><a href="#linebot">7 · Build LineBot</a></li>
+    <li><a href="#remote">8 · Gesture remote</a></li>
+    <li><a href="#rosbot">9 · Build ROSBot</a></li>
+    <li><a href="#ros2">10 · ROS 2 basics</a></li>
+    <li><a href="#microros">11 · micro-ROS: ROSBot on ROS 2</a></li>
+    <li><a href="#vision">12 · Orange-ball vision</a></li>
+    <li><a href="#challenges">13 · Demo-day challenges</a></li>
+    <li><a href="#troubleshooting">14 · Troubleshooting</a></li>
+    <li><a href="#quiz">15 · Quiz</a></li>
+    <li><a href="#glossary">16 · Glossary &amp; links</a></li>
+  </ol>
+  <div class="progress">Checklist progress: <b id="progress-text">0 / 0</b><div class="bar"><i id="progress-bar"></i></div></div>
+</nav>
+<main>
+
+<header class="hero" id="overview">
+  <span class="eyebrow">IIT Robotics Workshop · Coursework</span>
+  <h1>Build two robots in five days</h1>
+  <p class="lead">A hands-on course that goes from “what is a pin?” to a robot you drive from ROS 2. You will learn the electronics, program an Arduino and an ESP32, and build two robots that do different jobs: <b>LineBot</b>, a line follower you can also steer by tilting a gesture remote, and <b>ROSBot</b>, an obstacle-sensing robot that runs on ROS 2 and can be driven with an orange ball.</p>
+  <div class="chips">
+    <div class="chip"><b>5</b><span>days</span></div>
+    <div class="chip"><b>2</b><span>robots + 1 remote</span></div>
+    <div class="chip"><b>12</b><span>component types</span></div>
+    <div class="chip"><b>10</b><span>Arduino sketches</span></div>
+    <div class="chip"><b>4</b><span>ROS 2 nodes</span></div>
+  </div>
+  <div class="callout note">
+    <p><b>How to use this page.</b> Read sections 3–6 before you touch hardware. Each day in the <a href="#schedule">5-day plan</a> has a checklist; ticking items updates the progress bar on the left (it is saved in this browser). All the code is in the <code>course/code/</code> folder next to this page. Every code box has <b>Copy</b> and <b>Download</b> buttons.</p>
+  </div>
+</header>

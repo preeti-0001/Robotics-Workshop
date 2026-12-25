@@ -1,0 +1,149 @@
+
+<section id="arduino">
+<h2><span class="num">5</span>Arduino fundamentals</h2>
+<p class="kicker">The same Arduino language programs the UNO, the ESP32 and the ESP8266. Only the pin names and a few extras change.</p>
+
+<h3 id="ide-setup">Set up the Arduino IDE (once per laptop)</h3>
+<ol class="steps">
+<li>Install <b>Arduino IDE 2</b> from <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a>.</li>
+<li>Open <i>File → Preferences → Additional boards manager URLs</i> and paste both lines:
+<pre class="sh"><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json
+https://arduino.esp8266.com/stable/package_esp8266com_index.json</code></pre></li>
+<li><i>Tools → Board → Boards Manager</i>: install <b>esp32 by Espressif</b> and <b>esp8266 by ESP8266 Community</b>. For micro-ROS on Day 4, pick esp32 version <b>2.0.17</b> from the version dropdown. The sketches in this course compile on 2.x and 3.x, but the micro-ROS library is built for 2.0.x.</li>
+<li>Install USB drivers if the board doesn't show up under <i>Tools → Port</i>: <b>CH340</b> (your UNO clone) or <b>CP210x</b> (your NodeMCUs; check the small chip next to the ESP32's USB port too). On Linux, run <code>sudo usermod -aG dialout $USER</code> and log out and back in.</li>
+<li><i>Tools → Manage Libraries</i>: install <b>MPU6050 by Electronic Cats</b> (for the gesture remote).</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Board you plug in</th><th>Tools → Board</th><th>Notes</th></tr>
+<tr><td>Arduino UNO (clone)</td><td>Arduino AVR Boards → <b>Arduino Uno</b></td><td>Nothing else to set. Uses a USB-B “printer” cable.</td></tr>
+<tr><td>ESP32 DevKit</td><td>esp32 → <b>ESP32 Dev Module</b></td><td>Hold <kbd>BOOT</kbd> during “Connecting…” if needed</td></tr>
+<tr><td>NodeMCU</td><td>esp8266 → <b>NodeMCU 1.0 (ESP-12E Module)</b></td><td>Upload speed 115200 if uploads fail</td></tr>
+</table></div>
+
+<h3>Anatomy of a sketch</h3>
+<div class="grid">
+<div>
+<pre class="sh" data-lang="cpp"><code>const int LED = 13;          // built-in LED "L" on the UNO (ESP32: 2)
+
+void setup() {               // runs ONCE at power-on / reset
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);        // open the USB serial port
+}
+
+void loop() {                // runs FOREVER, over and over
+  digitalWrite(LED, HIGH);
+  Serial.println("on");
+  delay(500);                // wait 500 ms (blocks everything!)
+  digitalWrite(LED, LOW);
+  delay(500);
+}</code></pre>
+<div class="callout tip"><p><b>Next step, a real circuit:</b> put a green LED on the breadboard. Long leg → a 1 kΩ resistor → UNO <b>D2</b>, short leg → <b>GND</b>. Change <code>LED = 13</code> to <code>LED = 2</code> and upload. If it stays dark, turn the LED round. This is exactly LineBot's status LED (see the <a href="#c-proto">breadboard card</a>).</p></div>
+</div>
+<div class="card">
+<h4>The core vocabulary</h4>
+<ul>
+<li><code>pinMode(pin, OUTPUT | INPUT | INPUT_PULLUP)</code></li>
+<li><code>digitalWrite(pin, HIGH)</code> / <code>digitalRead(pin)</code> → 0 or 1</li>
+<li><code>analogRead(A0)</code> → 0–1023 (UNO), 0–4095 (ESP32)</li>
+<li><code>analogWrite(pin, 0..255)</code> → PWM (UNO, on ~ pins). The ESP32 uses <code>ledcWrite</code>.</li>
+<li><code>Serial.print()</code> → text in the Serial Monitor (match the baud rate!)</li>
+<li><code>millis()</code> → ms since boot, for timing without blocking</li>
+<li><code>attachInterrupt()</code> → run a function the instant a pin changes</li>
+</ul>
+</div>
+</div>
+
+<h3>PWM: how a digital pin controls speed</h3>
+<p>A digital pin can only be fully on (5 V) or fully off (0 V). <b>Pulse-width modulation</b> switches it thousands of times per second. The fraction of time it is on (the <b>duty cycle</b>) sets the average power. A motor is too slow to follow each pulse, so it just runs at the average speed.</p>
+<figure class="figure">
+<svg viewBox="0 0 900 250" role="img" aria-label="PWM waveforms at 25, 50 and 75 percent duty cycle">
+  <g font-size="14" font-weight="700">
+  <text x="20" y="50">25 %</text><text x="20" y="130">50 %</text><text x="20" y="210">75 %</text>
+  <text x="860" y="50" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 64)</text>
+  <text x="860" y="130" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 128)</text>
+  <text x="860" y="210" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 191)</text>
+  </g>
+  <path d="M80 60 h0 v-30 h30 v30 h90 v-30 h30 v30 h90 v-30 h30 v30 h90 v-30 h30 v30 h90" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <path d="M80 140 v-30 h60 v30 h60 v-30 h60 v30 h60 v-30 h60 v30 h60 v-30 h60 v30 h60" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M80 220 v-30 h90 v30 h30 v-30 h90 v30 h30 v-30 h90 v30 h30 v-30 h90 v30 h30" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <path d="M80 52.5 H560" stroke="#2563eb" stroke-dasharray="4 4" opacity=".6"/><path d="M80 125 H560" stroke="#7c3aed" stroke-dasharray="4 4" opacity=".6"/><path d="M80 198 H560" stroke="#ea580c" stroke-dasharray="4 4" opacity=".6"/>
+  <text x="575" y="56" font-size="12" fill="#2563eb">average ≈ 25 % of supply</text>
+  <text x="575" y="129" font-size="12" fill="#7c3aed">average ≈ 50 %</text>
+  <text x="575" y="202" font-size="12" fill="#ea580c">average ≈ 75 %</text>
+</svg>
+<figcaption>Same frequency, different duty cycle. On the ESP32 you choose frequency and resolution yourself: <code>ledcSetup(channel, 5000, 8)</code> means 5 kHz with values 0–255.</figcaption>
+</figure>
+
+<h3>Timing without <code>delay()</code></h3>
+<p><code>delay()</code> freezes the whole program, so while it waits the robot can't read sensors. Real robot code checks the clock instead:</p>
+<pre class="sh" data-lang="cpp"><code>unsigned long lastStep = 0;
+
+void loop() {
+  readRadio();                          // runs every pass, never misses a byte
+  if (millis() - lastStep &gt;= 5) {       // but the controller runs exactly every 5 ms
+    lastStep = millis();
+    followLine();
+  }
+}</code></pre>
+
+<h3>Interrupts</h3>
+<p>An encoder can produce a pulse every few milliseconds. If <code>loop()</code> is busy it could miss one. An <b>interrupt</b> makes the chip pause whatever it is doing and run a tiny function the instant the pin changes:</p>
+<pre class="sh" data-lang="cpp"><code>volatile long ticks = 0;                 // volatile: changed inside an interrupt
+void IRAM_ATTR onTick() { ticks++; }     // keep it tiny! (IRAM_ATTR is ESP32-only)
+
+void setup() {
+  attachInterrupt(digitalPinToInterrupt(34), onTick, RISING);
+}</code></pre>
+
+<h3>I²C: a two-wire bus for sensors</h3>
+<p>The IMU talks over I²C: <b>SDA</b> (data) and <b>SCL</b> (clock), shared by many devices, each with an address (MPU = 0x68). You write a register number, then read bytes back. Sketch 07 does exactly this with the <code>Wire</code> library, with no extra libraries needed.</p>
+
+<h3>Your first labs</h3>
+<p>Sketch 01 reads the line sensors. It's the first thing to run on Day 1, before any motors move.</p>
+<!--CODE:01_ir_sensor_test/01_ir_sensor_test.ino-->
+</section>
+
+<section id="power">
+<h2><span class="num">6</span>The power system (both robots)</h2>
+<p class="kicker">Get this right once and both robots work. Most “mystery” bugs in robot workshops are power bugs.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 980 330" role="img" aria-label="Power flow: battery through switch into the L298N 12V input; the L298N regulator makes 5 V for the microcontroller, which makes 3.3 V for sensors">
+  <defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs>
+  <g font-size="14">
+  <rect x="20" y="40" width="160" height="80" rx="10" fill="#0d9488"/><text x="100" y="66" fill="#fff" font-weight="800" text-anchor="middle">Battery 3S</text><text x="100" y="86" fill="#ccfbf1" text-anchor="middle">+ BMS board</text><text x="100" y="106" fill="#ccfbf1" text-anchor="middle">9.0–12.6 V</text>
+  <rect x="230" y="55" width="100" height="50" rx="10" fill="#1f2937"/><text x="280" y="86" fill="#fff" font-weight="700" text-anchor="middle">Switch</text>
+  <rect x="390" y="25" width="250" height="160" rx="12" fill="#dc2626"/>
+  <text x="515" y="52" fill="#fff" font-weight="800" text-anchor="middle">L298N</text>
+  <rect x="405" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="457" y="95" text-anchor="middle" font-weight="700">H-bridges</text><text x="457" y="115" text-anchor="middle" font-size="12" fill="#475569">~2 V drop</text><text x="457" y="140" text-anchor="middle" font-size="12" fill="#475569">→ motors ~9 V</text>
+  <rect x="520" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="572" y="95" text-anchor="middle" font-weight="700">78M05</text><text x="572" y="115" text-anchor="middle" font-size="12" fill="#475569">regulator</text><text x="572" y="140" text-anchor="middle" font-size="12" fill="#475569">5V-EN jumper ON</text>
+  <rect x="700" y="25" width="120" height="60" rx="10" fill="#fef3c7" stroke="#ca8a04"/><text x="760" y="60" text-anchor="middle" font-weight="700">2 × motors</text>
+  <rect x="700" y="120" width="250" height="65" rx="10" fill="#111827"/><text x="825" y="148" fill="#fff" font-weight="700" text-anchor="middle">UNO 5V pin / ESP32 V5 (VIN)</text><text x="825" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle">(+ NodeMCU VIN, servo, HC-SR04)</text>
+  <rect x="700" y="235" width="250" height="65" rx="10" fill="#4338ca"/><text x="825" y="263" fill="#fff" font-weight="700" text-anchor="middle">3.3 V (ESP onboard regulator)</text><text x="825" y="285" fill="#c7d2fe" font-size="12" text-anchor="middle">IMU, IR sensors on ESP32</text>
+  <path d="M180 80 H226" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/>
+  <path d="M330 80 H386" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="358" y="70" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">12V</text>
+  <path d="M640 55 H696" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="668" y="45" text-anchor="middle" font-size="12">OUT1–4</text>
+  <path d="M640 152 H696" stroke="#f97316" stroke-width="4" marker-end="url(#arP)"/><text x="668" y="142" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">5V</text>
+  <path d="M825 185 V231" stroke="#7c3aed" stroke-width="4" marker-end="url(#arP)"/><text x="840" y="214" font-size="12" fill="#6d28d9" font-weight="700">3V3 pin</text>
+  <path d="M100 120 V300 H690" stroke="#0f172a" stroke-width="4" fill="none" stroke-dasharray="1 0"/>
+  <text x="110" y="322" font-weight="700">GND: one common ground for battery, L298N, every board and sensor</text>
+  <path d="M515 185 V300" stroke="#0f172a" stroke-width="4"/><circle cx="515" cy="300" r="6" fill="#0f172a"/>
+  </g>
+</svg>
+<figcaption>One battery powers everything. The L298N's regulator makes 5 V for the logic, and the ESP boards make their own 3.3 V.</figcaption>
+</figure>
+
+<div class="grid g2">
+<div class="card"><h4>Rules</h4><ol>
+<li>Battery <b>+</b> (BMS P+/B+) → switch → L298N <b>12V</b> terminal. Nothing else touches raw battery voltage.</li>
+<li>Battery <b>−</b> (BMS <b>P−</b>) → L298N <b>GND</b>. Every other GND joins here.</li>
+<li>L298N <b>5V</b> terminal → UNO <b>5V</b> pin (not VIN, not the barrel jack) or ESP32 <b>V5</b>/NodeMCU <b>VIN</b>.</li>
+<li>Leave the <b>5V-EN</b> jumper on. Battery ≤ 12.6 V is fine for the regulator.</li>
+<li>Sensors on an ESP get <b>3.3 V</b>, except the HC-SR04 and servo, which need 5 V.</li>
+</ol></div>
+<div class="card"><h4>Is it OK to plug in USB while the battery is on?</h4>
+<p>Yes, for uploading code. The ESP boards have a diode between USB and VIN, and the UNO switches its USB supply through a transistor, so the two supplies don't fight in a harmful way. Two good habits: <b>lift the wheels</b> before uploading (the new code starts immediately), and when you're only coding, leave the battery switched off.</p>
+<h4>5 V budget</h4>
+<p>The 78M05 gives ~500 mA. UNO (~50 mA) + 3 IR (~60 mA) + NodeMCU (~80 mA, peaks 300) fits. ESP32 (~150 mA, WiFi peaks 300+) + servo (150–650 mA) is <b>tight</b>, so add the 470 µF capacitor and avoid stalling the servo.</p></div>
+</div>
+</section>
