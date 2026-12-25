@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety &amp; electricity · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="B1" data-track="base">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="on">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-base">
+  <div class="lh-left">
+    <span class="lh-chip">Basecamp · Level 1</span>
+    <h1><span class="lh-icon">🛡️</span>Safety & electricity</h1>
+    <div class="lh-meta"><span>⏱ 45 min</span><span>⭐ 90 XP</span><span>🏅 Badge: 🛡️ Safety First</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Before anything gets power, learn the few rules that keep you, your batteries and your boards alive. You'll also learn the six ideas of electricity this whole course is built on: voltage, current, resistance, power, ground and logic levels.</p></div>
+<div class="missions" data-level="B1"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/4 · 90 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="B1-rules" data-xp="20"><span class="mtext">Read the Li-ion battery rules out loud to your team</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B1-gnd" data-xp="20"><span class="mtext">Explain to someone why every GND must be connected</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B1-div" data-xp="30"><span class="mtext">Work out the divider output: 5 V × 2 kΩ / (1 kΩ + 2 kΩ) = ?</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B1-pins" data-xp="20"><span class="mtext">On your UNO, point to a GND pin, the 5V pin and one PWM (~) pin</span><span class="mxp">+20 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="safety">
+<h2>Safety and electronics basics</h2>
+<p class="kicker">Ten minutes here saves a burnt board later.</p>
+
+<div class="callout danger">
+<p><b>Lithium-ion (18650) battery rules</b></p>
+<ul>
+<li><b>Never short the terminals.</b> An 18650 can deliver more than 10 A. A loose wire touching both ends gets red-hot in seconds.</li>
+<li>Check polarity <b>twice</b> before inserting cells. The flat end is <b>−</b>, the button end is <b>+</b>. Match the springs (<b>−</b>) in the holder.</li>
+<li>Charge only with a proper Li-ion charger, and never leave cells charging unattended. Stop using any cell that is dented, swollen or hot.</li>
+<li>Below about 3.2 V per cell (<b>9.6 V for the pack</b>), stop and recharge. Over-discharged cells get damaged. Your EASTAR ICR18650 cells have no built-in protection, so the <a href="parts-codex.html#c-bms">3S BMS board</a> must be wired with all four cell wires.</li>
+<li>Switch off or unplug the battery <b>before</b> changing any wiring.</li>
+<li><b>The red LineBot chassis is metal.</b> A bare wire, screw terminal or board underside touching it can short the battery. Mount boards on standoffs or tape, and tape over the battery holder's metal contacts.</li>
+</ul>
+</div>
+
+<div class="grid g2">
+<div class="card"><h4>Bench habits</h4><ul>
+<li>Test motors with the robot <b>lifted</b> (wheels in the air) the first time.</li>
+<li>Use red for +, black for GND, and colours for signals. It makes debugging far easier.</li>
+<li>Touch the L298N heatsink after a run. Too hot to hold means a stalled motor or too much current.</li>
+<li>Never connect USB <b>and</b> battery power to the same 5 V pin unless the wiring guide says so. (In this course it does, and it is safe; see <a href="basecamp-arduino.html#power">Arduino & power</a>.)</li>
+</ul></div>
+<div class="card"><h4>Before every power-on</h4><ol>
+<li>Are all GNDs connected together?</li>
+<li>Is anything 5 V going into an ESP32/ESP8266 input pin?</li>
+<li>Is the battery + going only to the switch → L298N 12 V?</li>
+<li>Are the motor wires on OUT1–OUT4 only?</li>
+<li>Any bare wire ends that could touch each other or the metal chassis?</li>
+</ol></div>
+</div>
+
+<h3>Electricity in six ideas</h3>
+<div class="grid g3">
+<div class="card"><h4>Voltage (V)</h4><p>The “pressure” that pushes electricity, measured between two points. Battery pack: about 11.1 V. Arduino logic: 5 V. ESP logic: 3.3 V.</p></div>
+<div class="card"><h4>Current (A)</h4><p>How much electricity flows. A TT motor draws about 0.15–0.25 A when running and up to about 1 A when stalled. An LED draws about 0.02 A (20 mA).</p></div>
+<div class="card"><h4>Resistance (Ω)</h4><p>How hard it is for current to flow. <b>Ohm’s law: V = I × R.</b> Example: 5 V across 1 kΩ gives 5 mA.</p></div>
+<div class="card"><h4>Power (W)</h4><p><b>P = V × I.</b> Two motors at 0.25 A from 10 V use about 5 W. Batteries are rated in mAh: 2000 mAh ≈ 2 A for 1 hour.</p></div>
+<div class="card"><h4>Common ground</h4><p>A signal is a voltage <i>relative to GND</i>. If the UNO’s GND and the NodeMCU’s GND aren’t connected, their signals mean nothing to each other. <b>Connect all GNDs.</b></p></div>
+<div class="card"><h4>Digital vs analog</h4><p>Digital pins read or write only HIGH or LOW. Analog inputs read any voltage as a number (UNO: 0–1023). PWM fakes an analog output by switching very fast.</p></div>
+</div>
+
+<h3 id="logic-levels">5 V vs 3.3 V logic: the one rule that saves boards</h3>
+<div class="tablewrap"><table>
+<tr><th>Board</th><th>Logic level</th><th>Inputs tolerate 5 V?</th><th>Power it from</th></tr>
+<tr><td>Arduino UNO</td><td>5 V</td><td>Yes</td><td>5V pin (regulated 5 V) or VIN (7–12 V) or USB</td></tr>
+<tr><td>ESP32 DevKit</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN / 5V pin (5 V) or USB</td></tr>
+<tr><td>ESP8266 NodeMCU</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN (5 V) or USB</td></tr>
+</table></div>
+<p>A 3.3 V output driving a 5 V input (ESP → UNO, ESP → L298N) is fine, because 3.3 V is still read as HIGH. A <b>5 V output into a 3.3 V input</b> (HC-SR04 ECHO → ESP32) slowly damages the ESP. Fix it with a <b>voltage divider</b>:</p>
+
+<figure class="figure">
+<svg viewBox="0 0 760 270" role="img" aria-label="Voltage divider: HC-SR04 ECHO through 1 kilo-ohm to the ESP32 pin, with 2 kilo-ohm from the pin to ground">
+  <g font-family="system-ui, sans-serif">
+  <rect x="20" y="40" width="150" height="70" rx="8" fill="#1e40af"/>
+  <text x="95" y="70" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">HC-SR04</text>
+  <text x="95" y="92" text-anchor="middle" fill="#bfdbfe" font-size="13">ECHO = 5 V pulse</text>
+  <path d="M170 75 H300" stroke="#eab308" stroke-width="4"/>
+  <!-- R1 -->
+  <path d="M300 75 l10 -14 l16 28 l16 -28 l16 28 l16 -28 l16 28 l10 -14" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="350" y="45" text-anchor="middle" font-size="15" font-weight="700">R1 = 1 kΩ</text>
+  <path d="M400 75 H470" stroke="#eab308" stroke-width="4"/>
+  <circle cx="470" cy="75" r="6" fill="#0f172a"/>
+  <path d="M470 75 H600" stroke="#22c55e" stroke-width="4"/>
+  <rect x="600" y="40" width="140" height="70" rx="8" fill="#111827"/>
+  <text x="670" y="70" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">ESP32</text>
+  <text x="670" y="92" text-anchor="middle" fill="#86efac" font-size="13">GPIO18 ≈ 3.3 V</text>
+  <!-- R2 -->
+  <path d="M470 75 V110 l-14 10 l28 16 l-28 16 l28 16 l-28 16 l14 10 V230" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="500" y="170" font-size="15" font-weight="700">R2 = 2 kΩ</text>
+  <text x="500" y="190" font-size="13" fill="#475569">(two of your 1 kΩ in series)</text>
+  <path d="M440 230 H500 M450 240 H490 M462 250 H478" stroke="#0f172a" stroke-width="3"/>
+  <text x="520" y="245" font-size="14">GND</text>
+  <rect x="20" y="150" width="380" height="90" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="40" y="180" font-size="15" font-weight="700" fill="#3730a3">Vout = Vin × R2 / (R1 + R2)</text>
+  <text x="40" y="205" font-size="15" fill="#3730a3">= 5 V × 2k / (1k + 2k) = 3.33 V ✓</text>
+  <text x="40" y="228" font-size="13" fill="#475569">Same trick for any 5 V signal into an ESP board.</text>
+  </g>
+</svg>
+<figcaption>A voltage divider made of two resistors scales the 5 V ECHO pulse down to a safe 3.3 V.</figcaption>
+</figure>
+
+<h3>How to read a pinout</h3>
+<p>Every pin has a <b>name printed on the board</b> (D5, A0, GPIO25, VIN). Code uses those names or numbers. Some pins are special:</p>
+<ul>
+<li><b>PWM pins</b> (UNO: D3, D5, D6, D9, D10, D11, marked with <code>~</code>) can output speed control. On ESP32 almost any output pin can do PWM.</li>
+<li><b>Interrupt pins</b> react instantly to a change (UNO: D2, D3; ESP32: any GPIO). They are used for encoders.</li>
+<li><b>I²C pins</b> (SDA/SCL) are a 2-wire bus for sensors like the IMU: UNO A4/A5 (also the SDA/SCL pins by AREF), ESP32 GPIO21/22, NodeMCU D2/D1.</li>
+<li><b>Input-only pins:</b> ESP32 GPIO34–39 can only read. That is perfect for encoders.</li>
+<li><b>Boot-sensitive pins:</b> ESP32 GPIO0, 2, 12 and 15 affect booting, so avoid using them for inputs that might be HIGH at power-on.</li>
+</ul>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>Logic thresholds, exactly.</b> The ATmega328P reads HIGH from 0.6 × V<sub>CC</sub> = 3.0 V at 5 V supply, so a 3.3 V ESP output is a valid HIGH with only 0.3 V of margin. Long wires and noisy motors eat margins, so keep signal wires short.</li>
+<li><b>Divider loading.</b> The 1 k/2 k divider has a 667 Ω Thevenin resistance. With the ESP32 input (~5 pF, leakage in nA) the RC time constant is ~3 ns, far below the HC-SR04's microsecond pulses, so timing is unaffected.</li>
+<li><b>Battery sag.</b> An 18650 has ~40–80 mΩ internal resistance. Two stalled TT motors (~2 A) drop a 3S pack by 0.3–0.5 V, and that sag is what browns out microcontrollers when the regulator input dips.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="index.html">← Map</a><div class="nexts"><a class="next t-base" href="basecamp-arduino.html">Next: ⚡ Arduino & power →</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

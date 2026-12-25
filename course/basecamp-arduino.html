@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino &amp; power · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="B2" data-track="base">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="on">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-base">
+  <div class="lh-left">
+    <span class="lh-chip">Basecamp · Level 2</span>
+    <h1><span class="lh-icon">⚡</span>Arduino & power</h1>
+    <div class="lh-meta"><span>⏱ 1.5 h</span><span>⭐ 140 XP</span><span>🏅 Badge: ⚡ First Spark</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Time to make something happen. You'll install the Arduino IDE, upload your first program, light an LED you wired yourself, and learn how one battery powers motors <i>and</i> computers at the same time.</p></div>
+<div class="missions" data-level="B2"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 140 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="B2-ide" data-xp="20"><span class="mtext">Install the Arduino IDE with the ESP32 and ESP8266 board packages</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B2-blink" data-xp="30"><span class="mtext">Upload Blink to the UNO and see the L LED flash</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B2-led" data-xp="30"><span class="mtext">Light an external LED on the breadboard through a 1 kΩ resistor (pin D2)</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B2-ir" data-xp="40"><span class="mtext">Run sketch 01 and watch the IR readings flip over black and white</span><span class="mxp">+40 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B2-power" data-xp="20"><span class="mtext">Draw the power chain from memory: battery → L298N → 5 V → boards</span><span class="mxp">+20 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="arduino">
+<h2>Arduino fundamentals</h2>
+<p class="kicker">The same Arduino language programs the UNO, the ESP32 and the ESP8266. Only the pin names and a few extras change.</p>
+
+<h3 id="ide-setup">Set up the Arduino IDE (once per laptop)</h3>
+<ol class="steps">
+<li>Install <b>Arduino IDE 2</b> from <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a>.</li>
+<li>Open <i>File → Preferences → Additional boards manager URLs</i> and paste both lines:
+<pre class="sh"><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json
+https://arduino.esp8266.com/stable/package_esp8266com_index.json</code></pre></li>
+<li><i>Tools → Board → Boards Manager</i>: install <b>esp32 by Espressif</b> and <b>esp8266 by ESP8266 Community</b>. For micro-ROS on Day 4, pick esp32 version <b>2.0.17</b> from the version dropdown. The sketches in this course compile on 2.x and 3.x, but the micro-ROS library is built for 2.0.x.</li>
+<li>Install USB drivers if the board doesn't show up under <i>Tools → Port</i>: <b>CH340</b> (your UNO clone) or <b>CP210x</b> (your NodeMCUs; check the small chip next to the ESP32's USB port too). On Linux, run <code>sudo usermod -aG dialout $USER</code> and log out and back in.</li>
+<li><i>Tools → Manage Libraries</i>: install <b>MPU6050 by Electronic Cats</b> (for the gesture remote).</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Board you plug in</th><th>Tools → Board</th><th>Notes</th></tr>
+<tr><td>Arduino UNO (clone)</td><td>Arduino AVR Boards → <b>Arduino Uno</b></td><td>Nothing else to set. Uses a USB-B “printer” cable.</td></tr>
+<tr><td>ESP32 DevKit</td><td>esp32 → <b>ESP32 Dev Module</b></td><td>Hold <kbd>BOOT</kbd> during “Connecting…” if needed</td></tr>
+<tr><td>NodeMCU</td><td>esp8266 → <b>NodeMCU 1.0 (ESP-12E Module)</b></td><td>Upload speed 115200 if uploads fail</td></tr>
+</table></div>
+
+<h3>Anatomy of a sketch</h3>
+<div class="grid">
+<div>
+<pre class="sh" data-lang="cpp"><code>const int LED = 13;          // built-in LED "L" on the UNO (ESP32: 2)
+
+void setup() {               // runs ONCE at power-on / reset
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);        // open the USB serial port
+}
+
+void loop() {                // runs FOREVER, over and over
+  digitalWrite(LED, HIGH);
+  Serial.println("on");
+  delay(500);                // wait 500 ms (blocks everything!)
+  digitalWrite(LED, LOW);
+  delay(500);
+}</code></pre>
+<div class="callout tip"><p><b>Next step, a real circuit:</b> put a green LED on the breadboard. Long leg → a 1 kΩ resistor → UNO <b>D2</b>, short leg → <b>GND</b>. Change <code>LED = 13</code> to <code>LED = 2</code> and upload. If it stays dark, turn the LED round. This is exactly LineBot's status LED (see the <a href="parts-codex.html#c-proto">breadboard card</a>).</p></div>
+</div>
+<div class="card">
+<h4>The core vocabulary</h4>
+<ul>
+<li><code>pinMode(pin, OUTPUT | INPUT | INPUT_PULLUP)</code></li>
+<li><code>digitalWrite(pin, HIGH)</code> / <code>digitalRead(pin)</code> → 0 or 1</li>
+<li><code>analogRead(A0)</code> → 0–1023 (UNO), 0–4095 (ESP32)</li>
+<li><code>analogWrite(pin, 0..255)</code> → PWM (UNO, on ~ pins). The ESP32 uses <code>ledcWrite</code>.</li>
+<li><code>Serial.print()</code> → text in the Serial Monitor (match the baud rate!)</li>
+<li><code>millis()</code> → ms since boot, for timing without blocking</li>
+<li><code>attachInterrupt()</code> → run a function the instant a pin changes</li>
+</ul>
+</div>
+</div>
+
+<h3>PWM: how a digital pin controls speed</h3>
+<p>A digital pin can only be fully on (5 V) or fully off (0 V). <b>Pulse-width modulation</b> switches it thousands of times per second. The fraction of time it is on (the <b>duty cycle</b>) sets the average power. A motor is too slow to follow each pulse, so it just runs at the average speed.</p>
+<figure class="figure">
+<svg viewBox="0 0 900 250" role="img" aria-label="PWM waveforms at 25, 50 and 75 percent duty cycle">
+  <g font-size="14" font-weight="700">
+  <text x="20" y="50">25 %</text><text x="20" y="130">50 %</text><text x="20" y="210">75 %</text>
+  <text x="860" y="50" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 64)</text>
+  <text x="860" y="130" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 128)</text>
+  <text x="860" y="210" text-anchor="end" fill="#475569" font-weight="400">analogWrite(pin, 191)</text>
+  </g>
+  <path d="M80 60 h0 v-30 h30 v30 h90 v-30 h30 v30 h90 v-30 h30 v30 h90 v-30 h30 v30 h90" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <path d="M80 140 v-30 h60 v30 h60 v-30 h60 v30 h60 v-30 h60 v30 h60 v-30 h60 v30 h60" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M80 220 v-30 h90 v30 h30 v-30 h90 v30 h30 v-30 h90 v30 h30 v-30 h90 v30 h30" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <path d="M80 52.5 H560" stroke="#2563eb" stroke-dasharray="4 4" opacity=".6"/><path d="M80 125 H560" stroke="#7c3aed" stroke-dasharray="4 4" opacity=".6"/><path d="M80 198 H560" stroke="#ea580c" stroke-dasharray="4 4" opacity=".6"/>
+  <text x="575" y="56" font-size="12" fill="#2563eb">average ≈ 25 % of supply</text>
+  <text x="575" y="129" font-size="12" fill="#7c3aed">average ≈ 50 %</text>
+  <text x="575" y="202" font-size="12" fill="#ea580c">average ≈ 75 %</text>
+</svg>
+<figcaption>Same frequency, different duty cycle. On the ESP32 you choose frequency and resolution yourself: <code>ledcSetup(channel, 5000, 8)</code> means 5 kHz with values 0–255.</figcaption>
+</figure>
+
+<h3>Timing without <code>delay()</code></h3>
+<p><code>delay()</code> freezes the whole program, so while it waits the robot can't read sensors. Real robot code checks the clock instead:</p>
+<pre class="sh" data-lang="cpp"><code>unsigned long lastStep = 0;
+
+void loop() {
+  readRadio();                          // runs every pass, never misses a byte
+  if (millis() - lastStep &gt;= 5) {       // but the controller runs exactly every 5 ms
+    lastStep = millis();
+    followLine();
+  }
+}</code></pre>
+
+<h3>Interrupts</h3>
+<p>An encoder can produce a pulse every few milliseconds. If <code>loop()</code> is busy it could miss one. An <b>interrupt</b> makes the chip pause whatever it is doing and run a tiny function the instant the pin changes:</p>
+<pre class="sh" data-lang="cpp"><code>volatile long ticks = 0;                 // volatile: changed inside an interrupt
+void IRAM_ATTR onTick() { ticks++; }     // keep it tiny! (IRAM_ATTR is ESP32-only)
+
+void setup() {
+  attachInterrupt(digitalPinToInterrupt(34), onTick, RISING);
+}</code></pre>
+
+<h3>I²C: a two-wire bus for sensors</h3>
+<p>The IMU talks over I²C: <b>SDA</b> (data) and <b>SCL</b> (clock), shared by many devices, each with an address (MPU = 0x68). You write a register number, then read bytes back. Sketch 07 does exactly this with the <code>Wire</code> library, with no extra libraries needed.</p>
+
+<h3>Your first labs</h3>
+<p>Sketch 01 reads the line sensors. It's the first thing to run on Day 1, before any motors move.</p>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/01_ir_sensor_test/01_ir_sensor_test.ino</span><span class="codeacts"><a href="code/01_ir_sensor_test/01_ir_sensor_test.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// Day 1 - Read the 3 IR line sensors with an Arduino UNO
+// Wiring:  IR-Left OUT -&gt; A0   IR-Centre OUT -&gt; A1   IR-Right OUT -&gt; A2
+//          every sensor VCC -&gt; 5V, GND -&gt; GND
+// Open Tools &gt; Serial Monitor at 9600 baud and move a sheet of paper with
+// black tape under the sensors. Turn the little blue potentiometer until the
+// green LED switches cleanly between black and white.
+
+const int IR_L = A0;
+const int IR_C = A1;
+const int IR_R = A2;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(IR_L, INPUT);
+  pinMode(IR_C, INPUT);
+  pinMode(IR_R, INPUT);
+  Serial.println("IR sensor test - 1 = black (no reflection), 0 = white");
+}
+
+void loop() {
+  // Most TCRT5000 / FC-51 modules output HIGH over BLACK and LOW over WHITE.
+  // If yours is the other way round, remember it - you will need it on Day 2.
+  Serial.print("L:");
+  Serial.print(digitalRead(IR_L));
+  Serial.print("  C:");
+  Serial.print(digitalRead(IR_C));
+  Serial.print("  R:");
+  Serial.println(digitalRead(IR_R));
+  delay(200);
+}</code></pre></div>
+</section>
+<section id="power">
+<h2>The power system (both robots)</h2>
+<p class="kicker">Get this right once and both robots work. Most “mystery” bugs in robot workshops are power bugs.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 980 330" role="img" aria-label="Power flow: battery through switch into the L298N 12V input; the L298N regulator makes 5 V for the microcontroller, which makes 3.3 V for sensors">
+  <defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs>
+  <g font-size="14">
+  <rect x="20" y="40" width="160" height="80" rx="10" fill="#0d9488"/><text x="100" y="66" fill="#fff" font-weight="800" text-anchor="middle">Battery 3S</text><text x="100" y="86" fill="#ccfbf1" text-anchor="middle">+ BMS board</text><text x="100" y="106" fill="#ccfbf1" text-anchor="middle">9.0–12.6 V</text>
+  <rect x="230" y="55" width="100" height="50" rx="10" fill="#1f2937"/><text x="280" y="86" fill="#fff" font-weight="700" text-anchor="middle">Switch</text>
+  <rect x="390" y="25" width="250" height="160" rx="12" fill="#dc2626"/>
+  <text x="515" y="52" fill="#fff" font-weight="800" text-anchor="middle">L298N</text>
+  <rect x="405" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="457" y="95" text-anchor="middle" font-weight="700">H-bridges</text><text x="457" y="115" text-anchor="middle" font-size="12" fill="#475569">~2 V drop</text><text x="457" y="140" text-anchor="middle" font-size="12" fill="#475569">→ motors ~9 V</text>
+  <rect x="520" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="572" y="95" text-anchor="middle" font-weight="700">78M05</text><text x="572" y="115" text-anchor="middle" font-size="12" fill="#475569">regulator</text><text x="572" y="140" text-anchor="middle" font-size="12" fill="#475569">5V-EN jumper ON</text>
+  <rect x="700" y="25" width="120" height="60" rx="10" fill="#fef3c7" stroke="#ca8a04"/><text x="760" y="60" text-anchor="middle" font-weight="700">2 × motors</text>
+  <rect x="700" y="120" width="250" height="65" rx="10" fill="#111827"/><text x="825" y="148" fill="#fff" font-weight="700" text-anchor="middle">UNO 5V pin / ESP32 V5 (VIN)</text><text x="825" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle">(+ NodeMCU VIN, servo, HC-SR04)</text>
+  <rect x="700" y="235" width="250" height="65" rx="10" fill="#4338ca"/><text x="825" y="263" fill="#fff" font-weight="700" text-anchor="middle">3.3 V (ESP onboard regulator)</text><text x="825" y="285" fill="#c7d2fe" font-size="12" text-anchor="middle">IMU, IR sensors on ESP32</text>
+  <path d="M180 80 H226" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/>
+  <path d="M330 80 H386" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="358" y="70" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">12V</text>
+  <path d="M640 55 H696" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="668" y="45" text-anchor="middle" font-size="12">OUT1–4</text>
+  <path d="M640 152 H696" stroke="#f97316" stroke-width="4" marker-end="url(#arP)"/><text x="668" y="142" text-anchor="middle" font-size="12" fill="#c2410c" font-weight="700">5V</text>
+  <path d="M825 185 V231" stroke="#7c3aed" stroke-width="4" marker-end="url(#arP)"/><text x="840" y="214" font-size="12" fill="#6d28d9" font-weight="700">3V3 pin</text>
+  <path d="M100 120 V300 H690" stroke="#0f172a" stroke-width="4" fill="none" stroke-dasharray="1 0"/>
+  <text x="110" y="322" font-weight="700">GND: one common ground for battery, L298N, every board and sensor</text>
+  <path d="M515 185 V300" stroke="#0f172a" stroke-width="4"/><circle cx="515" cy="300" r="6" fill="#0f172a"/>
+  </g>
+</svg>
+<figcaption>One battery powers everything. The L298N's regulator makes 5 V for the logic, and the ESP boards make their own 3.3 V.</figcaption>
+</figure>
+
+<div class="grid g2">
+<div class="card"><h4>Rules</h4><ol>
+<li>Battery <b>+</b> (BMS P+/B+) → switch → L298N <b>12V</b> terminal. Nothing else touches raw battery voltage.</li>
+<li>Battery <b>−</b> (BMS <b>P−</b>) → L298N <b>GND</b>. Every other GND joins here.</li>
+<li>L298N <b>5V</b> terminal → UNO <b>5V</b> pin (not VIN, not the barrel jack) or ESP32 <b>V5</b>/NodeMCU <b>VIN</b>.</li>
+<li>Leave the <b>5V-EN</b> jumper on. Battery ≤ 12.6 V is fine for the regulator.</li>
+<li>Sensors on an ESP get <b>3.3 V</b>, except the HC-SR04 and servo, which need 5 V.</li>
+</ol></div>
+<div class="card"><h4>Is it OK to plug in USB while the battery is on?</h4>
+<p>Yes, for uploading code. The ESP boards have a diode between USB and VIN, and the UNO switches its USB supply through a transistor, so the two supplies don't fight in a harmful way. Two good habits: <b>lift the wheels</b> before uploading (the new code starts immediately), and when you're only coding, leave the battery switched off.</p>
+<h4>5 V budget</h4>
+<p>The 78M05 gives ~500 mA. UNO (~50 mA) + 3 IR (~60 mA) + NodeMCU (~80 mA, peaks 300) fits. ESP32 (~150 mA, WiFi peaks 300+) + servo (150–650 mA) is <b>tight</b>, so add the 470 µF capacitor and avoid stalling the servo.</p></div>
+</div>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>PWM frequencies on the UNO.</b> Pins 5 and 6 run at ~980 Hz (Timer0, which also drives <code>millis()</code>), pins 9/10 at ~490 Hz (Timer1), and 3/11 at ~490 Hz (Timer2). That's why the motor speed pins are 5 and 6: same timer, same frequency for both wheels.</li>
+<li><b>Regulator heat.</b> The L298N's 78M05 dissipates (V<sub>in</sub> − 5 V) × I. At 12.6 V and 300 mA that is 2.3 W, which is too hot for its tiny package. Keep the 5 V load small, or add a buck converter for the ESP32 + servo.</li>
+<li><b>Non-blocking code.</b> Every sketch here uses <code>millis()</code> scheduling instead of <code>delay()</code>, so a 200 Hz control loop and serial command parsing can share one core. It's a tiny cooperative scheduler.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="basecamp-safety.html">← 🛡️ Safety & electricity</a><div class="nexts"><a class="next t-base" href="parts-codex.html">Next: 📖 Parts codex →</a><a class="next t-ros" href="ros2-basics.html">Next: 🐢 ROS 2 basics →</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

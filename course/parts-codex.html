@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts codex · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="B3" data-track="base">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="on">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-base">
+  <div class="lh-left">
+    <span class="lh-chip">Basecamp · Level 3</span>
+    <h1><span class="lh-icon">📖</span>Parts codex</h1>
+    <div class="lh-meta"><span>⏱ 1 h</span><span>⭐ 70 XP</span><span>🏅 Badge: 📖 Collector</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Every part in your kit has a card here: a photo of <i>your</i> part, a drawing of its pins, how it works and the mistake everyone makes with it. Use the filter to see only the parts for the robot you're building.</p></div>
+<div class="missions" data-level="B3"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/3 · 70 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="B3-match" data-xp="20"><span class="mtext">Find every part of your robot in the kit and match it to its photo</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B3-ohm" data-xp="20"><span class="mtext">Measure one resistor with a multimeter (expected: about 1 kΩ)</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="B3-volt" data-xp="30"><span class="mtext">Measure both battery packs (full ≈ 12.6 V, empty ≈ 9.6 V)</span><span class="mxp">+30 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="components">
+<h2>Component guide</h2>
+<div class="filter" role="group" aria-label="Show parts for"><button type="button" class="on" data-filter="all">All parts</button><button type="button" data-filter="line">🟧 LineBot</button><button type="button" data-filter="ros">🟦 ROSBot</button><button type="button" data-filter="remote">✋ Remote</button></div>
+<p class="kicker">What each part is, how it works, its pins, and the mistakes people usually make with it. Each card shows a <b>photo of your actual part</b> and a drawing with the pins labelled. If they ever disagree, trust the labels printed on your board.</p>
+
+<!-- ======================= UNO ======================= -->
+<article class="comp" id="c-uno" data-robots="line">
+<div class="pic">
+<figure class="photo"><img src="img/uno.jpg" alt="Your Arduino UNO clone" loading="lazy"><figcaption>Your Arduino UNO clone</figcaption></figure>
+<svg viewBox="0 0 340 258" role="img" aria-label="Arduino UNO board drawing">
+  <rect x="40" y="48" width="286" height="150" rx="8" fill="#1d4ed8"/>
+  <rect x="14" y="62" width="62" height="46" rx="3" fill="#cbd5e1" stroke="#64748b"/><rect x="24" y="72" width="40" height="26" fill="#94a3b8"/>
+  <rect x="18" y="150" width="56" height="36" rx="3" fill="#111827"/><circle cx="40" cy="168" r="7" fill="#374151"/>
+  <rect x="88" y="66" width="14" height="14" rx="2" fill="#f1f5f9" stroke="#64748b"/><circle cx="95" cy="73" r="3.5" fill="#ef4444"/>
+  <rect x="185" y="112" width="30" height="30" fill="#111827" transform="rotate(45 200 127)"/>
+  <ellipse cx="150" cy="160" rx="14" ry="6" fill="#cbd5e1" stroke="#64748b"/>
+  <rect x="110" y="96" width="26" height="14" fill="#111827"/><text x="123" y="122" font-size="7" fill="#bfdbfe" text-anchor="middle">CH340</text>
+  <text x="270" y="130" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">UNO</text>
+  <text x="270" y="146" font-size="8" fill="#bfdbfe" text-anchor="middle">ATmega328P</text>
+  <rect x="120" y="52" width="196" height="11" fill="#111827"/>
+  <rect x="150" y="184" width="166" height="11" fill="#111827"/>
+  <rect x="122.5" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(126.2 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">SCL</text>
+  <rect x="132.7" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(136.4 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">SDA</text>
+  <rect x="142.9" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(146.6 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">AREF</text>
+  <rect x="153.1" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(156.8 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">GND</text>
+  <rect x="163.3" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(167.0 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">13</text>
+  <rect x="173.5" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(177.2 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">12</text>
+  <rect x="183.7" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(187.4 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~11</text>
+  <rect x="193.9" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(197.6 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~10</text>
+  <rect x="204.1" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(207.8 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~9</text>
+  <rect x="214.3" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(218.0 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">8</text>
+  <rect x="228.5" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(232.2 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">7</text>
+  <rect x="238.7" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(242.4 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~6</text>
+  <rect x="248.9" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(252.6 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~5</text>
+  <rect x="259.1" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(262.8 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">4</text>
+  <rect x="269.3" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(273.0 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">~3</text>
+  <rect x="279.5" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(283.2 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">2</text>
+  <rect x="289.7" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(293.4 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">1</text>
+  <rect x="299.9" y="55" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(303.6 45) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="start">0</text>
+  <rect x="152.5" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(156.2 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">NC</text>
+  <rect x="163.3" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(167.0 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">IOREF</text>
+  <rect x="174.1" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(177.8 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">RES</text>
+  <rect x="184.9" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(188.6 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">3.3V</text>
+  <rect x="195.7" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(199.4 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">5V</text>
+  <rect x="206.5" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(210.2 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">GND</text>
+  <rect x="217.3" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(221.0 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">GND</text>
+  <rect x="228.1" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(231.8 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">VIN</text>
+  <rect x="244.9" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(248.6 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A0</text>
+  <rect x="255.7" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(259.4 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A1</text>
+  <rect x="266.5" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(270.2 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A2</text>
+  <rect x="277.3" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(281.0 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A3</text>
+  <rect x="288.1" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(291.8 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A4</text>
+  <rect x="298.9" y="187" width="3" height="5" fill="#94a3b8"/>
+  <text transform="translate(302.6 203) rotate(-90)" font-size="6.4" fill="#0f172a" text-anchor="end">A5</text>
+  <text x="170" y="250" font-size="10.5" fill="#475569" text-anchor="middle">USB-B (printer cable) · 7–12 V jack · 5 V logic</text>
+</svg>
+</div>
+<div>
+<h3>Arduino UNO (CH340 clone)</h3><span class="qty">× 1 · LineBot’s brain</span>
+<p>The classic Arduino, built around the ATmega328P microcontroller. It runs one program (a “sketch”) in a loop forever. It is simple, very hard to break, and has 5 V logic, so it connects directly to the IR sensors and the L298N. It's the same chip as the Arduino Nano, so every UNO pin number in this course works unchanged on a Nano.</p>
+<dl>
+<dt>Chip</dt><dd>ATmega328P, 16 MHz, 32 KB flash, 2 KB RAM</dd>
+<dt>I/O</dt><dd>D0–D13 digital (PWM on D3, D5, D6, D9, D10, D11, marked <code>~</code>), A0–A5 analog in (10-bit, 0–1023), which also work as digital pins</dd>
+<dt>Power</dt><dd>USB-B, or regulated 5 V into the <b>5V</b> pin, or 7–12 V into <b>VIN</b> or the barrel jack</dd>
+<dt>Headers</dt><dd><b>Female</b> sockets, so wires from the UNO to a module with male pins (L298N, IR sensors, NodeMCU) are <b>M–F</b> jumpers</dd>
+<dt>Used for</dt><dd>Reading 3 IR sensors, PD line-following, driving the L298N, receiving remote commands</dd>
+<dt>Watch out</dt><dd>Your clone uses a <b>CH340</b> USB chip: install its driver if no port appears. D0/D1 are the USB serial pins, so leave them free. The board's underside has bare solder joints, so <b>never lay it directly on the metal chassis</b>. Use plastic standoffs, or a piece of cardboard or foam tape underneath.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= ESP32 ======================= -->
+<article class="comp" id="c-esp32" data-robots="ros">
+<div class="pic">
+<figure class="photo"><img src="img/esp32.jpg" alt="Your ESP32 DevKit (38-pin)" loading="lazy"><figcaption>Your ESP32 DevKit (38-pin)</figcaption></figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="ESP32 DevKit 38-pin board drawing">
+  <rect x="30" y="62" width="300" height="96" rx="5" fill="#111827"/>
+  <rect x="6" y="88" width="34" height="44" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="12" y="99" width="22" height="22" fill="#94a3b8"/>
+  <rect x="48" y="80" width="14" height="11" rx="2" fill="#e5e7eb"/><text x="55" y="101" font-size="6.5" fill="#cbd5e1" text-anchor="middle">BOOT</text>
+  <rect x="48" y="128" width="14" height="11" rx="2" fill="#e5e7eb"/><text x="55" y="124" font-size="6.5" fill="#cbd5e1" text-anchor="middle">RST</text>
+  <rect x="80" y="96" width="22" height="22" fill="#1f2937" stroke="#334155"/>
+  <rect x="180" y="78" width="112" height="64" rx="3" fill="#cbd5e1" stroke="#94a3b8"/>
+  <text x="236" y="106" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">ESP-WROOM-32</text>
+  <text x="236" y="121" font-size="8" fill="#475569" text-anchor="middle">WiFi + Bluetooth</text>
+  <rect x="292" y="78" width="34" height="64" fill="#1e293b"/>
+  <path d="M298 86 h20 v9 h-16 v9 h16 v9 h-16 v9 h16 v9 h-20" fill="none" stroke="#facc15" stroke-width="2"/>
+  <circle cx="125" cy="107" r="4" fill="#ef4444"/>
+  <rect x="41.0" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(46.4 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">5V</text>
+  <rect x="56.4" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(61.8 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">CMD</text>
+  <rect x="71.8" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(77.2 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">SD3</text>
+  <rect x="87.2" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(92.6 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">SD2</text>
+  <rect x="102.6" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(108.0 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">13</text>
+  <rect x="118.0" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(123.4 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">GND</text>
+  <rect x="133.4" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(138.8 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">12</text>
+  <rect x="148.8" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(154.2 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">14</text>
+  <rect x="164.2" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(169.6 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">27</text>
+  <rect x="179.6" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(185.0 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">26</text>
+  <rect x="195.0" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(200.4 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">25</text>
+  <rect x="210.4" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(215.8 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">33</text>
+  <rect x="225.8" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(231.2 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">32</text>
+  <rect x="241.2" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(246.6 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">35</text>
+  <rect x="256.6" y="64" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(262.0 55) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="start">34</text>
+  <rect x="272.0" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(277.4 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">VN</text>
+  <rect x="287.4" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(292.8 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">VP</text>
+  <rect x="302.8" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(308.2 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">EN</text>
+  <rect x="318.2" y="64" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(323.6 55) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="start">3V3</text>
+  <rect x="41.0" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(46.4 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">CLK</text>
+  <rect x="56.4" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(61.8 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">SD0</text>
+  <rect x="71.8" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(77.2 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">SD1</text>
+  <rect x="87.2" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(92.6 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">15</text>
+  <rect x="102.6" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(108.0 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">2</text>
+  <rect x="118.0" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(123.4 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">0</text>
+  <rect x="133.4" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(138.8 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">4</text>
+  <rect x="148.8" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(154.2 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">16</text>
+  <rect x="164.2" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(169.6 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">17</text>
+  <rect x="179.6" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(185.0 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">5</text>
+  <rect x="195.0" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(200.4 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">18</text>
+  <rect x="210.4" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(215.8 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">19</text>
+  <rect x="225.8" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(231.2 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">GND</text>
+  <rect x="241.2" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(246.6 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">21</text>
+  <rect x="256.6" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(262.0 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">RX</text>
+  <rect x="272.0" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(277.4 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">TX</text>
+  <rect x="287.4" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(292.8 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">22</text>
+  <rect x="302.8" y="150" width="6" height="6" fill="#facc15"/>
+  <text font-weight="800" transform="translate(308.2 168) rotate(-90)" font-size="7" fill="#1d4ed8" text-anchor="end">23</text>
+  <rect x="318.2" y="150" width="6" height="6" fill="#facc15"/>
+  <text transform="translate(323.6 168) rotate(-90)" font-size="7" fill="#0f172a" text-anchor="end">GND</text>
+  <text x="170" y="218" font-size="10.5" fill="#475569" text-anchor="middle">38-pin DevKit · <tspan fill="#1d4ed8" font-weight="700">blue = used by ROSBot</tspan> · 3.3 V logic</text>
+</svg>
+</div>
+<div>
+<h3>ESP32 DevKit</h3><span class="qty">× 1 · ROSBot’s brain</span>
+<p>A much more powerful microcontroller (dual-core, 240 MHz) with built-in <b>WiFi and Bluetooth</b>. That makes it powerful enough to run <b>micro-ROS</b>, so it can be a real ROS 2 node that publishes sensor data and subscribes to drive commands over WiFi.</p>
+<dl>
+<dt>Chip</dt><dd>ESP32-D0WD, 2 × 240 MHz, 520 KB RAM, 4 MB flash</dd>
+<dt>I/O</dt><dd>~25 usable GPIO, PWM on any output (LEDC, 16 channels), interrupts on any pin, 12-bit ADC, I²C, SPI, 3 UARTs</dd>
+<dt>Power</dt><dd>USB, or 5 V into the <b>V5</b>/VIN pin. The onboard regulator makes 3.3 V.</dd>
+<dt>Used for</dt><dd>Motors, ultrasonic + servo, IMU, encoders, and micro-ROS over WiFi</dd>
+<dt>Watch out</dt><dd><b>3.3 V only. Inputs are not 5 V tolerant.</b> GPIO34–39 are input-only. GPIO6–11 belong to the flash chip, so never use them. If upload hangs at “Connecting…”, hold <kbd>BOOT</kbd>. Your board is the <b>38-pin</b> version: the silkscreen says <code>G25</code> for GPIO25 and <b>V5</b> (sometimes 5V) for VIN. It is too wide for one breadboard, so use F–F jumpers straight to the pins.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= ESP8266 ======================= -->
+<article class="comp" id="c-esp8266" data-robots="line remote">
+<div class="pic">
+<figure class="photo"><img src="img/nodemcu.jpg" alt="Your NodeMCU (ESP-12E, CP2102 USB chip)" loading="lazy"><figcaption>Your NodeMCU (ESP-12E, CP2102 USB chip)</figcaption></figure>
+<svg viewBox="0 0 340 200" role="img" aria-label="NodeMCU ESP8266 board drawing">
+  <defs><pattern id="pinEsp8266" x="46" y="0" width="17.5" height="200" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="8" height="200" fill="#facc15"/></pattern></defs>
+  <rect x="30" y="55" width="292" height="90" rx="5" fill="#0f172a"/>
+  <rect x="44" y="58" width="262" height="9" fill="url(#pinEsp8266)"/>
+  <rect x="44" y="133" width="262" height="9" fill="url(#pinEsp8266)"/>
+  <rect x="8" y="80" width="36" height="40" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="14" y="91" width="22" height="18" fill="#94a3b8"/>
+  <rect x="54" y="76" width="16" height="12" rx="2" fill="#e5e7eb"/><text x="62" y="98" font-size="7" fill="#cbd5e1" text-anchor="middle">RST</text>
+  <rect x="54" y="106" width="16" height="12" rx="2" fill="#e5e7eb"/><text x="62" y="128" font-size="7" fill="#cbd5e1" text-anchor="middle">FLASH</text>
+  <rect x="160" y="74" width="120" height="52" rx="3" fill="#cbd5e1" stroke="#94a3b8"/>
+  <text x="220" y="98" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">ESP8266MOD</text>
+  <text x="220" y="112" font-size="8" fill="#475569" text-anchor="middle">ESP-12E · WiFi</text>
+  <rect x="280" y="74" width="38" height="52" fill="#1e293b"/>
+  <path d="M286 82 h22 v8 h-18 v8 h18 v8 h-18 v8 h22" fill="none" stroke="#facc15" stroke-width="2"/>
+  <rect x="100" y="88" width="26" height="24" fill="#1f2937" stroke="#334155"/>
+  <g font-size="7.2" fill="#0f172a" text-anchor="middle">
+    <text y="50"><tspan x="50">VIN</tspan><tspan x="67.5">GND</tspan><tspan x="85">RST</tspan><tspan x="102.5">EN</tspan><tspan x="120">3V3</tspan><tspan x="137.5">GND</tspan><tspan x="155">CLK</tspan><tspan x="172.5">SD0</tspan><tspan x="190">CMD</tspan><tspan x="207.5">SD1</tspan><tspan x="225">SD2</tspan><tspan x="242.5">SD3</tspan><tspan x="260">RSV</tspan><tspan x="277.5">RSV</tspan><tspan x="295">A0</tspan></text>
+    <text y="155"><tspan x="50">3V3</tspan><tspan x="67.5">GND</tspan><tspan x="85">TX</tspan><tspan x="102.5">RX</tspan><tspan x="120">D8</tspan><tspan x="137.5">D7</tspan><tspan x="155">D6</tspan><tspan x="172.5">D5</tspan><tspan x="190">GND</tspan><tspan x="207.5">3V3</tspan><tspan x="225">D4</tspan><tspan x="242.5">D3</tspan><tspan x="260">D2</tspan><tspan x="277.5">D1</tspan><tspan x="295">D0</tspan></text>
+  </g>
+  <text x="170" y="185" font-size="11" fill="#475569" text-anchor="middle">NodeMCU v2/v3 · 3.3 V logic · D-names ≠ GPIO numbers</text>
+</svg>
+</div>
+<div>
+<h3>ESP8266 NodeMCU</h3><span class="qty">× 2 · gesture remote + LineBot radio</span>
+<p>The older, single-core cousin of the ESP32, still with WiFi. We use two of them as a wireless link with <b>ESP-NOW</b>, Espressif’s router-free radio protocol (your <code>projects/transmitter</code> code already does this). One sits in your hand with an IMU. The other rides on LineBot and passes commands to the UNO.</p>
+<dl>
+<dt>Chip</dt><dd>ESP8266, 80 MHz, WiFi 2.4 GHz</dd>
+<dt>I/O</dt><dd>D0–D8 (~11 GPIO), one analog input A0, I²C on D2 (SDA) / D1 (SCL)</dd>
+<dt>Power</dt><dd>USB or 5 V into <b>VIN</b></dd>
+<dt>Used for</dt><dd>Reading tilt from the IMU and sending commands (remote). Receiving them and forwarding over serial (robot).</dd>
+<dt>Watch out</dt><dd>Code names like <code>D4</code> are <b>not</b> GPIO numbers (D4 = GPIO2). D3, D4 and D8 affect booting. 3.3 V logic. <code>Serial1</code> can only transmit, on D4. That is exactly how we use it. Yours has a <b>CP2102</b> USB chip, so install the CP210x driver if no port appears.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= L298N ======================= -->
+<article class="comp" id="c-l298n" data-robots="line ros">
+<div class="pic">
+<figure class="photo"><img src="img/l298n.jpg" alt="Your L298N, with motor and logic wires attached" loading="lazy"><figcaption>Your L298N, with motor and logic wires attached</figcaption></figure>
+<svg viewBox="0 0 340 260" role="img" aria-label="L298N motor driver board drawing">
+  <rect x="70" y="30" width="200" height="200" rx="6" fill="#dc2626"/>
+  <rect x="112" y="22" width="116" height="88" rx="3" fill="#111827"/>
+  <g stroke="#374151" stroke-width="3"><path d="M124 26v80M136 26v80M148 26v80M160 26v80M172 26v80M184 26v80M196 26v80M208 26v80M220 26v80"/></g>
+  <text x="170" y="125" font-size="12" fill="#fff" font-weight="800" text-anchor="middle">L298N</text>
+  <rect x="62" y="118" width="34" height="56" rx="3" fill="#2563eb"/><circle cx="79" cy="132" r="7" fill="#cbd5e1"/><circle cx="79" cy="160" r="7" fill="#cbd5e1"/>
+  <rect x="244" y="118" width="34" height="56" rx="3" fill="#2563eb"/><circle cx="261" cy="132" r="7" fill="#cbd5e1"/><circle cx="261" cy="160" r="7" fill="#cbd5e1"/>
+  <rect x="90" y="196" width="84" height="34" rx="3" fill="#2563eb"/><circle cx="104" cy="213" r="7" fill="#cbd5e1"/><circle cx="132" cy="213" r="7" fill="#cbd5e1"/><circle cx="160" cy="213" r="7" fill="#cbd5e1"/>
+  <circle cx="125" cy="155" r="12" fill="#1f2937"/><circle cx="215" cy="155" r="12" fill="#1f2937"/>
+  <rect x="150" y="140" width="20" height="16" fill="#111827"/><text x="160" y="170" font-size="7" fill="#fecaca" text-anchor="middle">78M05</text>
+  <rect x="104" y="180" width="18" height="9" rx="2" fill="#111827"/><text x="113" y="177" font-size="7" fill="#fff" text-anchor="middle">5V-EN</text>
+  <g fill="#facc15"><rect x="186" y="212" width="6" height="6"/><rect x="198" y="212" width="6" height="6"/><rect x="210" y="212" width="6" height="6"/><rect x="222" y="212" width="6" height="6"/><rect x="234" y="212" width="6" height="6"/><rect x="246" y="212" width="6" height="6"/>
+  <rect x="186" y="200" width="6" height="6"/><rect x="246" y="200" width="6" height="6"/></g>
+  <rect x="184" y="198" width="10" height="22" rx="2" fill="#111827" opacity=".85"/><rect x="244" y="198" width="10" height="22" rx="2" fill="#111827" opacity=".85"/>
+  <g font-size="9" fill="#0f172a" font-weight="700">
+    <text x="56" y="135" text-anchor="end">OUT1</text><text x="56" y="163" text-anchor="end">OUT2</text>
+    <text x="284" y="135">OUT3</text><text x="284" y="163">OUT4</text>
+    <text x="104" y="246" text-anchor="middle">12V</text><text x="132" y="246" text-anchor="middle">GND</text><text x="160" y="246" text-anchor="middle">5V</text>
+  </g>
+  <g font-size="7.5" fill="#0f172a" text-anchor="middle"><text y="240"><tspan x="189">ENA</tspan><tspan x="201">IN1</tspan><tspan x="213">IN2</tspan><tspan x="225">IN3</tspan><tspan x="237">IN4</tspan><tspan x="249">ENB</tspan></text></g>
+  <text x="219" y="254" font-size="8" fill="#475569" text-anchor="middle">jumpers on ENA/ENB: remove for PWM</text>
+</svg>
+</div>
+<div>
+<h3>L298N dual motor driver</h3><span class="qty">× 2 · one per robot</span>
+<p>A microcontroller pin can supply about 20 mA, but a motor needs 200–1000 mA. The L298N is a pair of <b>H-bridges</b>: electronic switches that connect each motor to the battery in either direction, as told by small logic signals. It also has a 5 V regulator that powers your board.</p>
+<dl>
+<dt>Motor supply</dt><dd>5–35 V on <b>12V</b> terminal (our pack: 9–12.6 V)</dd>
+<dt>Current</dt><dd>up to 2 A per motor (needs the heatsink), plenty for TT motors</dd>
+<dt>Voltage drop</dt><dd>~2 V lost inside the chip, so 11 V in gives ~9 V at the motor</dd>
+<dt>5 V out</dt><dd>From the onboard 78M05 regulator when the <b>5V-EN jumper is on</b> and supply ≤ 12 V. Up to ~500 mA.</dd>
+<dt>Logic pins</dt><dd><b>ENA/ENB</b> = speed (PWM), <b>IN1/IN2</b> = left motor direction, <b>IN3/IN4</b> = right motor direction. 3.3 V logic works.</dd>
+<dt>Watch out</dt><dd>Remove the ENA/ENB jumpers or PWM won't work (they tie enable to 5 V = always full speed). TT motors are rated 3–6 V and you are feeding them ~9 V, so the code caps PWM at 180–200 out of 255.</dd>
+</dl>
+</div>
+</article>
+
+<figure class="figure">
+<svg viewBox="0 0 900 300" role="img" aria-label="H-bridge: four switches around a motor; closing opposite pairs reverses the current">
+  <g font-size="14">
+  <!-- left: forward -->
+  <text x="220" y="26" text-anchor="middle" font-weight="800" font-size="16">IN1 = HIGH, IN2 = LOW → forward</text>
+  <path d="M60 60 H380 M60 270 H380" stroke="#0f172a" stroke-width="3"/>
+  <text x="40" y="65" text-anchor="end" fill="#dc2626" font-weight="700">+V</text><text x="40" y="275" text-anchor="end" font-weight="700">GND</text>
+  <path d="M120 60 V100 M120 140 V230 M120 250 V270 M320 60 V100 M320 140 V230 M320 250 V270" stroke="#0f172a" stroke-width="3"/>
+  <path d="M120 100 V140" stroke="#16a34a" stroke-width="4"/><text x="88" y="125" fill="#16a34a" font-weight="700">S1</text>
+  <path d="M320 100 L345 135" stroke="#94a3b8" stroke-width="4"/><text x="352" y="125" fill="#94a3b8" font-weight="700">S2</text>
+  <path d="M120 230 L145 250" stroke="#94a3b8" stroke-width="4"/><text x="88" y="245" fill="#94a3b8" font-weight="700">S3</text>
+  <path d="M320 230 V250" stroke="#16a34a" stroke-width="4"/><text x="335" y="245" fill="#16a34a" font-weight="700">S4</text>
+  <path d="M120 185 H185 M255 185 H320" stroke="#0f172a" stroke-width="3"/>
+  <circle cx="220" cy="185" r="34" fill="#fef3c7" stroke="#0f172a" stroke-width="3"/><text x="220" y="191" text-anchor="middle" font-weight="800" font-size="18">M</text>
+  <path d="M135 75 V170 H180" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M262 200 H305 V260" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="220" y="240" text-anchor="middle" fill="#ea580c" font-weight="700">current →</text>
+  <!-- right: backward -->
+  <text x="680" y="26" text-anchor="middle" font-weight="800" font-size="16">IN1 = LOW, IN2 = HIGH → backward</text>
+  <path d="M520 60 H840 M520 270 H840" stroke="#0f172a" stroke-width="3"/>
+  <path d="M580 60 V100 M580 140 V230 M580 250 V270 M780 60 V100 M780 140 V230 M780 250 V270" stroke="#0f172a" stroke-width="3"/>
+  <path d="M580 100 L605 135" stroke="#94a3b8" stroke-width="4"/><text x="548" y="125" fill="#94a3b8" font-weight="700">S1</text>
+  <path d="M780 100 V140" stroke="#16a34a" stroke-width="4"/><text x="795" y="125" fill="#16a34a" font-weight="700">S2</text>
+  <path d="M580 230 V250" stroke="#16a34a" stroke-width="4"/><text x="548" y="245" fill="#16a34a" font-weight="700">S3</text>
+  <path d="M780 230 L805 250" stroke="#94a3b8" stroke-width="4"/><text x="812" y="245" fill="#94a3b8" font-weight="700">S4</text>
+  <path d="M580 185 H645 M715 185 H780" stroke="#0f172a" stroke-width="3"/>
+  <circle cx="680" cy="185" r="34" fill="#fef3c7" stroke="#0f172a" stroke-width="3"/><text x="680" y="191" text-anchor="middle" font-weight="800" font-size="18">M</text>
+  <path d="M765 75 V170 H720" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M638 200 H595 V260" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="680" y="240" text-anchor="middle" fill="#ea580c" font-weight="700">← current</text>
+  </g>
+</svg>
+<figcaption>An H-bridge closes diagonal pairs of switches so current flows through the motor one way or the other. ENA switches the whole bridge on and off very fast (PWM) to set speed.</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+<tr><th>ENA</th><th>IN1</th><th>IN2</th><th>Left motor</th><th>How to write it</th></tr>
+<tr><td>PWM 0–255</td><td>HIGH</td><td>LOW</td><td>Forward at that speed</td><td><code>setMotor(ENA, IN1, IN2, +150)</code></td></tr>
+<tr><td>PWM 0–255</td><td>LOW</td><td>HIGH</td><td>Backward</td><td><code>setMotor(ENA, IN1, IN2, -150)</code></td></tr>
+<tr><td>any</td><td>LOW</td><td>LOW</td><td>Coast (free-wheel)</td><td><code>setMotor(ENA, IN1, IN2, 0)</code></td></tr>
+<tr><td>HIGH</td><td>HIGH</td><td>HIGH</td><td>Brake (short-circuit stop)</td><td>(not used)</td></tr>
+</table></div>
+<p>The right motor works the same with ENB, IN3, IN4.</p>
+
+<!-- ======================= MOTOR / CHASSIS ======================= -->
+<article class="comp" id="c-motor" data-robots="line ros">
+<div class="pic">
+<figure class="photo"><img src="img/chassis-metal.jpg" alt="Red metal chassis with ball caster" loading="lazy"><figcaption>Chassis A: red metal + ball caster → LineBot</figcaption></figure>
+<figure class="photo"><img src="img/chassis-acrylic.jpg" alt="Clear acrylic chassis with encoder discs, BMS and switch" loading="lazy"><figcaption>Chassis B: clear acrylic + encoder discs → ROSBot</figcaption></figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="TT gear motor and wheel drawing">
+  <circle cx="85" cy="110" r="70" fill="#1f2937"/>
+  <circle cx="85" cy="110" r="70" fill="none" stroke="#374151" stroke-width="6" stroke-dasharray="4 6"/>
+  <circle cx="85" cy="110" r="46" fill="#facc15"/>
+  <g stroke="#eab308" stroke-width="7"><path d="M85 68v84M43 110h84M55 80l60 60M115 80l-60 60"/></g>
+  <circle cx="85" cy="110" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><rect x="80" y="104" width="10" height="12" fill="#a16207"/>
+  <rect x="170" y="78" width="104" height="64" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+  <circle cx="196" cy="110" r="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><rect x="193" y="104" width="6" height="12" fill="#ca8a04"/>
+  <rect x="180" y="70" width="12" height="10" fill="#facc15" stroke="#ca8a04"/><rect x="250" y="70" width="12" height="10" fill="#facc15" stroke="#ca8a04"/>
+  <rect x="274" y="86" width="50" height="48" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <rect x="320" y="94" width="8" height="32" rx="2" fill="#94a3b8"/>
+  <path d="M326 100 C 340 90, 336 60, 320 50" stroke="#dc2626" stroke-width="3" fill="none"/>
+  <path d="M326 120 C 345 130, 340 170, 320 180" stroke="#0f172a" stroke-width="3" fill="none"/>
+  <text x="222" y="114" font-size="11" font-weight="700" fill="#713f12" text-anchor="middle">1:48</text>
+  <text x="248" y="168" font-size="11" fill="#475569" text-anchor="middle">TT gear motor (3–6 V)</text>
+  <text x="85" y="205" font-size="11" fill="#475569" text-anchor="middle">65 mm wheel</text>
+</svg>
+</div>
+<div>
+<h3>TT gear motors, wheels and chassis</h3><span class="qty">× 2 kits · 2 motors each</span>
+<p>Each robot is a <b>differential drive</b>: two powered wheels plus a free caster. Driving both wheels forward goes straight. Running them at different speeds turns. Running them in opposite directions spins on the spot.</p>
+<dl>
+<dt>Motor</dt><dd>Brushed DC, 3–6 V, 1:48 gearbox, ~200 RPM at 6 V, ~0.2 A running, ~1 A stalled</dd>
+<dt>Wheel</dt><dd>65 mm diameter, so one revolution ≈ 20.4 cm</dd>
+<dt>Your chassis</dt><dd><b>A, red metal</b>, with a steel ball caster: it's low and stiff, which suits LineBot. Drive it <b>caster-first</b>, with the IR sensors in front of the caster. <b>B, clear acrylic</b>, with a swivel caster, slotted encoder discs already on the motor shafts, a BMS and a switch: that is ROSBot.</dd>
+<dt>Assembly</dt><dd>Solder wires to the motor tabs before mounting. Put the battery low and between the wheels so the robot doesn't tip.</dd>
+<dt>Watch out</dt><dd>Two “identical” motors never run at exactly the same speed. That's why a robot drifts at equal PWM, and why we use feedback (line sensors, IMU, encoders). Add a 100 nF capacitor across each motor's tabs if the ESP32 resets randomly (it reduces electrical noise). <b>The metal chassis conducts electricity:</b> insulate every board from it, and make sure no bare wire end or screw terminal can touch it.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= BATTERY ======================= -->
+<article class="comp" id="c-battery" data-robots="line ros">
+<div class="pic">
+<figure class="photo"><img src="img/battery-pack-11v.jpg" alt="Your ready-made 11.1 V pack" loading="lazy"><figcaption>Pack 1: ready-made 11.1 V, 2600 mAh, DC plugs → LineBot</figcaption></figure>
+<figure class="photo"><img src="img/battery-18650.jpg" alt="Your 3 × 18650 cells (2600 mAh) in their holder" loading="lazy"><figcaption>Pack 2: 3 × 18650 (2600 mAh) in a holder → ROSBot</figcaption></figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="Three-cell 18650 battery holder and rocker switch">
+  <rect x="20" y="36" width="230" height="150" rx="8" fill="#111827"/>
+  <g>
+    <rect x="34" y="48" width="190" height="36" rx="10" fill="#0d9488"/><rect x="224" y="58" width="12" height="16" rx="3" fill="#cbd5e1"/><text x="130" y="71" font-size="11" fill="#ccfbf1" text-anchor="middle">18650  3.7 V   +</text>
+    <rect x="46" y="96" width="190" height="36" rx="10" fill="#0d9488"/><rect x="34" y="106" width="12" height="16" rx="3" fill="#cbd5e1"/><text x="140" y="119" font-size="11" fill="#ccfbf1" text-anchor="middle">+   18650  3.7 V</text>
+    <rect x="34" y="144" width="190" height="36" rx="10" fill="#0d9488"/><rect x="224" y="154" width="12" height="16" rx="3" fill="#cbd5e1"/><text x="130" y="167" font-size="11" fill="#ccfbf1" text-anchor="middle">18650  3.7 V   +</text>
+  </g>
+  <path d="M250 60 C 270 60, 270 70, 285 70" stroke="#dc2626" stroke-width="4" fill="none"/>
+  <path d="M250 165 C 280 165, 290 150, 300 150" stroke="#0f172a" stroke-width="4" fill="none"/>
+  <rect x="285" y="52" width="46" height="36" rx="5" fill="#1f2937"/>
+  <path d="M292 80 L 300 60 L 324 64 L 324 80 z" fill="#ef4444"/><text x="308" y="104" font-size="10" fill="#475569" text-anchor="middle">switch</text>
+  <text x="300" y="168" font-size="10" fill="#475569">GND</text>
+  <text x="135" y="208" font-size="11" fill="#475569" text-anchor="middle">3 cells in series = 11.1 V nominal (9.0–12.6 V)</text>
+</svg>
+</div>
+<div>
+<h3>Battery packs (3S Li-ion, 11.1 V) and switch</h3><span class="qty">× 2 packs · × 1 switch</span>
+<p>Three lithium-ion cells in series. Each cell is 3.0 V (empty) to 4.2 V (full), so the pack gives <b>9.0–12.6 V</b>. That is a good match for the L298N, whose 5 V regulator needs at least ~7 V in.</p>
+<dl>
+<dt>Wiring</dt><dd>Pack <b>+</b> → switch → L298N <b>12V</b>. Pack <b>−</b> → L298N <b>GND</b>.</dd>
+<dt>Pack 1 (LineBot)</dt><dd>A ready-made 3-cell pack (“11.1V/12V, 2600 mAh”) with a female DC jack, plus a male DC plug lead with red and black wires. Screw the red wire into L298N <b>12V</b> and the black into <b>GND</b>. The plug is LineBot's on/off switch. Packs like this normally have a protection board inside the wrap. <b>Before first use, check polarity with a multimeter</b> on the plug lead: red should read + about 11–12.6 V.</dd>
+<dt>Pack 2 (ROSBot)</dt><dd>3 loose 18650 cells in a holder, protected by the <a href="#c-bms">BMS board</a>, switched by the rocker switch.</dd>
+<dt>Pack 2 cells</dt><dd>EASTAR ICR18650, 3.7 V, 2600 mAh: a good match. They have <b>no built-in protection</b>, which is why the <a href="#c-bms">BMS board</a> matters.</dd>
+<dt>Charging</dt><dd>Only with a <b>12.6 V Li-ion (3S) charger</b>. A “12 V” wall adapter is not a charger.</dd>
+<dt>Runtime</dt><dd>2600 mAh gives roughly 1.5–2.5 hours of driving</dd>
+<dt>Switch</dt><dd>Always in the + wire. Off means the whole robot is dead, which is the safest state for rewiring.</dd>
+<dt>Watch out</dt><dd>Always put cells in matching the + marks in the holder: one reversed cell drops the pack to ~3.7 V and heats it. Use <b>red for +</b> and black for − on every battery wire, so nobody guesses. See the <a href="basecamp-safety.html#safety">battery rules</a>.</dd>
+</dl>
+</div>
+</article>
+
+
+<!-- ======================= BMS ======================= -->
+<article class="comp" id="c-bms" data-robots="ros">
+<div class="pic">
+<figure class="photo"><img src="img/bms-3s.jpg" alt="Your 3S 20A BMS board" loading="lazy"><figcaption>Your 3S 20 A BMS board</figcaption></figure>
+<svg viewBox="0 0 370 250" role="img" aria-label="How three cells connect to a 3S BMS board">
+  <g font-size="10">
+  <rect x="20" y="20" width="110" height="44" rx="8" fill="#7c3aed"/><text x="75" y="46" fill="#fff" text-anchor="middle" font-weight="700">cell 3</text>
+  <rect x="20" y="92" width="110" height="44" rx="8" fill="#7c3aed"/><text x="75" y="118" fill="#fff" text-anchor="middle" font-weight="700">cell 2</text>
+  <rect x="20" y="164" width="110" height="44" rx="8" fill="#7c3aed"/><text x="75" y="190" fill="#fff" text-anchor="middle" font-weight="700">cell 1</text>
+  <g fill="#ede9fe" font-size="11" font-weight="800"><text x="26" y="33">+</text><text x="26" y="60">−</text><text x="26" y="105">+</text><text x="26" y="132">−</text><text x="26" y="177">+</text><text x="26" y="204">−</text></g>
+  <path d="M75 64 V92 M75 136 V164" stroke="#0f172a" stroke-width="3"/>
+  <rect x="190" y="14" width="70" height="210" rx="6" fill="#16a34a"/><text x="225" y="120" fill="#fff" font-weight="800" text-anchor="middle" transform="rotate(-90 225 120)">3S BMS</text>
+  <g fill="#e5e7eb"><rect x="184" y="30" width="12" height="10"/><rect x="184" y="73" width="12" height="10"/><rect x="184" y="145" width="12" height="10"/><rect x="184" y="203" width="12" height="10"/><rect x="254" y="190" width="12" height="10"/></g>
+  <path d="M130 35 H184" stroke="#dc2626" stroke-width="3"/>
+  <path d="M75 78 H184" stroke="#f97316" stroke-width="2.5"/><circle cx="75" cy="78" r="4" fill="#f97316"/>
+  <path d="M75 150 H184" stroke="#f97316" stroke-width="2.5"/><circle cx="75" cy="150" r="4" fill="#f97316"/>
+  <path d="M130 208 H184" stroke="#0f172a" stroke-width="3"/>
+  <g font-size="9.5" font-weight="700"><text x="140" y="30" fill="#b91c1c">12.6V / B+</text><text x="140" y="73" fill="#c2410c">8.4V (B2)</text><text x="140" y="145" fill="#c2410c">4.2V (B1)</text><text x="140" y="203">B−</text></g>
+  <path d="M260 35 H300 V60" stroke="#dc2626" stroke-width="3" fill="none"/><text x="304" y="58" fill="#b91c1c" font-weight="700">P+/B+ →</text><text x="304" y="70" fill="#475569">switch</text>
+  <path d="M266 195 H300" stroke="#0f172a" stroke-width="3"/><text x="304" y="199" font-weight="700">P−</text><text x="304" y="211" fill="#475569">→ L298N</text><text x="304" y="223" fill="#475569">GND</text>
+  <text x="170" y="244" text-anchor="middle" fill="#475569" font-size="10">orange = balance wires to the joints between cells</text>
+  </g>
+</svg>
+</div>
+<div>
+<h3>3S BMS protection board</h3><span class="qty">× 1 · ROSBot’s 18650 pack · 20 A, 12.6 V</span>
+<p>A Battery Management System sits between the cells and the robot. It disconnects the robot if any cell drops too low (about 2.5–2.8 V), if a cell is overcharged (above ~4.25 V), or if the current gets dangerously high (a short circuit). Your cells have no protection of their own, so this board is your safety net.</p>
+<dl>
+<dt>Cell wires</dt><dd><b>B−</b> to pack −. <b>4.2V</b> pad (B1) to the joint between cell 1 and cell 2. <b>8.4V</b> pad (B2) to the joint between cell 2 and cell 3. <b>12.6V</b> pad (B+) to pack +. The pad names are the voltages you should measure on them, against B−, with full cells.</dd>
+<dt>Robot wires</dt><dd>The robot's <b>−</b> goes to <b>P−</b> (the load output; on many boards the protection works only on this wire). The robot's <b>+</b> comes from B+/P+, through the switch.</dd>
+<dt>Charging</dt><dd>Only with a <b>3S Li-ion charger (12.6 V, CC/CV)</b> on P+/P−, or take the cells out and use a proper 18650 charger. Never use a plain 12 V adapter.</dd>
+<dt>Check it</dt><dd>With a multimeter against B−, read ~3.7, ~7.4, ~11.1 V on the 4.2V, 8.4V and 12.6V pads. Then read the same ~11 V between P+ and P−. Some boards stay off until a charger is connected once.</dd>
+<dt>Watch out</dt><dd><b>In your photo only two wires are connected</b> (blue on ⊖, black on ⊕). Without the two middle balance wires, the board cannot watch each cell, and some boards won't switch on at all. Also, the black wire is on <b>+</b>: swap it for a red one or mark it with red tape before someone connects it backwards. The BMS belongs to ROSBot's 18650 holder. LineBot's ready-made pack has its own protection inside.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= IR SENSOR ======================= -->
+<article class="comp" id="c-ir" data-robots="line">
+<div class="pic">
+<figure class="photo"><img src="img/ir-hw201.jpg" alt="Your HW-201 IR module: pins OUT · GND · VCC" loading="lazy"><figcaption>Your HW-201 IR module: pins OUT · GND · VCC</figcaption></figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="HW-201 IR obstacle sensor module, plus a side view of how it senses black and white">
+  <rect x="70" y="38" width="220" height="70" rx="4" fill="#2563eb"/>
+  <rect x="18" y="44" width="56" height="20" rx="10" fill="#e2e8f0" stroke="#94a3b8"/><rect x="66" y="48" width="10" height="12" fill="#cbd5e1"/>
+  <rect x="18" y="82" width="56" height="20" rx="10" fill="#111827"/><rect x="66" y="86" width="10" height="12" fill="#111827"/>
+  <text x="44" y="38" font-size="8.5" fill="#475569" text-anchor="middle">IR LED (clear)</text>
+  <text x="44" y="116" font-size="8.5" fill="#475569" text-anchor="middle">receiver (black)</text>
+  <rect x="118" y="54" width="36" height="22" fill="#111827"/><g fill="#94a3b8"><rect x="121" y="50" width="3" height="4"/><rect x="129" y="50" width="3" height="4"/><rect x="137" y="50" width="3" height="4"/><rect x="145" y="50" width="3" height="4"/><rect x="121" y="76" width="3" height="4"/><rect x="129" y="76" width="3" height="4"/><rect x="137" y="76" width="3" height="4"/><rect x="145" y="76" width="3" height="4"/></g>
+  <rect x="170" y="50" width="28" height="28" rx="3" fill="#1d4ed8" stroke="#bfdbfe"/><path d="M177 64h14M184 57v14" stroke="#fff" stroke-width="3"/>
+  <rect x="214" y="48" width="9" height="6" fill="#ef4444"/><rect x="214" y="90" width="9" height="6" fill="#22c55e"/>
+  <text x="226" y="54" font-size="7.5" fill="#dbeafe">PWR</text><text x="226" y="96" font-size="7.5" fill="#dbeafe">OBS</text>
+  <text x="180" y="100" font-size="9" fill="#dbeafe" font-weight="700" text-anchor="middle">HW-201</text>
+  <g fill="#facc15"><rect x="290" y="50" width="18" height="5"/><rect x="290" y="70" width="18" height="5"/><rect x="290" y="90" width="18" height="5"/></g>
+  <g font-size="9" font-weight="700" fill="#0f172a"><text x="312" y="56">OUT</text><text x="312" y="76">GND</text><text x="312" y="96">VCC</text></g>
+  <text x="136" y="94" font-size="7.5" fill="#dbeafe" text-anchor="middle">LM393</text>
+  <!-- principle -->
+  <rect x="20" y="196" width="120" height="14" fill="#f8fafc" stroke="#cbd5e1"/><rect x="140" y="196" width="120" height="14" fill="#111"/>
+  <rect x="55" y="146" width="40" height="18" rx="3" fill="#2563eb"/><rect x="175" y="146" width="40" height="18" rx="3" fill="#2563eb"/>
+  <path d="M64 164 L 75 194 L 86 164" stroke="#ef4444" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  <path d="M184 164 L 195 194" stroke="#ef4444" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  <text x="80" y="140" font-size="9" text-anchor="middle" fill="#475569">LEDs pointing down, ~1 cm</text>
+  <text x="80" y="224" font-size="9.5" text-anchor="middle" fill="#15803d" font-weight="700">white: reflects → LOW</text>
+  <text x="200" y="224" font-size="9.5" text-anchor="middle" fill="#b91c1c" font-weight="700">black: absorbs → HIGH</text>
+</svg>
+</div>
+<div>
+<h3>IR sensor module (HW-201)</h3><span class="qty">× 3 · LineBot’s eyes</span>
+<p>Your modules are <b>HW-201 IR obstacle sensors</b>. A clear infrared LED shines out and the black receiver next to it measures how much light bounces back. A comparator chip (LM393) turns that into a clean digital signal, and the blue potentiometer sets the threshold. They are made to detect obstacles in front of them, but <b>pointed at the floor from about 1 cm</b> they tell white from black, which is all a line follower needs.</p>
+<dl>
+<dt>Pins</dt><dd><b>OUT · GND · VCC</b>, in that order on your board (other modules use a different order, so always read the labels)</dd>
+<dt>Supply</dt><dd>3.3–5 V (use 5 V on the UNO, <b>3.3 V on the ESP32</b>)</dd>
+<dt>Output</dt><dd>Digital only (no analog pin): <b>LOW over white, HIGH over black</b>. The second LED (OBS) lights when it sees white. Check with sketch 01.</dd>
+<dt>Mounting</dt><dd>Mount the board vertically, or bend the two LEDs down 90°, so both point straight at the floor <b>5–15 mm</b> above it. Keep the clear and black LEDs side by side, not one behind the other.</dd>
+<dt>Used for</dt><dd>3 sensors in a row for line following (LineBot). Spare idea: one pointing forward makes a cheap obstacle detector.</dd>
+<dt>Watch out</dt><dd>Sunlight contains lots of IR and will confuse it. Shield the sensors or work away from windows. Re-tune the pot whenever you change height or floor: turn it until the OBS LED is on over white paper and off over the tape.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= ENCODER ======================= -->
+<article class="comp" id="c-encoder" data-robots="ros">
+<div class="pic">
+<figure class="photo"><img src="img/chassis-acrylic.jpg" alt="Slotted encoder discs on the acrylic chassis motors" loading="lazy" style="object-position:50% 30%"><figcaption>Your discs: black, slotted, on the inner motor shafts</figcaption></figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="Slotted encoder disc read by a U-shaped slot sensor, producing a square wave">
+  <circle cx="105" cy="110" r="78" fill="#1f2937"/>
+  <rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(0 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(18 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(36 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(54 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(72 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(90 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(108 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(126 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(144 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(162 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(180 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(198 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(216 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(234 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(252 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(270 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(288 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(306 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(324 105 110)"/><rect x="102" y="38" width="6" height="16" rx="1" fill="#fff" transform="rotate(342 105 110)"/>
+  <circle cx="105" cy="110" r="22" fill="#374151" stroke="#64748b" stroke-width="2"/>
+  <path d="M100 104 h10 v12 h-10z" fill="#cbd5e1"/>
+  <path d="M86 18 h38 v40 h-10 v-28 h-18 v28 h-10z" fill="#111827" stroke="#475569"/>
+  <rect x="124" y="20" width="56" height="18" rx="3" fill="#2563eb"/>
+  <text x="200" y="22" font-size="9.5" fill="#475569">U-shaped slot sensor</text><text x="200" y="34" font-size="9.5" fill="#475569">(LM393 speed module)</text>
+  <path d="M200 205 h12 v-30 h12 v30 h12 v-30 h12 v30 h12 v-30 h12 v30 h12 v-30 h12 v30 h12" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="200" y="166" font-size="10" fill="#15803d">OUT: 1 pulse per slot</text>
+  <text x="105" y="222" font-size="10" fill="#475569" text-anchor="middle">20 slots → 20 ticks / revolution</text>
+</svg>
+</div>
+<div>
+<h3>Optical wheel encoder (slotted disc)</h3><span class="qty">× 2 · ROSBot odometry</span>
+<p>A black disc with slots turns with the wheel. A light beam shines through the slots, so every slot that passes makes one pulse. Counting pulses tells you how far each wheel has turned. This is <b>odometry</b>.</p>
+<dl>
+<dt>Sensor</dt><dd>Slotted discs are made for a <b>U-shaped slot sensor</b> (“LM393 speed sensor”, H206 or FC-03, very cheap). The disc edge runs through the U: LED on one side, receiver on the other. Pins: VCC, GND, D0 (digital), A0 (ignore).</dd>
+<dt>No slot sensor?</dt><dd>Your HW-201 modules look at reflected light, and black plastic and an empty slot are both dark to them. Make the disc readable: cover the face of each black spoke with white paint marker or thin white tape, leaving the slots open. Then point an HW-201 at the disc face from 3–5 mm away. LineBot needs all 3 HW-201s, so this only works for the Day 3 lab.</dd>
+<dt>Maths</dt><dd>distance = ticks × π × D / N.  With D = 65 mm and N = 20 slots: <b>10.2 mm per tick</b>.</dd>
+<dt>Speed</dt><dd>RPM = (ticks in Δt / N) / Δt × 60</dd>
+<dt>Reading it</dt><dd>Connect the sensor OUT to an <b>interrupt</b> pin so no tick is missed (ESP32 GPIO34/35)</dd>
+<dt>Watch out</dt><dd>One sensor per wheel can't tell forward from backward, so the code uses the motor direction instead. Mount the sensor rigidly: if it wobbles you get extra ticks. Count the slots on <i>your</i> disc and set <code>STRIPES</code> in the code to that number.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= SERVO ======================= -->
+<article class="comp" id="c-servo" data-robots="ros">
+<div class="pic">
+<figure class="photo"><img src="img/servo-sg90.jpg" alt="Your TowerPro SG90" loading="lazy"><figcaption>Your TowerPro SG90</figcaption></figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="SG90 micro servo drawing with its control pulse">
+  <rect x="120" y="70" width="140" height="92" rx="6" fill="#2563eb"/>
+  <rect x="98" y="96" width="184" height="14" rx="3" fill="#1d4ed8"/><circle cx="108" cy="103" r="3.5" fill="#e2e8f0"/><circle cx="272" cy="103" r="3.5" fill="#e2e8f0"/>
+  <rect x="130" y="50" width="80" height="22" rx="4" fill="#2563eb"/>
+  <circle cx="155" cy="48" r="9" fill="#f8fafc" stroke="#94a3b8"/>
+  <path d="M110 44 Q155 30 200 44 Q155 58 110 44z" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="190" y="140" font-size="13" font-weight="800" fill="#dbeafe" text-anchor="middle">SG90</text>
+  <path d="M120 150 C 80 150, 70 170, 30 170" stroke="#78350f" stroke-width="4" fill="none"/>
+  <path d="M120 154 C 82 156, 72 180, 30 180" stroke="#dc2626" stroke-width="4" fill="none"/>
+  <path d="M120 158 C 84 162, 74 190, 30 190" stroke="#f97316" stroke-width="4" fill="none"/>
+  <g font-size="9" font-weight="700"><text x="26" y="173" text-anchor="end" fill="#78350f">GND</text><text x="26" y="183" text-anchor="end" fill="#dc2626">5V</text><text x="26" y="193" text-anchor="end" fill="#ea580c">SIG</text></g>
+  <path d="M200 205 h10 v-18 h12 v18 h60 v-18 h12 v18 h20" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="270" y="182" font-size="9" fill="#475569" text-anchor="middle">0.5–2.4 ms every 20 ms</text>
+</svg>
+</div>
+<div>
+<h3>SG90 micro servo</h3><span class="qty">× 1 · turns ROSBot’s ultrasonic “head”</span>
+<p>A small motor with a gearbox, a position sensor and its own control circuit. You don't tell it a speed, you tell it an <b>angle</b>, using the width of a pulse sent 50 times per second. Mount the ultrasonic sensor on its horn and you get a scanning radar.</p>
+<dl>
+<dt>Supply</dt><dd>4.8–6 V (the L298N 5 V output works)</dd>
+<dt>Signal</dt><dd>50 Hz pulse: ~0.5 ms = 0°, ~1.45 ms = 90°, ~2.4 ms = 180°</dd>
+<dt>Wires</dt><dd><b>Brown</b> GND · <b>Red</b> +5 V · <b>Orange</b> signal</dd>
+<dt>Current</dt><dd>~150 mA moving, up to ~650 mA if blocked</dd>
+<dt>Watch out</dt><dd>When it moves, the current spike can brown out the ESP32 (random resets). Put a <b>470 µF capacitor</b> across its 5 V and GND, and move it in small steps. Don't twist the horn by hand, because that strips the plastic gears.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= ULTRASONIC ======================= -->
+<article class="comp" id="c-ultra" data-robots="ros">
+<div class="pic">
+<figure class="photo"><img src="img/hc-sr04.jpg" alt="Your HC-SR04 (newer multi-mode version)" loading="lazy"><figcaption>Your HC-SR04 (newer multi-mode version)</figcaption></figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="HC-SR04 ultrasonic distance sensor drawing">
+  <defs><pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#64748b"/></pattern></defs>
+  <rect x="30" y="40" width="280" height="100" rx="5" fill="#1e40af"/>
+  <circle cx="100" cy="90" r="40" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><circle cx="100" cy="90" r="30" fill="url(#mesh)"/>
+  <circle cx="240" cy="90" r="40" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><circle cx="240" cy="90" r="30" fill="url(#mesh)"/>
+  <ellipse cx="170" cy="62" rx="16" ry="7" fill="#cbd5e1" stroke="#64748b"/>
+  <text x="100" y="146" font-size="11" fill="#fff" text-anchor="middle" font-weight="700" dy="-16">T</text>
+  <text x="240" y="146" font-size="11" fill="#fff" text-anchor="middle" font-weight="700" dy="-16">R</text>
+  <text x="170" y="100" font-size="11" fill="#dbeafe" text-anchor="middle" font-weight="700">HC-SR04</text>
+  <g fill="#facc15"><rect x="140" y="140" width="6" height="18"/><rect x="160" y="140" width="6" height="18"/><rect x="180" y="140" width="6" height="18"/><rect x="200" y="140" width="6" height="18"/></g>
+  <g font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a"><text x="143" y="172">VCC</text><text x="163" y="172">Trig</text><text x="183" y="172">Echo</text><text x="203" y="172">Gnd</text></g>
+  <path d="M100 30 q -14 -12 0 -24 M112 30 q -14 -12 0 -24" stroke="#f97316" fill="none" stroke-width="2"/>
+  <path d="M240 6 q 14 12 0 24 M228 6 q 14 12 0 24" stroke="#16a34a" fill="none" stroke-width="2"/>
+  <text x="170" y="200" font-size="11" fill="#475569" text-anchor="middle">40 kHz sound out (T) → echo back (R)</text>
+</svg>
+</div>
+<div>
+<h3>HC-SR04 ultrasonic distance sensor</h3><span class="qty">× 1 · ROSBot’s obstacle sensor</span>
+<p>Works like a bat. Send a 10 µs pulse on <b>Trig</b> and the sensor fires eight 40 kHz sound clicks. It then holds <b>Echo</b> HIGH until the echo returns. The longer Echo stays HIGH, the farther away the object is.</p>
+<dl>
+<dt>Your version</dt><dd>The pins are labelled <code>Trig_RX_SCL_I/O</code> and <code>Echo_TX_SDA</code>. This is the newer HC-SR04 that can also talk over UART or I²C. Out of the box it works exactly like the classic one (Trig/Echo), which is how we use it.</dd>
+<dt>Supply</dt><dd>5 V. Many of the newer boards are rated 3–5.5 V, but range is shorter at 3.3 V, so we stay with 5 V and the divider.</dd>
+<dt>Range</dt><dd>2–400 cm, ~15° cone, ~3 mm resolution</dd>
+<dt>Formula</dt><dd>distance (cm) = echo time (µs) × 0.0343 / 2 ≈ time / 58</dd>
+<dt>Watch out</dt><dd><b>Echo is a 5 V signal, so use the <a href="basecamp-safety.html#logic-levels">1 kΩ/2 kΩ divider</a> before the ESP32.</b> Soft (cloth) or slanted surfaces scatter the sound and give no echo. Two sensors pinging at once confuse each other.</dd>
+</dl>
+</div>
+</article>
+
+<figure class="figure">
+<svg viewBox="0 0 900 230" role="img" aria-label="Ultrasonic timing diagram">
+  <g font-size="14">
+  <text x="20" y="55" font-weight="700">Trig</text>
+  <path d="M90 60 H150 V30 H180 V60 H860" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <text x="165" y="22" text-anchor="middle" fill="#2563eb">10 µs</text>
+  <text x="20" y="125" font-weight="700">Sound</text>
+  <path d="M190 120 l5 -12 l5 24 l5 -24 l5 24 l5 -24 l5 24 l5 -24 l5 24 l5 -12" fill="none" stroke="#f97316" stroke-width="2.5"/>
+  <text x="270" y="125" fill="#ea580c">8 × 40 kHz burst out …</text>
+  <path d="M650 120 l4 -8 l4 16 l4 -16 l4 16 l4 -16 l4 16 l4 -8" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="690" y="125" fill="#15803d">… echo returns</text>
+  <text x="20" y="195" font-weight="700">Echo</text>
+  <path d="M90 200 H240 V170 H660 V200 H860" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <path d="M245 160 H655" stroke="#0f172a" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="450" y="152" text-anchor="middle" font-weight="700">t (µs) → distance = t × 0.0343 / 2</text>
+  </g>
+</svg>
+<figcaption><code>pulseIn(ECHO, HIGH)</code> measures the time Echo stays HIGH. Divide by 2 because the sound travels there and back.</figcaption>
+</figure>
+
+<!-- ======================= IMU ======================= -->
+<article class="comp" id="c-imu" data-robots="ros remote">
+<div class="pic">
+<figure class="photo"><img src="img/mpu6050.jpg" alt="Your MPU-6050 (GY-521), back side with pin names" loading="lazy"><figcaption>Your MPU-6050 (GY-521), back side with pin names</figcaption></figure>
+<svg viewBox="0 0 340 230" role="img" aria-label="GY-521 MPU-6050 IMU board with axis arrows">
+  <defs><marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+  <rect x="70" y="56" width="200" height="140" rx="6" fill="#4338ca"/>
+  <circle cx="86" cy="182" r="7" fill="#e0e7ff"/><circle cx="254" cy="182" r="7" fill="#e0e7ff"/>
+  <g fill="#facc15"><rect x="84" y="60" width="8" height="10"/><rect x="108" y="60" width="8" height="10"/><rect x="132" y="60" width="8" height="10"/><rect x="156" y="60" width="8" height="10"/><rect x="180" y="60" width="8" height="10"/><rect x="204" y="60" width="8" height="10"/><rect x="228" y="60" width="8" height="10"/><rect x="252" y="60" width="8" height="10"/></g>
+  <g font-size="9" font-weight="700" text-anchor="middle" fill="#0f172a"><text y="50"><tspan x="88">VCC</tspan><tspan x="112">GND</tspan><tspan x="136">SCL</tspan><tspan x="160">SDA</tspan><tspan x="184">XDA</tspan><tspan x="208">XCL</tspan><tspan x="232">AD0</tspan><tspan x="256">INT</tspan></text></g>
+  <rect x="150" y="110" width="40" height="40" fill="#111827"/><circle cx="157" cy="117" r="2" fill="#64748b"/>
+  <text x="170" y="167" font-size="9" fill="#e0e7ff" text-anchor="middle">MPU-6050</text>
+  <path d="M170 130 H245" stroke="#dc2626" stroke-width="3" marker-end="url(#arB)"/><text x="250" y="126" font-size="13" font-weight="800" fill="#dc2626">X</text>
+  <path d="M170 130 V82" stroke="#dc2626" stroke-width="3" marker-end="url(#arB)"/><text x="176" y="90" font-size="13" font-weight="800" fill="#dc2626">Y</text>
+  <circle cx="120" cy="130" r="9" fill="none" stroke="#dc2626" stroke-width="2.5"/><circle cx="120" cy="130" r="2.5" fill="#dc2626"/><text x="100" y="126" font-size="13" font-weight="800" fill="#dc2626">Z</text>
+  <text x="170" y="218" font-size="11" fill="#475569" text-anchor="middle">Yaw = rotation about Z (robot turning)</text>
+</svg>
+</div>
+<div>
+<h3>IMU: MPU-6050 (GY-521 board)</h3><span class="qty">× 2 · ROSBot heading + gesture remote</span>
+<p>An Inertial Measurement Unit. The <b>accelerometer</b> measures acceleration, including gravity, so when it's still it tells you which way is down: <i>tilt</i> (pitch and roll). The <b>gyroscope</b> measures how fast it is rotating. Add that up over time and you get the angle turned, which is the robot's <i>yaw</i>, or heading.</p>
+<dl>
+<dt>Bus</dt><dd>I²C: SDA + SCL, address 0x68 (0x69 if AD0 is HIGH)</dd>
+<dt>Supply</dt><dd>GY-521 board: 3.3–5 V (it has its own regulator). Use 3.3 V with ESP boards.</dd>
+<dt>Ranges</dt><dd>Accel ±2 g (16384 counts/g), gyro ±250 °/s (131 counts per °/s) by default</dd>
+<dt>Used for</dt><dd>Remote: tilt → drive command. ROSBot: yaw for turning by exact angles.</dd>
+<dt>Watch out</dt><dd>The gyro has a small offset, so yaw slowly <b>drifts</b>. That's why the code calibrates for 2 s at startup (keep it still!). The accelerometer is noisy while the robot moves. The pins come loose: solder the header in before use. Leave XDA, XCL and INT unconnected, and leave AD0 unconnected (address 0x68).</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= BREADBOARD / LED / RESISTOR ======================= -->
+<article class="comp" id="c-proto" data-robots="line ros">
+<div class="pic">
+<div class="photos" style="grid-template-columns:1fr 1fr; margin:0 0 10px">
+<figure class="photo" style="grid-row:span 2"><img src="img/breadboard.jpg" alt="Your full-size breadboard" loading="lazy"><figcaption>Breadboard</figcaption></figure>
+<figure class="photo"><img src="img/leds.jpg" alt="Your 3 mm LEDs" loading="lazy"><figcaption>3 mm LEDs</figcaption></figure>
+<figure class="photo"><img src="img/resistors.jpg" alt="Your resistors" loading="lazy"><figcaption>Resistors</figcaption></figure>
+</div>
+<svg viewBox="0 0 340 250" role="img" aria-label="Breadboard internal connections and an LED circuit">
+  <g font-size="10">
+  <rect x="10" y="10" width="320" height="112" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <path d="M20 22 H320" stroke="#dc2626" stroke-width="2"/><path d="M20 112 H320" stroke="#2563eb" stroke-width="2"/>
+  <text x="22" y="34" fill="#b91c1c" font-weight="700">+ rail: whole row joined</text>
+  <text x="22" y="106" fill="#1d4ed8" font-weight="700">− rail</text>
+  <rect x="10" y="63" width="320" height="6" fill="#e2e8f0"/>
+  <g fill="#94a3b8"><rect x="120" y="38" width="3.5" height="3.5"/><rect x="120" y="43.5" width="3.5" height="3.5"/><rect x="120" y="49" width="3.5" height="3.5"/><rect x="120" y="54.5" width="3.5" height="3.5"/><rect x="120" y="60" width="3.5" height="3.5"/><rect x="120" y="72" width="3.5" height="3.5"/><rect x="120" y="77.5" width="3.5" height="3.5"/><rect x="120" y="83" width="3.5" height="3.5"/><rect x="120" y="88.5" width="3.5" height="3.5"/><rect x="120" y="94" width="3.5" height="3.5"/><rect x="134" y="38" width="3.5" height="3.5"/><rect x="134" y="43.5" width="3.5" height="3.5"/><rect x="134" y="49" width="3.5" height="3.5"/><rect x="134" y="54.5" width="3.5" height="3.5"/><rect x="134" y="60" width="3.5" height="3.5"/><rect x="134" y="72" width="3.5" height="3.5"/><rect x="134" y="77.5" width="3.5" height="3.5"/><rect x="134" y="83" width="3.5" height="3.5"/><rect x="134" y="88.5" width="3.5" height="3.5"/><rect x="134" y="94" width="3.5" height="3.5"/><rect x="148" y="38" width="3.5" height="3.5"/><rect x="148" y="43.5" width="3.5" height="3.5"/><rect x="148" y="49" width="3.5" height="3.5"/><rect x="148" y="54.5" width="3.5" height="3.5"/><rect x="148" y="60" width="3.5" height="3.5"/><rect x="148" y="72" width="3.5" height="3.5"/><rect x="148" y="77.5" width="3.5" height="3.5"/><rect x="148" y="83" width="3.5" height="3.5"/><rect x="148" y="88.5" width="3.5" height="3.5"/><rect x="148" y="94" width="3.5" height="3.5"/><rect x="162" y="38" width="3.5" height="3.5"/><rect x="162" y="43.5" width="3.5" height="3.5"/><rect x="162" y="49" width="3.5" height="3.5"/><rect x="162" y="54.5" width="3.5" height="3.5"/><rect x="162" y="60" width="3.5" height="3.5"/><rect x="162" y="72" width="3.5" height="3.5"/><rect x="162" y="77.5" width="3.5" height="3.5"/><rect x="162" y="83" width="3.5" height="3.5"/><rect x="162" y="88.5" width="3.5" height="3.5"/><rect x="162" y="94" width="3.5" height="3.5"/><rect x="176" y="38" width="3.5" height="3.5"/><rect x="176" y="43.5" width="3.5" height="3.5"/><rect x="176" y="49" width="3.5" height="3.5"/><rect x="176" y="54.5" width="3.5" height="3.5"/><rect x="176" y="60" width="3.5" height="3.5"/><rect x="176" y="72" width="3.5" height="3.5"/><rect x="176" y="77.5" width="3.5" height="3.5"/><rect x="176" y="83" width="3.5" height="3.5"/><rect x="176" y="88.5" width="3.5" height="3.5"/><rect x="176" y="94" width="3.5" height="3.5"/><rect x="190" y="38" width="3.5" height="3.5"/><rect x="190" y="43.5" width="3.5" height="3.5"/><rect x="190" y="49" width="3.5" height="3.5"/><rect x="190" y="54.5" width="3.5" height="3.5"/><rect x="190" y="60" width="3.5" height="3.5"/><rect x="190" y="72" width="3.5" height="3.5"/><rect x="190" y="77.5" width="3.5" height="3.5"/><rect x="190" y="83" width="3.5" height="3.5"/><rect x="190" y="88.5" width="3.5" height="3.5"/><rect x="190" y="94" width="3.5" height="3.5"/><rect x="204" y="38" width="3.5" height="3.5"/><rect x="204" y="43.5" width="3.5" height="3.5"/><rect x="204" y="49" width="3.5" height="3.5"/><rect x="204" y="54.5" width="3.5" height="3.5"/><rect x="204" y="60" width="3.5" height="3.5"/><rect x="204" y="72" width="3.5" height="3.5"/><rect x="204" y="77.5" width="3.5" height="3.5"/><rect x="204" y="83" width="3.5" height="3.5"/><rect x="204" y="88.5" width="3.5" height="3.5"/><rect x="204" y="94" width="3.5" height="3.5"/><rect x="218" y="38" width="3.5" height="3.5"/><rect x="218" y="43.5" width="3.5" height="3.5"/><rect x="218" y="49" width="3.5" height="3.5"/><rect x="218" y="54.5" width="3.5" height="3.5"/><rect x="218" y="60" width="3.5" height="3.5"/><rect x="218" y="72" width="3.5" height="3.5"/><rect x="218" y="77.5" width="3.5" height="3.5"/><rect x="218" y="83" width="3.5" height="3.5"/><rect x="218" y="88.5" width="3.5" height="3.5"/><rect x="218" y="94" width="3.5" height="3.5"/><rect x="232" y="38" width="3.5" height="3.5"/><rect x="232" y="43.5" width="3.5" height="3.5"/><rect x="232" y="49" width="3.5" height="3.5"/><rect x="232" y="54.5" width="3.5" height="3.5"/><rect x="232" y="60" width="3.5" height="3.5"/><rect x="232" y="72" width="3.5" height="3.5"/><rect x="232" y="77.5" width="3.5" height="3.5"/><rect x="232" y="83" width="3.5" height="3.5"/><rect x="232" y="88.5" width="3.5" height="3.5"/><rect x="232" y="94" width="3.5" height="3.5"/><rect x="246" y="38" width="3.5" height="3.5"/><rect x="246" y="43.5" width="3.5" height="3.5"/><rect x="246" y="49" width="3.5" height="3.5"/><rect x="246" y="54.5" width="3.5" height="3.5"/><rect x="246" y="60" width="3.5" height="3.5"/><rect x="246" y="72" width="3.5" height="3.5"/><rect x="246" y="77.5" width="3.5" height="3.5"/><rect x="246" y="83" width="3.5" height="3.5"/><rect x="246" y="88.5" width="3.5" height="3.5"/><rect x="246" y="94" width="3.5" height="3.5"/><rect x="260" y="38" width="3.5" height="3.5"/><rect x="260" y="43.5" width="3.5" height="3.5"/><rect x="260" y="49" width="3.5" height="3.5"/><rect x="260" y="54.5" width="3.5" height="3.5"/><rect x="260" y="60" width="3.5" height="3.5"/><rect x="260" y="72" width="3.5" height="3.5"/><rect x="260" y="77.5" width="3.5" height="3.5"/><rect x="260" y="83" width="3.5" height="3.5"/><rect x="260" y="88.5" width="3.5" height="3.5"/><rect x="260" y="94" width="3.5" height="3.5"/><rect x="274" y="38" width="3.5" height="3.5"/><rect x="274" y="43.5" width="3.5" height="3.5"/><rect x="274" y="49" width="3.5" height="3.5"/><rect x="274" y="54.5" width="3.5" height="3.5"/><rect x="274" y="60" width="3.5" height="3.5"/><rect x="274" y="72" width="3.5" height="3.5"/><rect x="274" y="77.5" width="3.5" height="3.5"/><rect x="274" y="83" width="3.5" height="3.5"/><rect x="274" y="88.5" width="3.5" height="3.5"/><rect x="274" y="94" width="3.5" height="3.5"/><rect x="288" y="38" width="3.5" height="3.5"/><rect x="288" y="43.5" width="3.5" height="3.5"/><rect x="288" y="49" width="3.5" height="3.5"/><rect x="288" y="54.5" width="3.5" height="3.5"/><rect x="288" y="60" width="3.5" height="3.5"/><rect x="288" y="72" width="3.5" height="3.5"/><rect x="288" y="77.5" width="3.5" height="3.5"/><rect x="288" y="83" width="3.5" height="3.5"/><rect x="288" y="88.5" width="3.5" height="3.5"/><rect x="288" y="94" width="3.5" height="3.5"/><rect x="302" y="38" width="3.5" height="3.5"/><rect x="302" y="43.5" width="3.5" height="3.5"/><rect x="302" y="49" width="3.5" height="3.5"/><rect x="302" y="54.5" width="3.5" height="3.5"/><rect x="302" y="60" width="3.5" height="3.5"/><rect x="302" y="72" width="3.5" height="3.5"/><rect x="302" y="77.5" width="3.5" height="3.5"/><rect x="302" y="83" width="3.5" height="3.5"/><rect x="302" y="88.5" width="3.5" height="3.5"/><rect x="302" y="94" width="3.5" height="3.5"/><rect x="316" y="38" width="3.5" height="3.5"/><rect x="316" y="43.5" width="3.5" height="3.5"/><rect x="316" y="49" width="3.5" height="3.5"/><rect x="316" y="54.5" width="3.5" height="3.5"/><rect x="316" y="60" width="3.5" height="3.5"/><rect x="316" y="72" width="3.5" height="3.5"/><rect x="316" y="77.5" width="3.5" height="3.5"/><rect x="316" y="83" width="3.5" height="3.5"/><rect x="316" y="88.5" width="3.5" height="3.5"/><rect x="316" y="94" width="3.5" height="3.5"/></g>
+  <rect x="159" y="35" width="10" height="30" rx="3" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="159" y="69" width="10" height="30" rx="3" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="22" y="52" fill="#15803d" font-weight="700">each short column</text><text x="22" y="64" fill="#15803d" font-weight="700">of 5 is joined</text>
+  <text x="22" y="82" fill="#475569">centre gap: sides</text><text x="22" y="93" fill="#475569">NOT joined</text>
+  <!-- LED circuit -->
+  <text x="20" y="150" font-weight="800" font-size="11">LED circuit</text>
+  <rect x="20" y="162" width="50" height="26" rx="4" fill="#1d4ed8"/><text x="45" y="179" fill="#fff" text-anchor="middle" font-weight="700">D2</text>
+  <path d="M70 175 H100" stroke="#0f172a" stroke-width="2"/>
+  <path d="M100 175 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l5 8" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="125" y="160" text-anchor="middle" font-weight="700">1 kΩ</text>
+  <path d="M150 175 H180" stroke="#0f172a" stroke-width="2"/>
+  <path d="M180 163 V187 L204 175 Z" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/><path d="M204 163 V187" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M208 160 l8 -8 M214 164 l8 -8" stroke="#16a34a" stroke-width="1.5"/>
+  <path d="M204 175 H240 V200" fill="none" stroke="#0f172a" stroke-width="2"/><path d="M228 200 H252 M232 205 H248 M236 210 H244" stroke="#0f172a" stroke-width="2"/>
+  <text x="258" y="206">GND</text>
+  <text x="180" y="204" text-anchor="middle" fill="#475569" font-size="9">long leg (+)</text><text x="180" y="214" text-anchor="middle" fill="#475569" font-size="9">→ short leg (−)</text>
+  <text x="170" y="238" text-anchor="middle" fill="#475569">I = (5 V − 2 V) / 1000 Ω = 3 mA: clearly visible, very safe</text>
+  </g>
+</svg>
+</div>
+<div>
+<h3>Breadboard, LEDs and resistors</h3><span class="qty">× 1 breadboard · ~9 LEDs · 5 resistors</span>
+<p>A <b>breadboard</b> lets you build circuits without soldering. Push wires and component legs into the holes, and metal clips underneath join them. A <b>resistor</b> limits current. An <b>LED</b> (light-emitting diode) lights when current flows from its long leg (+, anode) to its short leg (−, cathode, on the flat side of the rim). It needs a resistor in series, or it burns out (or burns the pin).</p>
+<dl>
+<dt>Breadboard</dt><dd>Full size, 830 holes. Each short column of 5 holes is one connection. The long rails along the edges are + and −. On some boards the rails are split in the middle, so check with a multimeter or bridge them with a wire.</dd>
+<dt>Yours comes apart</dt><dd>It's made of 4 strips. Peel off a <b>power-rail strip</b> for each robot and stick it on the deck as the 5 V / GND bus (this replaces the “mini breadboard” on the layouts). The ESP32 38-pin is too wide for a normal breadboard: separate the two middle strips by about 18 mm and it fits across them with free holes on both sides.</dd>
+<dt>Resistors</dt><dd>Blue body = 1 % metal film, 5 colour bands. Yours look like <b>brown-black-black-brown-brown = 1 kΩ</b>. Measure one with a multimeter to be sure. You have 5. <b>3 go to the ultrasonic divider</b> (1 kΩ on top, two 1 kΩ in series = 2 kΩ below) and 2 go to LineBot's status LEDs.</dd>
+<dt>LEDs</dt><dd>3 mm red, green, blue. ~2 V forward voltage (blue ~3 V). Through 1 kΩ: 2–3 mA from 5 V and 0.3–1.3 mA from 3.3 V, enough to see indoors.</dd>
+<dt>Used for</dt><dd>Day 1: Blink an external LED. LineBot: <b>green on D2</b> = line-following (AUTO), <b>red on D4</b> = stopped. Sketch 03 drives them already. Without them the code still runs.</dd>
+<dt>Watch out</dt><dd>An LED put in backwards just stays dark, so turn it round. An LED <b>without</b> a resistor straight on 5 V dies instantly. Never put anything straight across the + and − rails.</dd>
+</dl>
+</div>
+</article>
+
+<!-- ======================= MISC ======================= -->
+<article class="comp" id="c-misc" data-robots="line ros">
+<div class="pic">
+<figure class="photo"><img src="img/ball.jpg" alt="Your orange ball (ping-pong size)" loading="lazy"><figcaption>Your orange ball (ping-pong size)</figcaption></figure>
+<svg viewBox="0 0 340 200" role="img" aria-label="Orange ball and the three kinds of jumper wire">
+  <circle cx="80" cy="95" r="58" fill="#f97316"/><ellipse cx="62" cy="72" rx="16" ry="10" fill="#fdba74" opacity=".8"/>
+  <path d="M30 70 Q80 105 130 70" stroke="#c2410c" stroke-width="2.5" fill="none"/>
+  <text x="80" y="178" font-size="11" fill="#475569" text-anchor="middle">bright, one colour = easy to see</text>
+  <g stroke-width="4" fill="none"><path d="M180 40 C 230 20, 260 60, 310 40" stroke="#dc2626"/><path d="M180 95 C 230 75, 260 115, 310 95" stroke="#16a34a"/><path d="M180 150 C 230 130, 260 170, 310 150" stroke="#2563eb"/></g>
+  <g fill="#cbd5e1"><rect x="166" y="37" width="14" height="6"/><rect x="310" y="37" width="14" height="6"/><rect x="166" y="92" width="14" height="6"/></g>
+  <g fill="#111827"><rect x="310" y="88" width="18" height="14" rx="2"/><rect x="162" y="143" width="18" height="14" rx="2"/><rect x="310" y="143" width="18" height="14" rx="2"/></g>
+  <g font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="245" y="62">M–M (breadboard)</text><text x="245" y="117">M–F</text><text x="245" y="172">F–F (module to module)</text></g>
+</svg>
+</div>
+<div>
+<h3>Orange ball and jumper wires</h3><span class="qty">× 1 ball · lots of wires</span>
+<p><b>The orange ball</b> (ping-pong size, ~4 cm) is the vision target. Orange stands out strongly in <b>HSV colour space</b> (hue ≈ 5–25 in OpenCV), so a webcam can find it with a simple colour filter. Your <code>projects/ball_control</code> scripts already do this. On Day 5 it becomes a ROS 2 node that steers ROSBot.</p>
+<p><b>Jumper wires.</b> Most modules have <i>male</i> header pins, so module-to-module needs <b>F–F</b> wires. Use <b>M–F</b> for module-to-breadboard and <b>M–M</b> within a breadboard. Ends work loose as a robot vibrates, so a dab of hot glue or a zip tie on wire bundles prevents most “it worked yesterday” bugs.</p>
+</div>
+</article>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>Open-collector outputs.</b> The HW-201's LM393 comparator can only pull its output LOW; a pull-up resistor on the module makes the HIGH. That's why it works at 3.3 V and 5 V: the HIGH level is whatever VCC you give it.</li>
+<li><b>MPU-6050 settings.</b> The code uses ±250 °/s and ±2 g, the most sensitive ranges. The digital low-pass filter (register 0x1A) trades latency for noise. Try DLPF 3 (44 Hz) on a vibrating robot.</li>
+<li><b>Ultrasonic physics.</b> The speed of sound is about 331.3 + 0.606·T m/s (T in °C). Between 15 °C and 35 °C a 2 m reading shifts by ~7 cm. Compensate with a temperature reading if you need accuracy.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="basecamp-arduino.html">← ⚡ Arduino & power</a><div class="nexts"><a class="next t-line" href="linebot-loadout.html">Next: 🧩 LineBot: load & wire →</a><a class="next t-ros" href="rosbot-loadout.html">Next: 🧩 ROSBot: load & wire →</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

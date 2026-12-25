@@ -123,7 +123,7 @@ ros2 topic pub --once /servo_angle std_msgs/msg/Int32 "{data: 150}"   # look lef
 </div>
 
 <pre class="sh" data-lang="bash"><code># 1. find the right colour range under the room's light
-python3 path/to/IIT_Robotics_Workshop/course/code/tools/hsv_tuner.py
+python3 path/to/course/code/tools/hsv_tuner.py
 
 # 2. joystick mode with the laptop webcam
 ros2 run workshop_bot ball_tracker --ros-args -p mode:=joystick -p camera:=0

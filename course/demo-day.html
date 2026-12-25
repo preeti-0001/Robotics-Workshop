@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Day · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="F" data-track="final">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="on">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-final">
+  <div class="lh-left">
+    <span class="lh-chip">Finale · Level 1</span>
+    <h1><span class="lh-icon">🏆</span>Demo Day</h1>
+    <div class="lh-meta"><span>⏱ half day</span><span>⭐ 240 XP</span><span>🏅 Badge: 🏆 Roboticist</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Both robots, four challenges, one quiz. Show what you built, explain how it works and tell the story of one bug you fixed. That's what real engineers do at a design review.</p></div>
+<div class="missions" data-level="F"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 240 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="F-c1" data-xp="50"><span class="mtext">Challenge 1: LineBot time trial</span><span class="mxp">+50 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="F-c2" data-xp="50"><span class="mtext">Challenge 2: gesture slalom</span><span class="mxp">+50 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="F-c3" data-xp="50"><span class="mtext">Challenge 3: ROSBot ball rally</span><span class="mxp">+50 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="F-c4" data-xp="50"><span class="mtext">Challenge 4: autonomous explorer</span><span class="mxp">+50 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="F-quiz" data-xp="40"><span class="mtext">Answer all 10 quiz questions without peeking</span><span class="mxp">+40 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="challenges">
+<h2>Demo-day challenges</h2>
+<div class="grid g2">
+<div class="card"><h4>1 · LineBot time trial</h4><p>Fastest clean lap of the track. Leaving the line costs a +5 s penalty, and you get three attempts. A thick black bar marks the finish (the robot stops itself).</p><p><b>Shows:</b> PD tuning, sensor placement.</p></div>
+<div class="card"><h4>2 · Gesture slalom</h4><p>Drive LineBot with the gesture remote around 5 cones and back. Each touched cone costs +3 s. Bonus: press FLASH to hand over to line-following for the last straight.</p><p><b>Shows:</b> ESP-NOW, IMU tilt, mode switching.</p></div>
+<div class="card"><h4>3 · ROSBot ball rally</h4><p>Using only the orange ball (joystick mode), guide ROSBot through a gate, around a box and into a parking square. The firmware's 15 cm obstacle stop must never be triggered.</p><p><b>Shows:</b> OpenCV, ROS 2 topics, micro-ROS.</p></div>
+<div class="card"><h4>4 · Autonomous explorer</h4><p>ROSBot runs the wanderer node in a box “arena” for 2 minutes. Each wall touch costs a point. Show <code>rqt_graph</code> and a live <code>rqt_plot</code> of /distance while it runs.</p><p><b>Shows:</b> closed-loop autonomy in ROS 2.</p></div>
+</div>
+<div class="callout note"><p><b>Stretch goals for fast teams:</b> turn exactly 90° using <code>/yaw</code> in a Python node • publish odometry (x, y, θ) from the encoder ticks • scan with the servo and build a polar “radar” plot in Python • make LineBot report its mode to ROS 2 through the NodeMCU • add a reconnect loop to the micro-ROS firmware.</p></div>
+</section>
+<section id="quiz">
+<h2>Check your understanding</h2>
+<details class="q"><summary>1. Why can't you connect the HC-SR04 Echo pin straight to the ESP32?</summary><p>Echo outputs 5 V, and ESP32 inputs are only rated for 3.3 V. A 1 kΩ/2 kΩ divider scales 5 V to 3.33 V.</p></details>
+<details class="q"><summary>2. What does analogWrite(5, 64) do to a motor through the L298N?</summary><p>It sets ENA to a 25 % duty-cycle PWM signal, so the motor gets about a quarter of the available voltage on average and runs slowly (it may not move at all if 25 % is below its starting threshold).</p></details>
+<details class="q"><summary>3. Why must every GND be connected together?</summary><p>Voltages are measured relative to a reference. If two boards don't share GND, a HIGH from one has no defined meaning for the other, and signals become random or don't work.</p></details>
+<details class="q"><summary>4. In the PD line follower, what does the D term do?</summary><p>It reacts to how fast the error is changing and opposes sudden changes, which damps the wobble that a P-only controller has at higher speeds.</p></details>
+<details class="q"><summary>5. A Twist has linear.x = 0 and angular.z = −1.0. What does ROSBot do?</summary><p>It spins on the spot clockwise (to the right) at about 1 rad/s. The left wheel goes forward and the right goes backward.</p></details>
+<details class="q"><summary>6. Name the difference between a topic and a service.</summary><p>A topic is a continuous one-way stream (publish/subscribe, many-to-many). A service is a one-off request with a response, like calling a function on another node.</p></details>
+<details class="q"><summary>7. Why does ROSBot need a micro-ROS agent but the laptop nodes don't?</summary><p>Full ROS 2 (DDS) is too heavy for a microcontroller. micro-ROS uses the lightweight XRCE-DDS protocol, and the agent translates between it and normal DDS.</p></details>
+<details class="q"><summary>8. Encoder disc with 20 slots, 65 mm wheel: how far is 100 ticks?</summary><p>100 × π × 0.065 / 20 ≈ 1.02 m.</p></details>
+<details class="q"><summary>9. Why does the yaw value drift but pitch and roll don't?</summary><p>Yaw comes from integrating the gyro, so any small offset adds up over time. Pitch and roll come from the direction of gravity measured by the accelerometer, which is an absolute reference. Yaw has no gravity reference.</p></details>
+<details class="q"><summary>10. What two safety features stop ROSBot from driving into a wall when the laptop crashes?</summary><p>(1) The command timeout: no /cmd_vel for 0.5 s → motors stop. (2) The firmware refuses forward motion when /distance &lt; 15 cm.</p></details>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>Odometry.</b> Integrate x += d·cos θ, y += d·sin θ from encoder distance d and IMU yaw θ, then publish <code>nav_msgs/Odometry</code> and a TF. RViz will draw ROSBot's path.</li>
+<li><b>Next steps.</b> Swap the ultrasonic for a cheap 2D LiDAR and you can run SLAM Toolbox and Nav2, the same stack that runs commercial robots.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="rosbot-microros.html">← 🛰️ micro-ROS</a><div class="nexts"><a class="next" href="index.html">Back to the map 🗺️</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

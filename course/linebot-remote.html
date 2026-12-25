@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesture remote · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="L3" data-track="line">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="on">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-line">
+  <div class="lh-left">
+    <span class="lh-chip">LineBot track · Level 3</span>
+    <h1><span class="lh-icon">✋</span>Gesture remote</h1>
+    <div class="lh-meta"><span>⏱ 2 h</span><span>⭐ 190 XP</span><span>🏅 Badge: ✋ Jedi Hands</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Drive LineBot by tilting your hand. A NodeMCU with an IMU in your hand reads the tilt and beams a command letter by radio to the second NodeMCU on the robot. Wire the remote in the mini-game first.</p></div>
+<div class="missions" data-level="L3"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 190 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="L3-wire" data-xp="30" disabled><span class="mtext">Wire the remote in the mini-game<span class="auto">auto: complete the game</span></span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-tx" data-xp="30"><span class="mtext">Upload sketch 04 to the remote and see commands in the Serial Monitor</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-rx" data-xp="30"><span class="mtext">Upload sketch 05 to LineBot's NodeMCU radio</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-drive" data-xp="60"><span class="mtext">Drive LineBot round an obstacle by tilting your hand</span><span class="mxp">+60 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-auto" data-xp="40"><span class="mtext">Press FLASH to hand over to line-following mode (green LED on)</span><span class="mxp">+40 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section class="game" id="wiring">
+<h2>Mini-game · Wire the remote</h2>
+<p class="kicker">Tap a pin, then tap the pin it connects to. A correct wire snaps into place; a wrong one sparks. 4 wires.
+<b>Guided</b> mode names both pins; <b>Engineer</b> mode only tells you what the wire is for. Beat your best time!</p>
+<div class="wiregame" data-game="wiring"><script type="application/json">{"id": "wg-remote", "mission": "L3-wire", "robot": "Gesture remote", "w": 1000, "h": 340, "comps": [{"id": "node", "name": "NodeMCU (remote)", "x": 160, "y": 100, "w": 220, "color": "#0f172a", "pins": [{"id": "v33", "label": "3V3", "side": "right"}, {"id": "gnd", "label": "GND", "side": "right"}, {"id": "d1", "label": "D1", "side": "right"}, {"id": "d2", "label": "D2", "side": "right"}], "img": "img/nodemcu.jpg"}, {"id": "imu", "name": "MPU-6050", "x": 620, "y": 100, "w": 200, "color": "#4338ca", "pins": [{"id": "vcc", "label": "VCC", "side": "left"}, {"id": "gnd", "label": "GND", "side": "left"}, {"id": "scl", "label": "SCL", "side": "left"}, {"id": "sda", "label": "SDA", "side": "left"}], "img": "img/mpu6050.jpg"}], "stages": [{"name": "Hand controller", "icon": "✋", "wires": [{"a": "node.v33", "b": "imu.vcc", "color": "#7c3aed", "desc": "IMU power from 3.3 V"}, {"a": "node.gnd", "b": "imu.gnd", "color": "#0f172a", "desc": "Common ground"}, {"a": "node.d2", "b": "imu.sda", "color": "#2563eb", "desc": "I²C data (the code says Wire.begin(D2, D1))"}, {"a": "node.d1", "b": "imu.scl", "color": "#0891b2", "desc": "I²C clock"}]}]}</script></div>
+</section>
+<div class="partstrip"><b>LineBot parts:</b> <a href="parts-codex.html#c-uno" class="pchip"><img src="img/uno.jpg" alt="">Arduino UNO</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ir" class="pchip"><img src="img/ir-hw201.jpg" alt="">HW-201 IR sensor × 3</a><a href="parts-codex.html#c-esp8266" class="pchip"><img src="img/nodemcu.jpg" alt="">NodeMCU ESP8266</a><a href="parts-codex.html#c-battery" class="pchip"><img src="img/battery-pack-11v.jpg" alt="">11.1 V Li-ion pack</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/leds.jpg" alt="">Green + red LED, 2 × 1 kΩ</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/breadboard.jpg" alt="">Breadboard rail strip</a></div>
+<section id="remote">
+<h2>Gesture remote for LineBot <span class="pill c">2 × NodeMCU + IMU</span></h2>
+<p class="kicker">Tilt your hand to drive. This builds on the ESP-NOW code already in <code>projects/transmitter</code>, but the remote now sends one command letter, which LineBot's UNO understands.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 980 300" role="img" aria-label="Gesture remote wiring and the radio chain to LineBot">
+  <defs><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+  <g font-size="12">
+  <rect x="30" y="60" width="170" height="150" rx="8" fill="#4338ca"/>
+  <text x="80" y="140" fill="#fff" font-weight="800" font-size="14" text-anchor="middle">MPU-6050</text>
+  <g fill="#e0e7ff" font-weight="700" text-anchor="end"><text x="192" y="94">VCC</text><text x="192" y="124">GND</text><text x="192" y="154">SCL</text><text x="192" y="184">SDA</text></g>
+  <rect x="330" y="50" width="170" height="170" rx="8" fill="#0f172a"/>
+  <text x="440" y="130" fill="#fff" font-weight="800" font-size="14" text-anchor="middle">NodeMCU</text>
+  <text x="440" y="148" fill="#94a3b8" text-anchor="middle">remote</text>
+  <g fill="#fff" font-weight="700"><text x="338" y="94">3V3</text><text x="338" y="124">GND</text><text x="338" y="154">D1</text><text x="338" y="184">D2</text></g>
+  <rect x="440" y="190" width="40" height="18" rx="3" fill="#e5e7eb"/><text x="460" y="203" font-size="9" text-anchor="middle">FLASH</text>
+  <path d="M200 90 H330" stroke="#7c3aed" stroke-width="4"/>
+  <path d="M200 120 H330" stroke="#0f172a" stroke-width="4"/>
+  <path d="M200 150 H330" stroke="#2563eb" stroke-width="4"/>
+  <path d="M200 180 H330" stroke="#16a34a" stroke-width="4"/>
+  <rect x="345" y="250" width="140" height="34" rx="8" fill="#334155"/><text x="415" y="272" fill="#fff" text-anchor="middle">USB power bank</text>
+  <path d="M415 220 V250" stroke="#64748b" stroke-width="5"/>
+  <path d="M510 135 C 560 100, 600 170, 650 135" stroke="#ea580c" stroke-width="3" stroke-dasharray="7 6" fill="none" marker-end="url(#arR)"/>
+  <text x="580" y="105" fill="#c2410c" font-weight="700" text-anchor="middle">ESP-NOW</text>
+  <text x="580" y="175" fill="#c2410c" text-anchor="middle">'F' 'B' 'L' 'R' 'S' 'A'</text>
+  <rect x="660" y="70" width="130" height="130" rx="8" fill="#0f172a"/>
+  <text x="725" y="130" fill="#fff" font-weight="800" text-anchor="middle">NodeMCU</text><text x="725" y="148" fill="#94a3b8" text-anchor="middle">on LineBot</text>
+  <path d="M790 135 H840" stroke="#f43f5e" stroke-width="4"/><text x="815" y="125" text-anchor="middle" font-weight="700">D4 → D12</text>
+  <rect x="840" y="70" width="120" height="130" rx="8" fill="#1d4ed8"/>
+  <text x="900" y="130" fill="#fff" font-weight="800" text-anchor="middle">UNO</text><text x="900" y="148" fill="#bfdbfe" text-anchor="middle">drives motors</text>
+  </g>
+</svg>
+<figcaption>Left: the remote (4 wires). Right: the command path, remote → radio → NodeMCU on LineBot → serial → UNO.</figcaption>
+</figure>
+
+<div class="grid g2">
+<div>
+<div class="tablewrap"><table>
+<tr><th>MPU-6050</th><th>NodeMCU (remote)</th></tr>
+<tr><td>VCC</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>SCL</td><td>D1</td></tr><tr><td>SDA</td><td>D2</td></tr>
+</table></div>
+</div>
+<div>
+<div class="tablewrap"><table>
+<tr><th>Gesture</th><th>Sends</th><th>LineBot does</th></tr>
+<tr><td>Tilt forward &gt; 20°</td><td><code>F</code></td><td>Forward</td></tr>
+<tr><td>Tilt back</td><td><code>B</code></td><td>Backward</td></tr>
+<tr><td>Roll left / right</td><td><code>L</code> / <code>R</code></td><td>Spin left / right</td></tr>
+<tr><td>Level</td><td><code>S</code></td><td>Stop (ignored in AUTO)</td></tr>
+<tr><td>Press FLASH</td><td><code>A</code></td><td>Start line following</td></tr>
+</table></div>
+</div>
+</div>
+
+<h3>Remote firmware (NodeMCU in your hand)</h3>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/04_gesture_remote/04_gesture_remote.ino</span><span class="codeacts"><a href="code/04_gesture_remote/04_gesture_remote.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// Gesture remote - NodeMCU ESP8266 + MPU-6050 held in your hand
+// Tilt forward/back/left/right to drive LineBot. Press the FLASH button
+// on the NodeMCU to switch LineBot into line-following (AUTO) mode.
+//
+// Wiring: MPU VCC-&gt;3V3  GND-&gt;GND  SDA-&gt;D2  SCL-&gt;D1
+// Power : USB power bank or laptop USB
+// Library: "MPU6050" by Electronic Cats (Library Manager)
+
+#include &lt;Wire.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;espnow.h&gt;
+#include &lt;MPU6050.h&gt;
+
+MPU6050 mpu;
+
+// Broadcast to every ESP-NOW receiver nearby. For a private link, put the MAC
+// address printed by 05_linebot_radio here instead.
+uint8_t receiverMAC[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+
+typedef struct { char cmd; } RemoteMsg;   // must match the receiver
+RemoteMsg msg;
+
+const int BUTTON = D3;            // the FLASH button (GPIO0), LOW when pressed
+const float TILT = 20.0;          // degrees of tilt before the robot moves
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(BUTTON, INPUT_PULLUP);
+
+  Wire.begin(D2, D1);             // SDA, SCL
+  mpu.initialize();
+  if (!mpu.testConnection()) {
+    Serial.println("MPU6050 not found - check wiring");
+    while (true) delay(100);
+  }
+
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  if (esp_now_init() != 0) {
+    Serial.println("ESP-NOW init failed");
+    while (true) delay(100);
+  }
+  esp_now_set_self_role(ESP_NOW_ROLE_CONTROLLER);
+  esp_now_add_peer(receiverMAC, ESP_NOW_ROLE_SLAVE, 1, NULL, 0);
+  Serial.println("Gesture remote ready");
+}
+
+void loop() {
+  int16_t ax, ay, az;
+  mpu.getAcceleration(&amp;ax, &amp;ay, &amp;az);
+
+  float pitch = atan2(-ax, sqrt((float)ay * ay + (float)az * az)) * 180.0 / PI;
+  float roll  = atan2(ay, az) * 180.0 / PI;
+
+  if (digitalRead(BUTTON) == LOW) msg.cmd = 'A';      // line-follow mode
+  else if (pitch &gt;  TILT)         msg.cmd = 'F';
+  else if (pitch &lt; -TILT)         msg.cmd = 'B';
+  else if (roll  &gt;  TILT)         msg.cmd = 'R';
+  else if (roll  &lt; -TILT)         msg.cmd = 'L';
+  else                            msg.cmd = 'S';
+
+  esp_now_send(receiverMAC, (uint8_t *)&amp;msg, sizeof(msg));
+
+  Serial.printf("pitch %6.1f  roll %6.1f  -&gt; %c\n", pitch, roll, msg.cmd);
+  delay(50);                       // 20 messages per second
+}</code></pre></div>
+<h3>Radio firmware (NodeMCU on LineBot)</h3>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/05_linebot_radio/05_linebot_radio.ino</span><span class="codeacts"><a href="code/05_linebot_radio/05_linebot_radio.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// LineBot radio - NodeMCU ESP8266 mounted on LineBot
+// Receives ESP-NOW messages from the gesture remote and forwards the command
+// letter to the Arduino UNO over a one-way serial link.
+//
+// Wiring: NodeMCU D4 (Serial1 TX) -&gt; UNO D12
+//         NodeMCU VIN -&gt; L298N 5V,  NodeMCU GND -&gt; common GND
+// Serial1 on the ESP8266 can only transmit, on GPIO2 = D4. That is all we need,
+// and it keeps the USB Serial port free for debugging.
+
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;espnow.h&gt;
+
+typedef struct { char cmd; } RemoteMsg;   // must match the remote
+
+volatile char lastCmd = 'S';
+volatile bool fresh = false;
+
+void onDataRecv(uint8_t *mac, uint8_t *data, uint8_t len) {
+  if (len == sizeof(RemoteMsg)) {
+    lastCmd = ((RemoteMsg *)data)-&gt;cmd;
+    fresh = true;
+  }
+}
+
+void setup() {
+  Serial.begin(115200);     // USB debug
+  Serial1.begin(9600);      // to the UNO (D4 -&gt; D12)
+
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  Serial.print("LineBot radio MAC: ");
+  Serial.println(WiFi.macAddress());
+
+  if (esp_now_init() != 0) {
+    Serial.println("ESP-NOW init failed");
+    while (true) delay(100);
+  }
+  esp_now_set_self_role(ESP_NOW_ROLE_SLAVE);
+  esp_now_register_recv_cb(onDataRecv);
+  Serial.println("Waiting for the gesture remote...");
+}
+
+void loop() {
+  if (fresh) {
+    fresh = false;
+    char c = lastCmd;
+    Serial1.write(c);       // forward to the UNO
+    Serial.println(c);
+  }
+}</code></pre></div>
+<div class="callout tip"><p><b>Test in stages.</b> (1) Open the remote's Serial Monitor and tilt it: you should see the letters change. (2) Open the radio's Serial Monitor: the same letters should arrive. (3) Connect D4 → D12 and power LineBot: the robot obeys. If several teams broadcast in one room, put the receiver's MAC address (printed at boot) into <code>receiverMAC</code>.</p></div>
+<div class="callout note"><p><b>Safety built in:</b> if the remote goes out of range or its battery dies, the UNO gets no commands for 500 ms and stops the motors. That's the same “dead-man” idea as in <code>projects/car_test/serial_test</code>.</p></div>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>ESP-NOW</b> sends vendor-specific 802.11 action frames, up to 250 bytes, with no access point and no IP stack, so latency is a few milliseconds. Both ends must be on the same WiFi channel.</li>
+<li><b>Tilt from gravity.</b> pitch = atan2(−a<sub>x</sub>, √(a<sub>y</sub>² + a<sub>z</sub>²)). The sketch uses simple thresholds. A complementary filter (98 % gyro + 2 % accel) would reject the hand shaking.</li>
+<li><b>Fail-safe design.</b> The robot stops if no command arrives for 500 ms (a watchdog). Ask yourself: which failure modes does that cover, and which does it not (stuck sender, interference, a reset loop)?</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="linebot-build.html">← 🏁 LineBot: build & code</a><div class="nexts"><a class="next" href="index.html">Back to the map 🗺️</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

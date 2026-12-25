@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-day plan · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="plan" data-track="extra">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="on">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-extra"><div class="lh-left"><span class="lh-chip">Reference</span><h1><span class="lh-icon">🗓️</span>5-day plan</h1></div></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="schedule">
+<h2>The 5-day plan</h2>
+<p class="kicker">About 6 hours a day: morning theory and guided labs, afternoon building. Split into two teams on Days 2–3 (Team Line and Team ROS) and come back together for ROS 2 on Days 4–5. Tick items as you finish them.</p>
+
+<div class="callout warn"><p><b>Before Day 1:</b> install Ubuntu 24.04 and ROS 2 Jazzy on at least one laptop (<a href="ros2-basics.html#ros2-install">instructions</a>) and the Arduino IDE on every laptop (<a href="basecamp-arduino.html#ide-setup">instructions</a>). A ROS 2 install can take an hour. Don't let it eat Day 4.</p></div>
+
+<article class="day">
+<header><span class="d">DAY 1</span><h3>Foundations: electronics, Arduino, chassis</h3></header>
+<div class="body">
+<div><h4>Morning: learn</h4><ul class="checks">
+<li><input type="checkbox" id="d1a"><label for="d1a">Safety briefing and Li-ion battery rules (<a href="basecamp-safety.html#safety">Safety & electricity</a>)</label></li>
+<li><input type="checkbox" id="d1b"><label for="d1b">Voltage, current, Ohm’s law, common ground, 5 V vs 3.3 V logic</label></li>
+<li><input type="checkbox" id="d1c"><label for="d1c">Tour of every component (<a href="parts-codex.html#components">Parts codex</a>)</label></li>
+<li><input type="checkbox" id="d1d"><label for="d1d">Arduino IDE: Blink, then an external LED + resistor on the breadboard, Serial Monitor, digitalRead (<a href="basecamp-arduino.html#arduino">Arduino & power</a>)</label></li>
+</ul></div>
+<div><h4>Afternoon: build</h4><ul class="checks">
+<li><input type="checkbox" id="d1e"><label for="d1e">Assemble both chassis; insulate the metal one; wire the BMS balance leads</label></li>
+<li><input type="checkbox" id="d1f"><label for="d1f">Solder or crimp motor leads; check them with a multimeter</label></li>
+<li><input type="checkbox" id="d1g"><label for="d1g">Run sketch 01: read the 3 IR sensors, tune their potentiometers</label></li>
+<li><input type="checkbox" id="d1h"><label for="d1h">Lay a test track with black tape (curves of at least 15 cm radius)</label></li>
+</ul></div>
+<div class="goal"><b>End of day:</b> two rolling chassis, a working Arduino setup, and IR sensors that reliably tell black from white.</div>
+</div>
+</article>
+
+<article class="day">
+<header><span class="d">DAY 2</span><h3>Motion and LineBot</h3></header>
+<div class="body">
+<div><h4>Morning: learn</h4><ul class="checks">
+<li><input type="checkbox" id="d2a"><label for="d2a">H-bridge and PWM: how the L298N controls direction and speed</label></li>
+<li><input type="checkbox" id="d2b"><label for="d2b">Power system: battery → switch → L298N → 5 V for the boards (<a href="basecamp-arduino.html#power">Arduino & power</a>)</label></li>
+<li><input type="checkbox" id="d2c"><label for="d2c">Control theory: bang-bang, then P and PD control</label></li>
+</ul></div>
+<div><h4>Afternoon: build</h4><ul class="checks">
+<li><input type="checkbox" id="d2d"><label for="d2d">Wire LineBot power + L298N + UNO (<a href="linebot-build.html#linebot">LineBot: build & code</a>)</label></li>
+<li><input type="checkbox" id="d2e"><label for="d2e">Sketch 02: motor test, wheels in the air; fix wheel directions</label></li>
+<li><input type="checkbox" id="d2f"><label for="d2f">Mount the IR bar in front of the ball caster, LEDs down, 5–15 mm above the floor</label></li>
+<li><input type="checkbox" id="d2g"><label for="d2g">Sketch 03: LineBot follows the track; tune KP, KD, BASE_SPEED</label></li>
+<li><input type="checkbox" id="d2h"><label for="d2h">Team ROS, in parallel: wire ROSBot power and motors, test with sketch 08 (type a PWM value)</label></li>
+</ul></div>
+<div class="goal"><b>End of day:</b> LineBot completes a full lap of the track on its own.</div>
+</div>
+</article>
+
+<article class="day">
+<header><span class="d">DAY 3</span><h3>ESP32, sensors and wireless</h3></header>
+<div class="body">
+<div><h4>Morning: learn</h4><ul class="checks">
+<li><input type="checkbox" id="d3a"><label for="d3a">ESP32 vs Arduino: 3.3 V logic, WiFi, LEDC PWM, interrupts</label></li>
+<li><input type="checkbox" id="d3b"><label for="d3b">Ultrasonic timing, voltage dividers, servo pulses</label></li>
+<li><input type="checkbox" id="d3c"><label for="d3c">IMU: accelerometer vs gyroscope, I²C, drift</label></li>
+<li><input type="checkbox" id="d3d"><label for="d3d">Encoders and odometry: ticks → distance → speed</label></li>
+</ul></div>
+<div><h4>Afternoon: build</h4><ul class="checks">
+<li><input type="checkbox" id="d3e"><label for="d3e">Team ROS: sketch 06 (radar), 07 (IMU), 08 (encoders: slot sensors or painted discs)</label></li>
+<li><input type="checkbox" id="d3f"><label for="d3f">Team ROS: sketch 09: ROSBot avoids obstacles on its own</label></li>
+<li><input type="checkbox" id="d3g"><label for="d3g">Team Line: build the gesture remote (sketch 04) + radio (sketch 05) (<a href="linebot-remote.html#remote">Gesture remote</a>)</label></li>
+<li><input type="checkbox" id="d3h"><label for="d3h">Team Line: drive LineBot by tilting; press FLASH to switch to line-following mode</label></li>
+</ul></div>
+<div class="goal"><b>End of day:</b> ROSBot avoids walls on its own. LineBot can be driven by gestures and switched into line-following mode.</div>
+</div>
+</article>
+
+<article class="day">
+<header><span class="d">DAY 4</span><h3>ROS 2 and micro-ROS</h3></header>
+<div class="body">
+<div><h4>Morning: learn</h4><ul class="checks">
+<li><input type="checkbox" id="d4a"><label for="d4a">What ROS 2 is: nodes, topics, messages, services, parameters (<a href="ros2-basics.html#ros2">ROS 2 basics</a>)</label></li>
+<li><input type="checkbox" id="d4b"><label for="d4b">turtlesim + the <code>ros2</code> command line + rqt_graph</label></li>
+<li><input type="checkbox" id="d4c"><label for="d4c">Build a workspace; run talker and listener</label></li>
+</ul></div>
+<div><h4>Afternoon: build</h4><ul class="checks">
+<li><input type="checkbox" id="d4d"><label for="d4d">Start the micro-ROS agent; flash sketch 10 to ROSBot (<a href="rosbot-microros.html#microros">micro-ROS</a>)</label></li>
+<li><input type="checkbox" id="d4e"><label for="d4e">See <code>/rosbot</code> in <code>ros2 node list</code>; echo /distance and /yaw</label></li>
+<li><input type="checkbox" id="d4f"><label for="d4f">Drive ROSBot with teleop_twist_keyboard</label></li>
+<li><input type="checkbox" id="d4g"><label for="d4g">Point the servo with <code>ros2 topic pub /servo_angle</code></label></li>
+<li><input type="checkbox" id="d4h"><label for="d4h">Plot /yaw in rqt_plot while turning the robot by hand</label></li>
+</ul></div>
+<div class="goal"><b>End of day:</b> ROSBot is a ROS 2 robot that you drive from the laptop keyboard while watching its sensor data live.</div>
+</div>
+</article>
+
+<article class="day">
+<header><span class="d">DAY 5</span><h3>Integration and demo day</h3></header>
+<div class="body">
+<div><h4>Morning: build</h4><ul class="checks">
+<li><input type="checkbox" id="d5a"><label for="d5a">Run the wanderer node: ROS 2 obstacle avoidance</label></li>
+<li><input type="checkbox" id="d5b"><label for="d5b">Run ball_tracker: drive ROSBot with the orange ball (<a href="rosbot-vision.html#vision">Ball vision</a>)</label></li>
+<li><input type="checkbox" id="d5c"><label for="d5c">Tune the HSV range for the room's light</label></li>
+<li><input type="checkbox" id="d5d"><label for="d5d">Final tuning of LineBot speed and PD gains</label></li>
+</ul></div>
+<div><h4>Afternoon: demo</h4><ul class="checks">
+<li><input type="checkbox" id="d5e"><label for="d5e">Challenge 1: LineBot time trial</label></li>
+<li><input type="checkbox" id="d5f"><label for="d5f">Challenge 2: gesture slalom</label></li>
+<li><input type="checkbox" id="d5g"><label for="d5g">Challenge 3: ROSBot ball rally</label></li>
+<li><input type="checkbox" id="d5h"><label for="d5h">Challenge 4: autonomous explorer; then team presentations</label></li>
+</ul></div>
+<div class="goal"><b>End of day:</b> both robots demoed, and each team explains its system diagram and one bug it fixed.</div>
+</div>
+</article>
+</section>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

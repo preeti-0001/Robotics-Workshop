@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>micro-ROS · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="R4" data-track="ros">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="on">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-ros">
+  <div class="lh-left">
+    <span class="lh-chip">ROSBot track · Level 4</span>
+    <h1><span class="lh-icon">🛰️</span>micro-ROS</h1>
+    <div class="lh-meta"><span>⏱ 3 h</span><span>⭐ 190 XP</span><span>🏅 Badge: 🛰️ Connected</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Now ROSBot's ESP32 becomes a real ROS 2 node over WiFi. Your laptop can see its sensors live and drive it from the keyboard. This is the moment the two halves of the course click together.</p></div>
+<div class="missions" data-level="R4"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 190 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="R4-agent" data-xp="30"><span class="mtext">Start the micro-ROS agent in Docker</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R4-flash" data-xp="40"><span class="mtext">Flash sketch 10 with your WiFi name, password and laptop IP</span><span class="mxp">+40 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R4-node" data-xp="30"><span class="mtext">See /rosbot in ros2 node list and echo /distance</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R4-teleop" data-xp="60"><span class="mtext">Drive ROSBot with teleop_twist_keyboard</span><span class="mxp">+60 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R4-servo" data-xp="30"><span class="mtext">Point the radar head with ros2 topic pub /servo_angle</span><span class="mxp">+30 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<div class="partstrip"><b>ROSBot parts:</b> <a href="parts-codex.html#c-esp32" class="pchip"><img src="img/esp32.jpg" alt="">ESP32 DevKit</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ultra" class="pchip"><img src="img/hc-sr04.jpg" alt="">HC-SR04 ultrasonic</a><a href="parts-codex.html#c-servo" class="pchip"><img src="img/servo-sg90.jpg" alt="">SG90 servo</a><a href="parts-codex.html#c-imu" class="pchip"><img src="img/mpu6050.jpg" alt="">MPU-6050 IMU</a><a href="parts-codex.html#c-bms" class="pchip"><img src="img/battery-18650.jpg" alt="">3 × 18650 + BMS</a><a href="parts-codex.html#c-battery" class="pchip">🔘Rocker switch</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/breadboard.jpg" alt="">Breadboard rail strip</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/resistors.jpg" alt="">3 × 1 kΩ resistors</a><a href="parts-codex.html#c-encoder" class="pchip">🧲U slot sensor × 2 (buy)</a></div>
+<section id="microros">
+<h2>micro-ROS: make ROSBot a ROS 2 robot</h2>
+<p class="kicker">A microcontroller can't run full ROS 2, but it can run <b>micro-ROS</b>, a slimmed-down ROS 2 client. A small program on the laptop called the <b>agent</b> relays its messages into the normal ROS 2 world. To every other node, the ESP32 looks like an ordinary ROS node called <code>/rosbot</code>.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 960 270" role="img" aria-label="micro-ROS architecture: ESP32 client to agent over WiFi, agent into DDS where ROS 2 nodes live">
+  <defs><marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <g font-size="13">
+  <rect x="20" y="20" width="270" height="230" rx="12" fill="#111827"/>
+  <text x="155" y="46" fill="#fff" font-weight="800" text-anchor="middle" font-size="15">ESP32 (ROSBot)</text>
+  <rect x="40" y="60" width="230" height="38" rx="6" fill="#1d4ed8"/><text x="155" y="84" fill="#fff" text-anchor="middle">your code: callbacks, motors</text>
+  <rect x="40" y="104" width="230" height="38" rx="6" fill="#2563eb"/><text x="155" y="128" fill="#fff" text-anchor="middle">rclc (ROS 2 C API)</text>
+  <rect x="40" y="148" width="230" height="38" rx="6" fill="#3b82f6"/><text x="155" y="172" fill="#fff" text-anchor="middle">Micro XRCE-DDS client</text>
+  <rect x="40" y="192" width="230" height="38" rx="6" fill="#60a5fa"/><text x="155" y="216" fill="#0f172a" text-anchor="middle">WiFi (UDP)</text>
+  <path d="M292 211 H 388" stroke="#334155" stroke-width="3" marker-end="url(#arM)" marker-start="url(#arM)"/>
+  <text x="340" y="200" text-anchor="middle" font-weight="700">UDP :8888</text>
+  <rect x="390" y="150" width="190" height="100" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+  <text x="485" y="185" text-anchor="middle" font-weight="800">micro-ROS agent</text>
+  <text x="485" y="205" text-anchor="middle" font-size="12" fill="#4338ca">(Docker on the laptop)</text>
+  <text x="485" y="225" text-anchor="middle" font-size="12" fill="#4338ca">translates XRCE ↔ DDS</text>
+  <path d="M580 200 H 640" stroke="#334155" stroke-width="3" marker-end="url(#arM)" marker-start="url(#arM)"/>
+  <rect x="640" y="20" width="300" height="230" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="790" y="46" text-anchor="middle" font-weight="800" font-size="15">ROS 2 (DDS network)</text>
+  <path d="M665 200 H 915" stroke="#94a3b8" stroke-width="6"/>
+  <g text-anchor="middle" font-size="12">
+  <ellipse cx="720" cy="100" rx="60" ry="24" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="720" y="104">teleop</text>
+  <ellipse cx="860" cy="100" rx="66" ry="24" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="860" y="104">ball_tracker</text>
+  <ellipse cx="720" cy="150" rx="60" ry="22" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="720" y="154">wanderer</text>
+  <ellipse cx="860" cy="150" rx="66" ry="22" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="860" y="154">rqt / ros2 CLI</text>
+  </g>
+  <path d="M720 124 V 196 M860 124 V196" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="790" y="232" text-anchor="middle" font-size="12" fill="#475569">every node sees /rosbot like any other node</text>
+  </g>
+</svg>
+<figcaption>The agent is the bridge. Start it before the robot, and keep it running.</figcaption>
+</figure>
+
+<h3>What ROSBot exposes to ROS 2</h3>
+<div class="tablewrap"><table>
+<tr><th>Topic</th><th>Direction</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>/cmd_vel</code></td><td>→ robot</td><td><code>geometry_msgs/msg/Twist</code></td><td>linear.x (m/s) and angular.z (rad/s). The robot stops if nothing arrives for 0.5 s, and refuses to go forward if an obstacle is &lt; 15 cm away.</td></tr>
+<tr><td><code>/servo_angle</code></td><td>→ robot</td><td><code>std_msgs/msg/Int32</code></td><td>Ultrasonic head angle, 0–180 (90 = ahead)</td></tr>
+<tr><td><code>/distance</code></td><td>robot →</td><td><code>std_msgs/msg/Float32</code></td><td>cm, 10 Hz, −1 = no echo</td></tr>
+<tr><td><code>/yaw</code></td><td>robot →</td><td><code>std_msgs/msg/Float32</code></td><td>Heading in degrees from the gyro (−180…180)</td></tr>
+<tr><td><code>/left_ticks</code>, <code>/right_ticks</code></td><td>robot →</td><td><code>std_msgs/msg/Int32</code></td><td>Encoder counts (if encoder sensors are fitted)</td></tr>
+</table></div>
+
+<h3>Differential drive: from a Twist to two wheels</h3>
+<div class="grid g2">
+<figure class="figure" style="margin:0">
+<svg viewBox="0 0 420 260" role="img" aria-label="Differential drive kinematics">
+  <defs><marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+  <g font-size="13">
+  <rect x="140" y="60" width="140" height="150" rx="24" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <rect x="112" y="105" width="22" height="60" rx="5" fill="#1f2937"/><rect x="286" y="105" width="22" height="60" rx="5" fill="#1f2937"/>
+  <path d="M210 135 V 40" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arK)"/><text x="210" y="22" fill="#dc2626" font-weight="800" text-anchor="middle">v (linear.x)</text>
+  <path d="M250 190 A 50 50 0 0 1 170 190" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arK)"/><text x="210" y="240" fill="#7c3aed" font-weight="800" text-anchor="middle">ω (angular.z, + = left)</text>
+  <path d="M123 92 V 60" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arK)"/><text x="123" y="52" text-anchor="middle">v_L</text>
+  <path d="M297 92 V 50" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arK)"/><text x="297" y="42" text-anchor="middle">v_R</text>
+  <path d="M123 178 H 297" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/><text x="210" y="173" text-anchor="middle" fill="#475569">L = track width</text>
+  </g>
+</svg>
+</figure>
+<div class="card">
+<p>The firmware does this maths in <code>applyDrive()</code>:</p>
+<pre class="sh" data-lang="cpp"><code>v_left  = v - w * L / 2;
+v_right = v + w * L / 2;
+pwm     = speed / MAX_SPEED * MAX_PWM;</code></pre>
+<p>Example: v = 0.2 m/s, ω = 1 rad/s, L = 0.13 m → left 0.135, right 0.265 m/s. The right wheel is faster, so the robot curves <b>left</b>.</p>
+<p><b>Calibrate MAX_SPEED:</b> send <code>linear.x = 0.2</code> for 5 s and measure how far it went. If it actually went 0.3 m/s, multiply <code>MAX_SPEED</code> by 0.3/0.2.</p>
+</div>
+</div>
+
+<h3>Step by step</h3>
+<ol class="steps">
+<li><b>Install the library.</b> Download the <code>micro_ros_arduino</code> release whose name ends in <b>-jazzy</b> (or your distro) from <a href="https://github.com/micro-ROS/micro_ros_arduino/releases" target="_blank" rel="noopener">github.com/micro-ROS/micro_ros_arduino/releases</a>. In Arduino IDE: <i>Sketch → Include Library → Add .ZIP Library…</i>. Make sure the <b>esp32</b> boards package is version <b>2.0.x</b> (2.0.17 recommended).</li>
+<li><b>Pick a network.</b> The ESP32 only does <b>2.4 GHz</b> WiFi. Campus and enterprise networks often block device-to-device traffic or need a login page, so use a <b>phone hotspot</b> or a small router, and connect the laptop to the same network.</li>
+<li><b>Find the laptop's IP:</b> <code>hostname -I</code> (e.g. 192.168.43.25). Put it, the SSID and the password into sketch 10.</li>
+<li><b>Start the agent</b> on the laptop and leave it running:
+<pre class="sh" data-lang="bash"><code>sudo docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888 -v6</code></pre></li>
+<li><b>Flash sketch 10</b> with the robot lifted, then press <kbd>EN</kbd>. The blue LED blinks while it searches for the agent and stays solid once connected. The agent terminal prints <i>session established</i>.</li>
+<li><b>Check it from ROS 2</b> in a new terminal:
+<pre class="sh" data-lang="bash"><code>ros2 node list                         # → /rosbot
+ros2 topic list                        # → /cmd_vel /distance /yaw /servo_angle ...
+ros2 topic echo /distance              # wave your hand in front of the sensor
+ros2 topic pub --once /servo_angle std_msgs/msg/Int32 "{data: 150}"   # look left</code></pre></li>
+<li><b>Drive it!</b> Put it on the floor:
+<pre class="sh" data-lang="bash"><code>ros2 run teleop_twist_keyboard teleop_twist_keyboard
+#   i = forward   , = back   j / l = turn   k = stop
+#   press  z  a few times first to lower the speed</code></pre></li>
+<li><b>Watch the data:</b> <code>rqt_plot /yaw/data /distance/data</code>, and <code>rqt_graph</code> to see teleop → /cmd_vel → /rosbot.</li>
+<li><b>Hand the brain to ROS 2:</b> stop teleop (two nodes publishing /cmd_vel at once fight each other) and run the wanderer:
+<pre class="sh" data-lang="bash"><code>ros2 run workshop_bot wanderer --ros-args -p speed:=0.15 -p safe_distance:=30.0</code></pre></li>
+</ol>
+
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/10_rosbot_microros/10_rosbot_microros.ino</span><span class="codeacts"><a href="code/10_rosbot_microros/10_rosbot_microros.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// ROSBot firmware - ESP32 + micro-ROS over WiFi
+//
+//  Subscribes  /cmd_vel      geometry_msgs/msg/Twist   (drive the robot)
+//              /servo_angle  std_msgs/msg/Int32        (point the ultrasonic, 0..180)
+//  Publishes   /distance     std_msgs/msg/Float32      (cm, -1 = no echo)   10 Hz
+//              /yaw          std_msgs/msg/Float32      (degrees, from the gyro)
+//              /left_ticks   std_msgs/msg/Int32        (encoder counts)
+//              /right_ticks  std_msgs/msg/Int32
+//
+// Needs: the micro_ros_arduino library (the release that matches your ROS 2
+//        distro, e.g. a "-jazzy" tag) and the "esp32 by Espressif" boards
+//        package 2.0.x (micro_ros_arduino's prebuilt library targets 2.0.x).
+// Start the agent on the laptop FIRST, then press EN (reset) on the ESP32.
+// Built-in LED: blinking = looking for the agent, solid = connected.
+
+#include &lt;micro_ros_arduino.h&gt;
+#include &lt;WiFi.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;rcl/rcl.h&gt;
+#include &lt;rcl/error_handling.h&gt;
+#include &lt;rclc/rclc.h&gt;
+#include &lt;rclc/executor.h&gt;
+#include &lt;rmw_microros/rmw_microros.h&gt;
+#include &lt;geometry_msgs/msg/twist.h&gt;
+#include &lt;std_msgs/msg/float32.h&gt;
+#include &lt;std_msgs/msg/int32.h&gt;
+
+// ================== EDIT THESE ==================
+char WIFI_SSID[] = "YOUR_WIFI_NAME";
+char WIFI_PASS[] = "YOUR_WIFI_PASSWORD";
+IPAddress AGENT_IP(192, 168, 1, 100);     // laptop running the micro-ROS agent
+const size_t AGENT_PORT = 8888;
+// ================================================
+
+// ---- Pins ----
+const int ENA = 25, IN1 = 26, IN2 = 27;   // left motor
+const int ENB = 33, IN3 = 14, IN4 = 13;   // right motor
+const int TRIG = 23, ECHO = 18;           // HC-SR04 (ECHO through the 1k/2k divider)
+const int SERVO_PIN = 19;
+const int ENC_L = 34, ENC_R = 35;         // encoder sensors (3.3 V!)
+const int LED_PIN = 2;
+const int CH_L = 0, CH_R = 1, CH_SERVO = 4;
+
+// ---- Robot geometry &amp; limits: measure and adjust ----
+const float TRACK_WIDTH = 0.13;   // m between the two wheels
+const float MAX_SPEED   = 0.40;   // m/s the robot reaches at MAX_PWM
+const int   MAX_PWM     = 180;    // cap: TT motors are ~6 V motors
+const int   MIN_PWM     = 70;     // below this the motors only hum
+const float STOP_CM     = 15.0;   // refuse to drive forward closer than this
+const unsigned long CMD_TIMEOUT_MS = 500;
+
+// ---- micro-ROS objects ----
+rcl_allocator_t allocator;
+rclc_support_t support;
+rcl_node_t node;
+rclc_executor_t executor;
+rcl_timer_t timer;
+rcl_subscription_t cmd_sub, servo_sub;
+rcl_publisher_t dist_pub, yaw_pub, left_pub, right_pub;
+geometry_msgs__msg__Twist cmd_msg;
+std_msgs__msg__Int32 servo_msg, left_msg, right_msg;
+std_msgs__msg__Float32 dist_msg, yaw_msg;
+
+#define RCCHECK(fn) { rcl_ret_t rc = (fn); if (rc != RCL_RET_OK) errorLoop(); }
+#define RCSOFTCHECK(fn) { rcl_ret_t rc = (fn); (void)rc; }
+
+// ---- Robot state ----
+volatile float targetV = 0, targetW = 0;
+volatile unsigned long lastCmdMs = 0;
+float lastDistance = -1;
+float yawDeg = 0, gyroBiasZ = 0;
+unsigned long lastImuUs = 0;
+volatile long ticksL = 0, ticksR = 0;
+volatile int dirL = 1, dirR = 1;          // single-channel encoders: sign comes from the motor command
+volatile unsigned long lastTL = 0, lastTR = 0;
+
+// ================= Hardware helpers =================
+void pwmSetup(int pin, int ch, int freq, int bits) {
+#if ESP_ARDUINO_VERSION_MAJOR &gt;= 3
+  ledcAttachChannel(pin, freq, bits, ch);
+#else
+  ledcSetup(ch, freq, bits);
+  ledcAttachPin(pin, ch);
+#endif
+}
+void pwmWrite(int pin, int ch, uint32_t duty) {
+#if ESP_ARDUINO_VERSION_MAJOR &gt;= 3
+  ledcWrite(pin, duty);
+#else
+  ledcWrite(ch, duty);
+#endif
+}
+
+void setMotor(int en, int ch, int inA, int inB, int pwm) {
+  pwm = constrain(pwm, -MAX_PWM, MAX_PWM);
+  digitalWrite(inA, pwm &gt; 0 ? HIGH : LOW);
+  digitalWrite(inB, pwm &lt; 0 ? HIGH : LOW);
+  pwmWrite(en, ch, abs(pwm));
+}
+
+// m/s -&gt; PWM, with a minimum so slow commands still move the wheels
+int speedToPwm(float s) {
+  if (fabs(s) &lt; 0.01) return 0;
+  int pwm = (int)(fabs(s) / MAX_SPEED * MAX_PWM);
+  pwm = constrain(pwm, MIN_PWM, MAX_PWM);
+  return s &gt; 0 ? pwm : -pwm;
+}
+
+void servoWrite(int angle) {
+  int us = map(constrain(angle, 0, 180), 0, 180, 500, 2400);
+  pwmWrite(SERVO_PIN, CH_SERVO, (uint32_t)us * 65535UL / 20000UL);
+}
+
+float readDistanceCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  unsigned long t = pulseIn(ECHO, HIGH, 25000UL);
+  if (t == 0) return -1;
+  return t * 0.0343 / 2.0;
+}
+
+void IRAM_ATTR isrL() { unsigned long t = micros(); if (t - lastTL &gt; 1500) { ticksL += dirL; lastTL = t; } }
+void IRAM_ATTR isrR() { unsigned long t = micros(); if (t - lastTR &gt; 1500) { ticksR += dirR; lastTR = t; } }
+
+// ---- IMU (MPU-6050 / 6500 / 9250, raw registers) ----
+const uint8_t MPU = 0x68;
+void mpuWrite(uint8_t reg, uint8_t val) {
+  Wire.beginTransmission(MPU); Wire.write(reg); Wire.write(val); Wire.endTransmission();
+}
+float readGyroZ() {                       // deg/s
+  Wire.beginTransmission(MPU); Wire.write(0x47); Wire.endTransmission(false);
+  Wire.requestFrom(MPU, (uint8_t)2);
+  int16_t hi = Wire.read();
+  int16_t lo = Wire.read();
+  int16_t raw = (hi &lt;&lt; 8) | lo;
+  return raw / 131.0;
+}
+void imuInit() {
+  Wire.begin(21, 22);
+  mpuWrite(0x6B, 0x00);
+  delay(100);
+  float sum = 0;
+  for (int i = 0; i &lt; 400; i++) { sum += readGyroZ(); delay(5); }   // keep still!
+  gyroBiasZ = sum / 400;
+  lastImuUs = micros();
+}
+void imuUpdate() {
+  unsigned long now = micros();
+  float dt = (now - lastImuUs) / 1e6;
+  lastImuUs = now;
+  float gz = readGyroZ() - gyroBiasZ;
+  if (fabs(gz) &lt; 0.5) gz = 0;
+  yawDeg += gz * dt;
+  if (yawDeg &gt; 180) yawDeg -= 360;
+  if (yawDeg &lt; -180) yawDeg += 360;
+}
+
+void stopMotors() {
+  setMotor(ENA, CH_L, IN1, IN2, 0);
+  setMotor(ENB, CH_R, IN3, IN4, 0);
+}
+
+// Differential drive: turn (v, w) into left/right wheel speeds
+void applyDrive() {
+  float v = targetV, w = targetW;
+  if (millis() - lastCmdMs &gt; CMD_TIMEOUT_MS) { v = 0; w = 0; }         // no commands -&gt; stop
+  if (v &gt; 0 &amp;&amp; lastDistance &gt; 0 &amp;&amp; lastDistance &lt; STOP_CM) v = 0;       // obstacle ahead
+  float left  = v - w * TRACK_WIDTH / 2.0;
+  float right = v + w * TRACK_WIDTH / 2.0;
+  int pl = speedToPwm(left), pr = speedToPwm(right);
+  if (pl != 0) dirL = pl &gt; 0 ? 1 : -1;
+  if (pr != 0) dirR = pr &gt; 0 ? 1 : -1;
+  setMotor(ENA, CH_L, IN1, IN2, pl);
+  setMotor(ENB, CH_R, IN3, IN4, pr);
+}
+
+void errorLoop() {
+  stopMotors();
+  while (true) { digitalWrite(LED_PIN, !digitalRead(LED_PIN)); delay(100); }   // fast blink = error
+}
+
+// ================= ROS callbacks =================
+void cmdCallback(const void *msgin) {
+  const geometry_msgs__msg__Twist *m = (const geometry_msgs__msg__Twist *)msgin;
+  targetV = m-&gt;linear.x;
+  targetW = m-&gt;angular.z;
+  lastCmdMs = millis();
+}
+
+void servoCallback(const void *msgin) {
+  const std_msgs__msg__Int32 *m = (const std_msgs__msg__Int32 *)msgin;
+  servoWrite(m-&gt;data);
+}
+
+void timerCallback(rcl_timer_t *t, int64_t last_call_time) {
+  (void)last_call_time;
+  if (t == NULL) return;
+  lastDistance = readDistanceCm();
+  dist_msg.data = lastDistance;
+  yaw_msg.data = yawDeg;
+  noInterrupts();
+  left_msg.data = ticksL;
+  right_msg.data = ticksR;
+  interrupts();
+  RCSOFTCHECK(rcl_publish(&amp;dist_pub, &amp;dist_msg, NULL));
+  RCSOFTCHECK(rcl_publish(&amp;yaw_pub, &amp;yaw_msg, NULL));
+  RCSOFTCHECK(rcl_publish(&amp;left_pub, &amp;left_msg, NULL));
+  RCSOFTCHECK(rcl_publish(&amp;right_pub, &amp;right_msg, NULL));
+}
+
+// ================= setup / loop =================
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  int outs[] = {IN1, IN2, IN3, IN4, TRIG};
+  for (int p : outs) pinMode(p, OUTPUT);
+  pinMode(ECHO, INPUT);
+  pinMode(ENC_L, INPUT);
+  pinMode(ENC_R, INPUT);
+  pwmSetup(ENA, CH_L, 5000, 8);
+  pwmSetup(ENB, CH_R, 5000, 8);
+  pwmSetup(SERVO_PIN, CH_SERVO, 50, 16);
+  stopMotors();
+  servoWrite(90);
+  attachInterrupt(digitalPinToInterrupt(ENC_L), isrL, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENC_R), isrR, RISING);
+  imuInit();
+
+  set_microros_wifi_transports(WIFI_SSID, WIFI_PASS, AGENT_IP, AGENT_PORT);
+  while (rmw_uros_ping_agent(200, 3) != RMW_RET_OK) {      // wait for the agent
+    digitalWrite(LED_PIN, !digitalRead(LED_PIN));
+    delay(300);
+  }
+  digitalWrite(LED_PIN, HIGH);
+
+  allocator = rcl_get_default_allocator();
+  RCCHECK(rclc_support_init(&amp;support, 0, NULL, &amp;allocator));
+  RCCHECK(rclc_node_init_default(&amp;node, "rosbot", "", &amp;support));
+
+  RCCHECK(rclc_subscription_init_default(&amp;cmd_sub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist), "cmd_vel"));
+  RCCHECK(rclc_subscription_init_default(&amp;servo_sub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Int32), "servo_angle"));
+  RCCHECK(rclc_publisher_init_default(&amp;dist_pub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32), "distance"));
+  RCCHECK(rclc_publisher_init_default(&amp;yaw_pub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Float32), "yaw"));
+  RCCHECK(rclc_publisher_init_default(&amp;left_pub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Int32), "left_ticks"));
+  RCCHECK(rclc_publisher_init_default(&amp;right_pub, &amp;node,
+          ROSIDL_GET_MSG_TYPE_SUPPORT(std_msgs, msg, Int32), "right_ticks"));
+
+  RCCHECK(rclc_timer_init_default(&amp;timer, &amp;support, RCL_MS_TO_NS(100), timerCallback));
+
+  RCCHECK(rclc_executor_init(&amp;executor, &amp;support.context, 3, &amp;allocator));
+  RCCHECK(rclc_executor_add_subscription(&amp;executor, &amp;cmd_sub, &amp;cmd_msg, &amp;cmdCallback, ON_NEW_DATA));
+  RCCHECK(rclc_executor_add_subscription(&amp;executor, &amp;servo_sub, &amp;servo_msg, &amp;servoCallback, ON_NEW_DATA));
+  RCCHECK(rclc_executor_add_timer(&amp;executor, &amp;timer));
+}
+
+void loop() {
+  rclc_executor_spin_some(&amp;executor, RCL_MS_TO_NS(10));
+  imuUpdate();
+  applyDrive();
+}</code></pre></div>
+<div class="codeblock" data-lang="python"><div class="codehead"><span class="fname">code/ros2_ws/src/workshop_bot/workshop_bot/wanderer.py</span><span class="codeacts"><a href="code/ros2_ws/src/workshop_bot/workshop_bot/wanderer.py" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>"""Day 5 - autonomous explorer for ROSBot.
+
+Listens to /distance (from the ESP32) and publishes /cmd_vel:
+drive forward, and when something is too close, spin for a random time.
+
+    ros2 run workshop_bot wanderer --ros-args -p speed:=0.15 -p safe_distance:=30.0
+"""
+import random
+
+import rclpy
+from geometry_msgs.msg import Twist
+from rclpy.node import Node
+from std_msgs.msg import Float32
+
+
+class Wanderer(Node):
+    def __init__(self):
+        super().__init__('wanderer')
+        self.declare_parameter('speed', 0.15)          # m/s forward
+        self.declare_parameter('turn_speed', 1.5)      # rad/s while avoiding
+        self.declare_parameter('safe_distance', 30.0)  # cm
+
+        self.distance = None
+        self.turn_until = 0.0
+        self.turn_dir = 1.0
+
+        self.create_subscription(Float32, 'distance', self.on_distance, 10)
+        self.cmd_pub = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.create_timer(0.1, self.step)              # 10 Hz control loop
+        self.get_logger().info('Wanderer started - waiting for /distance ...')
+
+    def on_distance(self, msg):
+        self.distance = msg.data
+
+    def step(self):
+        speed = self.get_parameter('speed').value
+        turn = self.get_parameter('turn_speed').value
+        safe = self.get_parameter('safe_distance').value
+        now = self.get_clock().now().nanoseconds / 1e9
+
+        cmd = Twist()
+        if self.distance is None:
+            pass                                       # no sensor data yet: stay still
+        elif now &lt; self.turn_until:
+            cmd.angular.z = turn * self.turn_dir       # still turning away
+        elif 0 &lt; self.distance &lt; safe:                 # -1 means "no echo" = far away
+            self.turn_until = now + random.uniform(0.6, 1.4)
+            self.turn_dir = random.choice([-1.0, 1.0])
+            cmd.angular.z = turn * self.turn_dir
+            self.get_logger().info(f'Obstacle at {self.distance:.0f} cm - turning')
+        else:
+            cmd.linear.x = speed
+        self.cmd_pub.publish(cmd)
+
+    def stop(self):
+        self.cmd_pub.publish(Twist())
+
+
+def main():
+    rclpy.init()
+    node = Wanderer()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.stop()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+
+<div class="callout warn"><p><b>If you restart the agent, press EN on the ESP32</b>, because the firmware doesn't reconnect by itself. (A good stretch goal: use <code>rmw_uros_ping_agent()</code> in <code>loop()</code> to detect a lost agent and re-create the entities. The micro-ROS “reconnection” example shows how.)</p></div>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>XRCE-DDS.</b> A microcontroller can't run full DDS, so micro-ROS speaks the lightweight DDS-XRCE protocol to the agent, which acts as a proxy into the real DDS graph. All memory is allocated statically at startup, with no heap churn in the loop.</li>
+<li><b>Diff-drive kinematics.</b> v<sub>L</sub> = v − ω·L/2, v<sub>R</sub> = v + ω·L/2, with L the wheel separation. Sketch 10 maps those to PWM linearly. Closing the loop on encoder speed (per-wheel PI) is the natural next step.</li>
+<li><b>Safety by timeout.</b> No <code>/cmd_vel</code> for 0.5 s → stop. It's the same watchdog pattern as LineBot's remote, now across a network.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="ros2-basics.html">← 🐢 ROS 2 basics</a><div class="nexts"><a class="next t-ros" href="rosbot-vision.html">Next: 🟠 Ball vision →</a><a class="next t-final" href="demo-day.html">Next: 🏆 Demo Day →</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

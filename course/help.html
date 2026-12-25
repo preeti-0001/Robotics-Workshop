@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help &amp; glossary · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="help" data-track="extra">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="on">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-extra"><div class="lh-left"><span class="lh-chip">Reference</span><h1><span class="lh-icon">🛟</span>Help & glossary</h1></div></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="troubleshooting">
+<h2>Troubleshooting</h2>
+<div class="tablewrap"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>No COM / tty port appears</td><td>Charge-only USB cable, or missing driver</td><td>Try another cable. Install the CH340 or CP210x driver. Linux: join the <code>dialout</code> group.</td></tr>
+<tr><td>UNO: <i>avrdude: not in sync</i> / no port</td><td>Wrong port, CH340 driver missing, or something on D0/D1</td><td>Install the CH340 driver, pick the right port, unplug wires from D0/D1 while uploading</td></tr>
+<tr><td>Robot dead though cells are charged</td><td>BMS tripped or never activated</td><td>Check all 4 BMS cell wires; briefly connect the charger to wake it; measure P+ to P−</td></tr>
+<tr><td>Random resets, sparks, a hot battery on LineBot</td><td>A board or wire touching the metal chassis</td><td>Switch off at once. Insulate with standoffs and tape.</td></tr>
+<tr><td>ESP32 upload stuck at “Connecting…”</td><td>Auto-reset not working</td><td>Hold <kbd>BOOT</kbd> until uploading starts. Disconnect anything on GPIO0/2/12.</td></tr>
+<tr><td>Motors don't move, LEDs on</td><td>ENA/ENB jumpers still in, or no common GND</td><td>Remove the jumpers, wire ENA/ENB to PWM pins, connect all GNDs</td></tr>
+<tr><td>Motors move only at full speed</td><td>ENA/ENB jumpers still fitted</td><td>Remove them</td></tr>
+<tr><td>One wheel runs backwards</td><td>Motor wires reversed</td><td>Swap that motor's two wires at OUT1/2 or OUT3/4</td></tr>
+<tr><td>Robot drives in a curve at equal PWM</td><td>Motors are never identical</td><td>Normal. Use feedback (line, yaw, encoders) or trim one side's PWM.</td></tr>
+<tr><td>ESP32 resets when motors or the servo start</td><td>Voltage dip (brown-out)</td><td>Fully charged battery, 470 µF capacitor on the 5 V rail, 100 nF on the motors, shorter power wires</td></tr>
+<tr><td>Nothing powers on from the battery</td><td>Battery flat, switch wired wrong, 5V-EN jumper missing</td><td>Measure the pack (&gt; 9 V) and check the L298N 5V terminal (≈ 5 V)</td></tr>
+<tr><td>IR sensor LED always on or always off</td><td>Threshold or height wrong</td><td>Turn the pot slowly over black and white. Height 3–10 mm. Avoid sunlight.</td></tr>
+<tr><td>LineBot spins in circles</td><td><code>LINE_IS_HIGH</code> inverted, or left/right sensors swapped</td><td>Re-run sketch 01 and check A0 = left</td></tr>
+<tr><td>Distance always −1 or 0</td><td>ECHO not connected, divider wrong, sensor on 3.3 V</td><td>HC-SR04 VCC = 5 V. Check the divider output (~3.3 V pulses).</td></tr>
+<tr><td>IMU: WHO_AM_I = 0xFF or 0x00</td><td>SDA/SCL swapped, or no power</td><td>SDA → 21, SCL → 22, VCC → 3V3</td></tr>
+<tr><td>Yaw slowly creeps</td><td>Gyro drift</td><td>Normal. Keep still during startup calibration, and reset yaw at the start of each task.</td></tr>
+<tr><td>micro-ROS LED keeps blinking</td><td>Agent unreachable</td><td>Same 2.4 GHz network? Correct laptop IP? Agent running? Is the firewall blocking UDP 8888? Is the VM on bridged networking?</td></tr>
+<tr><td><code>ros2 node list</code> doesn't show /rosbot</td><td>Agent restarted, or different ROS_DOMAIN_ID</td><td>Press EN on the ESP32. Leave <code>ROS_DOMAIN_ID</code> unset (0).</td></tr>
+<tr><td>micro-ROS sketch won't compile</td><td>esp32 package 3.x, or wrong library version</td><td>Boards Manager → esp32 2.0.17. Use the micro_ros_arduino release matching your distro.</td></tr>
+<tr><td>Robot moves for 0.5 s, then stops</td><td>Commands not repeated</td><td>That's the safety timeout. Publish continuously (teleop and the nodes do, <code>--once</code> doesn't).</td></tr>
+<tr><td>Ball tracker sees “orange” everywhere</td><td>HSV range too wide (skin and wood are orange-ish)</td><td>Raise S low and V low using <code>hsv_tuner.py</code></td></tr>
+</table></div>
+</section>
+<section id="glossary">
+<h2>Glossary and further reading</h2>
+<div class="grid g2">
+<div class="card"><dl class="gl">
+<dt><b>Agent</b></dt><dd>Laptop program bridging micro-ROS devices into ROS 2</dd>
+<dt><b>Duty cycle</b></dt><dd>% of time a PWM signal is HIGH</dd>
+<dt><b>ESP-NOW</b></dt><dd>Direct radio messaging between ESP boards, no router needed</dd>
+<dt><b>H-bridge</b></dt><dd>Four switches that drive a motor in either direction</dd>
+<dt><b>I²C</b></dt><dd>Two-wire sensor bus (SDA data, SCL clock)</dd>
+<dt><b>Interrupt</b></dt><dd>Hardware event that immediately runs a small function</dd>
+<dt><b>Odometry</b></dt><dd>Estimating position from wheel rotation</dd>
+</dl></div>
+<div class="card"><dl class="gl">
+<dt><b>PD / PID</b></dt><dd>Feedback controller using the error (P), its change (D) and its sum (I)</dd>
+<dt><b>Regulator</b></dt><dd>Chip that makes a steady lower voltage (78M05 → 5 V)</dd>
+<dt><b>Twist</b></dt><dd>ROS message for velocity: linear and angular, 3 axes each</dd>
+<dt><b>Voltage divider</b></dt><dd>Two resistors that scale a voltage down</dd>
+<dt><b>Yaw / pitch / roll</b></dt><dd>Rotation about the vertical / sideways / forward axis</dd>
+<dt><b>XRCE-DDS</b></dt><dd>Lightweight DDS protocol for microcontrollers</dd>
+<dt><b>colcon</b></dt><dd>The tool that builds ROS 2 workspaces</dd>
+</dl></div>
+</div>
+<h3>Links</h3>
+<ul>
+<li>ROS 2 Jazzy documentation and tutorials: <a href="https://docs.ros.org/en/jazzy/" target="_blank" rel="noopener">docs.ros.org/en/jazzy</a> (do the “Beginner: CLI tools” and “Beginner: Client libraries” tutorials)</li>
+<li>micro-ROS: <a href="https://micro.ros.org/" target="_blank" rel="noopener">micro.ros.org</a> · Arduino library: <a href="https://github.com/micro-ROS/micro_ros_arduino" target="_blank" rel="noopener">github.com/micro-ROS/micro_ros_arduino</a></li>
+<li>Arduino language reference: <a href="https://docs.arduino.cc/language-reference/" target="_blank" rel="noopener">docs.arduino.cc/language-reference</a></li>
+<li>ESP32 Arduino core: <a href="https://docs.espressif.com/projects/arduino-esp32/" target="_blank" rel="noopener">docs.espressif.com/projects/arduino-esp32</a></li>
+<li>OpenCV colour thresholding: <a href="https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html" target="_blank" rel="noopener">docs.opencv.org: Changing colourspaces</a></li>
+<li>Next steps after this course: <b>Nav2</b> (autonomous navigation), <b>TF2</b> (coordinate frames), <b>Gazebo</b> (simulation), and adding a <b>LiDAR</b>.</li>
+</ul>
+<p class="kicker" style="margin-top:30px">Edit the sketches in <code>course/code/</code>, then rebuild this page with <code>python course/build.py</code>.</p>
+</section>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

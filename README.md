@@ -8,7 +8,7 @@ Whether you're exploring robotics for the first time or experimenting with hardw
 
 ## 📘 5-Day Workshop Coursework
 
-Open [`course/index.html`](course/index.html) in a browser: a complete 5-day course (ROS 2 basics, Arduino, ESP32, micro-ROS) for building two robots, **LineBot** (Arduino UNO line follower + gesture remote) and **ROSBot** (ESP32 running micro-ROS, ultrasonic, IMU, encoders, orange-ball vision). All sketches and the `workshop_bot` ROS 2 package are in [`course/code/`](course/code/). Photos of the real parts are in [`course/img/`](course/img/); keep that folder next to `index.html`. After editing code, rebuild the page with `python course/build.py`.
+Open [`course/index.html`](course/index.html) in a browser. **Robot Quest** is a gamified, multi-page 5-day course (ROS 2, Arduino, ESP32, micro-ROS) for building two robots: **LineBot** (red metal chassis, Arduino UNO line follower + gesture remote) and **ROSBot** (clear acrylic chassis, ESP32 with micro-ROS, ultrasonic radar, IMU, encoders, orange-ball vision). It has a quest map, levels with missions, XP and badges, and in-browser games for loading parts and wiring each robot. Progress is saved in the browser. Sketches and the `workshop_bot` ROS 2 package are in [`course/code/`](course/code/), and photos of the real parts are in [`course/img/`](course/img/). Page content lives in `course/src/`. After editing it or the code, rebuild with `python course/build.py`.
 
 ## 📁 Repository Structure
 

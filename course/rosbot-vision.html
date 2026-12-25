@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball vision · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="R5" data-track="ros">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="on">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-ros">
+  <div class="lh-left">
+    <span class="lh-chip">ROSBot track · Level 5</span>
+    <h1><span class="lh-icon">🟠</span>Ball vision</h1>
+    <div class="lh-meta"><span>⏱ 2 h</span><span>⭐ 140 XP</span><span>🏅 Badge: 🟠 Ball Hunter</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Teach ROSBot to see. A webcam finds the orange ball by its colour, and a ROS 2 node turns “where is the ball?” into “how should I drive?”. Hold the ball up and ROSBot follows it.</p></div>
+<div class="missions" data-level="R5"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/3 · 140 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="R5-hsv" data-xp="40"><span class="mtext">Tune the HSV range with the tuner until only the ball is white</span><span class="mxp">+40 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R5-track" data-xp="60"><span class="mtext">Run ball_tracker and drive ROSBot with the ball</span><span class="mxp">+60 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="R5-wander" data-xp="40"><span class="mtext">Run the wanderer node: ROS 2 obstacle avoidance</span><span class="mxp">+40 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<div class="partstrip"><b>ROSBot parts:</b> <a href="parts-codex.html#c-esp32" class="pchip"><img src="img/esp32.jpg" alt="">ESP32 DevKit</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ultra" class="pchip"><img src="img/hc-sr04.jpg" alt="">HC-SR04 ultrasonic</a><a href="parts-codex.html#c-servo" class="pchip"><img src="img/servo-sg90.jpg" alt="">SG90 servo</a><a href="parts-codex.html#c-imu" class="pchip"><img src="img/mpu6050.jpg" alt="">MPU-6050 IMU</a><a href="parts-codex.html#c-bms" class="pchip"><img src="img/battery-18650.jpg" alt="">3 × 18650 + BMS</a><a href="parts-codex.html#c-battery" class="pchip">🔘Rocker switch</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/breadboard.jpg" alt="">Breadboard rail strip</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/resistors.jpg" alt="">3 × 1 kΩ resistors</a><a href="parts-codex.html#c-encoder" class="pchip">🧲U slot sensor × 2 (buy)</a></div>
+<section id="vision">
+<h2>Orange-ball vision with ROS 2</h2>
+<p class="kicker">Your <code>projects/ball_control/ball_robot.py</code> already finds the orange ball and sends F/B/L/R over serial. Here the same idea becomes a ROS 2 node that publishes <code>/cmd_vel</code>, so it can drive ROSBot over WiFi with no code changes on the robot.</p>
+
+<div class="grid g2">
+<div class="card">
+<h4>Why HSV?</h4>
+<p>In RGB, “orange” changes completely when the light gets dimmer. In <b>HSV</b>, <b>H</b>ue is the colour itself, <b>S</b>aturation is how strong it is, and <b>V</b>alue is the brightness. So “orange” is a narrow slice of H with fairly high S, whatever the lighting.</p>
+<svg viewBox="0 0 400 70" role="img" aria-label="OpenCV hue scale with the orange range highlighted">
+  <defs><linearGradient id="hue" x1="0" x2="1"><stop offset="0" stop-color="#f00"/><stop offset=".17" stop-color="#ff0"/><stop offset=".33" stop-color="#0f0"/><stop offset=".5" stop-color="#0ff"/><stop offset=".67" stop-color="#00f"/><stop offset=".83" stop-color="#f0f"/><stop offset="1" stop-color="#f00"/></linearGradient></defs>
+  <rect x="10" y="10" width="380" height="24" rx="4" fill="url(#hue)"/>
+  <rect x="20.6" y="6" width="42.2" height="32" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  <g font-size="11" fill="#0f172a"><text x="10" y="52">0</text><text x="200" y="52" text-anchor="middle">90</text><text x="390" y="52" text-anchor="end">179</text><text x="42" y="66" text-anchor="middle" font-weight="700">orange ≈ 5–25</text></g>
+</svg>
+</div>
+<div class="card">
+<h4>Two ways to play</h4>
+<p><b>Joystick mode</b> (default): the laptop webcam watches <i>you</i>. Hold the ball high to go forward and low to reverse. Move it left or right to turn, and put it in the centre to stop.</p>
+<p><b>Follow mode</b>: put a camera <i>on</i> the robot (a phone running an IP-webcam app, strapped to the front). ROSBot turns towards the ball, drives up to it, and spins slowly to search when it loses it.</p>
+</div>
+</div>
+
+<pre class="sh" data-lang="bash"><code># 1. find the right colour range under the room's light
+python3 path/to/course/code/tools/hsv_tuner.py
+
+# 2. joystick mode with the laptop webcam
+ros2 run workshop_bot ball_tracker --ros-args -p mode:=joystick -p camera:=0
+
+# 3. follow mode with a phone camera on the robot
+ros2 run workshop_bot ball_tracker --ros-args -p mode:=follow \
+     -p camera:=http://PHONE_IP:8080/video -p target_radius:=70.0
+
+# or with the launch file
+ros2 launch workshop_bot ball_game.launch.py mode:=joystick</code></pre>
+
+<div class="codeblock" data-lang="python"><div class="codehead"><span class="fname">code/ros2_ws/src/workshop_bot/workshop_bot/ball_tracker.py</span><span class="codeacts"><a href="code/ros2_ws/src/workshop_bot/workshop_bot/ball_tracker.py" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>"""Day 5 - drive ROSBot with the orange ball (OpenCV + ROS 2).
+
+mode:=joystick  The laptop webcam watches you. Hold the orange ball up:
+                ball high = forward, low = back, left/right = turn,
+                centre = stop. (Same idea as projects/ball_control/ball_robot.py,
+                but it publishes /cmd_vel instead of writing to a serial port.)
+mode:=follow    A camera ON the robot (e.g. a phone running an "IP webcam" app,
+                camera:=http://PHONE_IP:8080/video). The robot turns to face
+                the ball and drives up to it; with no ball in view it spins
+                slowly to search.
+
+    ros2 run workshop_bot ball_tracker --ros-args -p mode:=joystick -p camera:=0
+"""
+import cv2
+import numpy as np
+import rclpy
+from geometry_msgs.msg import Twist
+from rcl_interfaces.msg import ParameterDescriptor
+from rclpy.node import Node
+
+
+def deadzone(v, dz=0.15):
+    """0 inside the dead zone, then scale smoothly up to +-1."""
+    if abs(v) &lt; dz:
+        return 0.0
+    return (v - dz * np.sign(v)) / (1.0 - dz)
+
+
+class BallTracker(Node):
+    def __init__(self):
+        super().__init__('ball_tracker')
+        # camera: webcam index (0, 1, ...) or a stream URL; dynamic typing accepts both
+        self.declare_parameter('camera', '0', ParameterDescriptor(dynamic_typing=True))
+        self.declare_parameter('mode', 'joystick')       # 'joystick' or 'follow'
+        self.declare_parameter('hsv_low', [5, 100, 100])     # orange, tune for your light
+        self.declare_parameter('hsv_high', [25, 255, 255])
+        self.declare_parameter('max_linear', 0.25)       # m/s
+        self.declare_parameter('max_angular', 2.0)       # rad/s
+        self.declare_parameter('target_radius', 60.0)    # px: follow mode stops at this size
+        self.declare_parameter('show', True)             # show the camera window
+
+        cam = str(self.get_parameter('camera').value)
+        self.cap = cv2.VideoCapture(int(cam) if cam.isdigit() else cam)
+        if not self.cap.isOpened():
+            self.get_logger().error(f'Could not open camera "{cam}"')
+
+        self.kernel = np.ones((5, 5), np.uint8)
+        self.pub = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.create_timer(1.0 / 20.0, self.step)         # 20 frames per second
+
+    def find_ball(self, frame):
+        low = np.array(self.get_parameter('hsv_low').value, dtype=np.uint8)
+        high = np.array(self.get_parameter('hsv_high').value, dtype=np.uint8)
+        hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (11, 11), 0), cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, low, high)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, self.kernel)
+        mask = cv2.dilate(mask, self.kernel, iterations=2)
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if not contours:
+            return None, mask
+        (x, y), r = cv2.minEnclosingCircle(max(contours, key=cv2.contourArea))
+        return ((x, y, r) if r &gt; 10 else None), mask
+
+    def step(self):
+        ok, frame = self.cap.read()
+        if not ok:
+            return
+        mode = self.get_parameter('mode').value
+        max_lin = self.get_parameter('max_linear').value
+        max_ang = self.get_parameter('max_angular').value
+        if mode == 'joystick':
+            frame = cv2.flip(frame, 1)                   # mirror, so it feels natural
+        h, w = frame.shape[:2]
+
+        ball, mask = self.find_ball(frame)
+        cmd = Twist()
+        if ball:
+            x, y, r = ball
+            dx = (x - w / 2) / (w / 2)                   # -1 (left) ... +1 (right)
+            dy = (h / 2 - y) / (h / 2)                   # -1 (bottom) ... +1 (top)
+            if mode == 'joystick':
+                cmd.linear.x = deadzone(dy) * max_lin
+                cmd.angular.z = -deadzone(dx) * max_ang  # ROS: positive z = turn left
+            else:
+                target = self.get_parameter('target_radius').value
+                cmd.angular.z = -dx * max_ang
+                cmd.linear.x = float(np.clip(1.0 - r / target, 0.0, 1.0)) * max_lin
+            cv2.circle(frame, (int(x), int(y)), int(r), (0, 255, 0), 2)
+        elif mode == 'follow':
+            cmd.angular.z = 0.6                          # no ball: spin slowly and search
+        self.pub.publish(cmd)
+
+        if self.get_parameter('show').value:
+            cv2.line(frame, (w // 2, 0), (w // 2, h), (255, 255, 0), 1)
+            cv2.line(frame, (0, h // 2), (w, h // 2), (255, 255, 0), 1)
+            cv2.putText(frame, f'v={cmd.linear.x:+.2f} m/s  w={cmd.angular.z:+.2f} rad/s',
+                        (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+            cv2.imshow('ball_tracker', frame)
+            cv2.imshow('mask', mask)
+            cv2.waitKey(1)
+
+    def shutdown(self):
+        self.pub.publish(Twist())
+        self.cap.release()
+        cv2.destroyAllWindows()
+
+
+def main():
+    rclpy.init()
+    node = BallTracker()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.shutdown()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+<details class="code"><summary>Launch file and HSV tuner</summary>
+<div class="codeblock" data-lang="python"><div class="codehead"><span class="fname">code/ros2_ws/src/workshop_bot/launch/ball_game.launch.py</span><span class="codeacts"><a href="code/ros2_ws/src/workshop_bot/launch/ball_game.launch.py" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>"""Start the ball tracker with workshop settings:  ros2 launch workshop_bot ball_game.launch.py"""
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        DeclareLaunchArgument('mode', default_value='joystick'),
+        DeclareLaunchArgument('camera', default_value='0'),
+        Node(
+            package='workshop_bot',
+            executable='ball_tracker',
+            name='ball_tracker',
+            output='screen',
+            parameters=[{
+                'mode': LaunchConfiguration('mode'),
+                'camera': LaunchConfiguration('camera'),
+                'max_linear': 0.25,
+                'max_angular': 2.0,
+            }],
+        ),
+    ])</code></pre></div>
+<div class="codeblock" data-lang="python"><div class="codehead"><span class="fname">code/tools/hsv_tuner.py</span><span class="codeacts"><a href="code/tools/hsv_tuner.py" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>"""Find the HSV range of your orange ball under the room's lighting.
+
+    python3 hsv_tuner.py          (camera 0)
+    python3 hsv_tuner.py 1        (another camera)
+
+Drag the sliders until only the ball is white in the "mask" window, then
+pass the numbers to the ball tracker, e.g.
+    ros2 run workshop_bot ball_tracker --ros-args -p hsv_low:="[5,120,90]" -p hsv_high:="[22,255,255]"
+Press q to quit; the final values are printed.
+"""
+import sys
+
+import cv2
+import numpy as np
+
+cam = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 0
+cap = cv2.VideoCapture(cam)
+
+cv2.namedWindow('sliders')
+for name, start, top in [('H low', 5, 179), ('H high', 25, 179),
+                         ('S low', 100, 255), ('S high', 255, 255),
+                         ('V low', 100, 255), ('V high', 255, 255)]:
+    cv2.createTrackbar(name, 'sliders', start, top, lambda v: None)
+
+low = high = None
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    frame = cv2.flip(frame, 1)
+    hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (11, 11), 0), cv2.COLOR_BGR2HSV)
+    get = lambda n: cv2.getTrackbarPos(n, 'sliders')
+    low = [get('H low'), get('S low'), get('V low')]
+    high = [get('H high'), get('S high'), get('V high')]
+    mask = cv2.inRange(hsv, np.array(low, np.uint8), np.array(high, np.uint8))
+    cv2.imshow('camera', frame)
+    cv2.imshow('mask', mask)
+    if cv2.waitKey(1) &amp; 0xFF == ord('q'):
+        break
+
+if low and high:
+    print('-p hsv_low:="[%d,%d,%d]" -p hsv_high:="[%d,%d,%d]"' % (*low, *high))
+cap.release()
+cv2.destroyAllWindows()</code></pre></div>
+</details>
+<div class="callout tip"><p><b>Use apt's OpenCV inside ROS 2</b> (<code>python3-opencv</code>, already installed). Installing <code>opencv-python</code> with pip into the system Python can pull in a NumPy version that breaks ROS 2's own packages.</p></div>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>Why HSV.</b> Hue separates colour from brightness, so a shadow changes V but barely changes H. Orange sits around H = 5–25 in OpenCV's 0–179 scale.</li>
+<li><b>Pipeline.</b> blur → inRange → morphological open (remove speckles) → largest contour → image moments for the centroid. The horizontal offset from the image centre drives angular velocity: a proportional visual servo.</li>
+<li><b>Latency.</b> Camera (~33 ms) + processing + WiFi + micro-ROS adds up to 100–200 ms. A high gain then oscillates, which is exactly the delay-margin problem from control theory.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="rosbot-microros.html">← 🛰️ micro-ROS</a><div class="nexts"><a class="next" href="index.html">Back to the map 🗺️</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<section class="homehero">
+  <div class="hh-text">
+    <span class="eyebrow">Robotics workshop · ROS 2 · Arduino · ESP32</span>
+    <h1>Build two robots<br>in <span class="grad">five days</span>.</h1>
+    <p class="lead">One robot follows lines and obeys your hand gestures. The other is a real ROS 2 robot that senses walls, knows which way it's facing and chases an orange ball. You'll wire them, program them and make them compete. Every step is a mission, and every mission earns XP.</p>
+    <div class="hh-btns">
+      <a class="bigbtn" href="basecamp-safety.html" data-continue>▶ Start the quest</a>
+      <a class="ghostbtn" href="#robots">Meet the robots ↓</a>
+    </div>
+    <div class="chips">
+      <div class="chip"><b>5</b><span>days</span></div>
+      <div class="chip"><b>2</b><span>robots + 1 remote</span></div>
+      <div class="chip"><b>12</b><span>levels</span></div>
+      <div class="chip"><b>3</b><span>build games</span></div>
+      <div class="chip"><b>12</b><span>badges</span></div>
+    </div>
+  </div>
+  <div class="hh-art" aria-hidden="true">
+    <div class="bot bot-line"><div class="bot-body"><i class="eye"></i><i class="eye"></i></div><span class="wheel w1"></span><span class="wheel w2"></span><div class="beam"></div></div>
+    <div class="bot bot-ros"><div class="bot-head"><i class="sonar"></i><i class="sonar"></i></div><div class="bot-body"></div><span class="wheel w1"></span><span class="wheel w2"></span><span class="ping"></span></div>
+    <div class="orb"></div>
+    <div class="track-line"></div>
+  </div>
+</section>
+
+<section id="profile" class="profile">
+  <div class="pcard">
+    <div class="pc-rank"><span class="pc-medal" data-rankicon>🔧</span><div><small>Your rank</small><b data-rank>Rookie</b></div></div>
+    <div class="pc-xp"><div class="pc-bar"><i data-xpfill></i></div><span><b data-xp>0</b> XP · <span data-nextrank>150 XP to Tinkerer</span></span></div>
+    <div class="pc-stats"><span><b data-stat-missions>0</b> missions</span><span><b data-stat-badges>0</b> / 12 badges</span><span><b data-stat-levels>0</b> levels cleared</span></div>
+  </div>
+</section>
+
+<section id="robots">
+<h2>Meet your two robots</h2>
+<p class="kicker">Two teams, two robots, two chassis. Everyone starts together at Basecamp, then splits into Team Line and Team ROS, and everyone meets again on Demo Day.</p>
+
+<div class="robots">
+  <article class="robot r-line">
+    <div class="rb-photo"><img src="img/chassis-metal.jpg" alt="LineBot's red metal chassis"></div>
+    <div class="rb-body">
+      <span class="rb-tag">Robot 1 · Team Line</span>
+      <h3>LineBot</h3>
+      <p class="rb-one">A line follower you can also drive with hand gestures.</p>
+      <dl>
+        <dt>Chassis</dt><dd><b>Red metal</b>, steel ball caster. Drives caster-first.</dd>
+        <dt>Brain</dt><dd>Arduino UNO</dd>
+        <dt>Senses</dt><dd>3 × HW-201 IR sensors looking down at the floor</dd>
+        <dt>Skills</dt><dd>Follows a black tape line on its own (PD control) · stops at the finish bar · obeys the gesture remote over radio</dd>
+        <dt>Power</dt><dd>Ready-made 11.1 V Li-ion pack. The DC plug is its on/off.</dd>
+        <dt>Extras</dt><dd>NodeMCU radio · green/red status LEDs · L298N driver</dd>
+      </dl>
+      <div class="rb-learn"><b>You'll learn:</b> Arduino, sensors, motor drivers, feedback control, wireless links</div>
+      <a class="rb-go" href="linebot-loadout.html">Start the LineBot track →</a>
+    </div>
+  </article>
+
+  <article class="robot r-ros">
+    <div class="rb-photo"><img src="img/chassis-acrylic.jpg" alt="ROSBot's clear acrylic chassis"></div>
+    <div class="rb-body">
+      <span class="rb-tag">Robot 2 · Team ROS</span>
+      <h3>ROSBot</h3>
+      <p class="rb-one">A real ROS 2 robot that senses, explores and chases a ball.</p>
+      <dl>
+        <dt>Chassis</dt><dd><b>Clear acrylic</b>, with encoder discs, BMS and switch already fitted</dd>
+        <dt>Brain</dt><dd>ESP32 running micro-ROS over WiFi</dd>
+        <dt>Senses</dt><dd>Ultrasonic radar on a servo head · MPU-6050 IMU for heading · wheel encoders</dd>
+        <dt>Skills</dt><dd>Avoids walls on its own · driven from a laptop keyboard · follows the orange ball seen by a webcam</dd>
+        <dt>Power</dt><dd>3 × 18650 cells + BMS protection board + rocker switch</dd>
+        <dt>Extras</dt><dd>Voltage divider (3 × 1 kΩ) · L298N driver · laptop with ROS 2</dd>
+      </dl>
+      <div class="rb-learn"><b>You'll learn:</b> ESP32, ROS 2 nodes and topics, micro-ROS, odometry, computer vision</div>
+      <a class="rb-go" href="rosbot-loadout.html">Start the ROSBot track →</a>
+    </div>
+  </article>
+</div>
+
+<div class="remote-strip">
+  <img src="img/nodemcu.jpg" alt=""><img src="img/mpu6050.jpg" alt="">
+  <div><b>…plus a gesture remote ✋</b> A NodeMCU with an MPU-6050 IMU in your hand. Tilt to drive LineBot; press FLASH to switch it to line-following. Built on the LineBot track, Level 3.</div>
+</div>
+
+<div class="tablewrap"><table class="compare">
+<tr><th></th><th class="c-line">🟧 LineBot</th><th class="c-ros">🟦 ROSBot</th></tr>
+<tr><td>Chassis</td><td>Red metal</td><td>Clear acrylic</td></tr>
+<tr><td>Brain</td><td>Arduino UNO</td><td>ESP32</td></tr>
+<tr><td>Main skill</td><td>Line following + gesture driving</td><td>ROS 2 control, obstacle avoidance, ball following</td></tr>
+<tr><td>Battery</td><td>Ready-made 11.1 V pack</td><td>3 × 18650 + BMS + switch</td></tr>
+<tr><td>Hardest idea</td><td>PD control</td><td>Distributed software (ROS 2)</td></tr>
+</table></div>
+</section>
+
+<section id="map">
+<h2>The quest map</h2>
+<p class="kicker">Start at Basecamp on the left. After the Parts codex the path splits: Team Line goes up, Team ROS goes down. Glowing levels are ready for you, and gold ones are cleared. You can open any level at any time; the glow just shows the recommended route.</p>
+<!--QUESTMAP-->
+<div class="legend"><span><i class="lg ready"></i>ready</span><span><i class="lg prog"></i>in progress</span><span><i class="lg done"></i>cleared</span><span><i class="lg later"></i>finish earlier levels first</span></div>
+<!--QUESTLOG-->
+</section>
+
+<section id="howto">
+<h2>How the game works</h2>
+<div class="howgrid">
+  <div class="how"><span>🎯</span><h4>Missions</h4><p>Each level has 3–5 missions. Tick one when you've really done it (be honest, your robot will know). Each mission gives XP.</p></div>
+  <div class="how"><span>🧩</span><h4>Build games</h4><p>Load the right parts onto your chassis, then connect every wire on screen before you touch the real thing. Wrong wires spark on screen instead of on your desk.</p></div>
+  <div class="how"><span>🏅</span><h4>Badges & ranks</h4><p>Clear all missions in a level to earn its badge. Collect XP to climb from Rookie to ROS Master.</p></div>
+  <div class="how"><span>🎓</span><h4>Two depths</h4><p>The <b>mission briefing</b> explains each level in plain words. The <b>Engineer's corner</b> at the bottom of each level goes deeper: datasheets, maths, design trade-offs.</p></div>
+</div>
+<div class="ranks"><b>Ranks:</b><ol><!--RANKS--></ol></div>
+</section>
+
+<section id="badges">
+<h2>Badge cabinet</h2>
+<div class="badges"><!--BADGES--></div>
+<p class="smallprint">Progress is stored only in this browser (localStorage). Sharing a laptop? Each team should use its own browser profile. <button type="button" class="linkbtn" data-reset>Reset all progress</button></p>
+</section>
