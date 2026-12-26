@@ -540,6 +540,9 @@ def game_html(kind):
 <b>Guided</b> mode names both pins; <b>Engineer</b> mode only tells you what the wire is for. Beat your best time!</p>
 <div class="wiregame" data-game="wiring"><script type="application/json">{jdump(data)}</script></div>
 </section>''')
+    if kind == 'line':
+        out.append('<div class="callout tip"><p><b>No breadboard for the power rail?</b> Play the game as it is, then wire the real robot with the '
+                   '<a href="linebot-build.html#linebot-wires">wire-by-wire steps</a>. They need no breadboard and no solder.</p></div>')
     return '\n'.join(out)
 
 

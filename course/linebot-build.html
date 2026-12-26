@@ -171,9 +171,92 @@
 <tr><td>UNO <b>D2</b> → 1 kΩ → green LED → GND</td><td>(optional)</td><td>on the rail strip</td><td>Lights in line-following mode</td></tr>
 <tr><td>UNO <b>D4</b> → 1 kΩ → red LED → GND</td><td>(optional)</td><td>on the rail strip</td><td>Lights when stopped</td></tr>
 </table></div>
-<div class="callout tip"><p><b>Tidy power wiring:</b> the L298N 5V and GND screw terminals only hold a couple of wires each. Peel one power-rail strip off your breadboard, stick it on the deck, run one 5V and one GND wire to it, and use its two rails as the 5V and GND “bus” for the UNO, NodeMCU, sensors and status LEDs.</p></div>
+<div class="callout tip"><p><b>Tidy power wiring:</b> with a breadboard, peel off one power-rail strip, stick it on the deck and run one 5V and one GND wire to it from the L298N. Its two rails become the 5V and GND “bus”. <b>No breadboard?</b> Follow the wire-by-wire steps below.</p></div>
 
-<h3>Step 1: motor test</h3>
+<h3 id="linebot-wires">Wire by wire: no breadboard, no solder</h3>
+<p>28 wires, in order. Tick each one as you go; your ticks are saved in this browser. The L298N screw terminals and the UNO's three GND pins do the job of the power rail, so only two small twisted joints are needed, both for the IR sensors.</p>
+<div class="callout warn"><p><b>Keep the DC plug apart and USB unplugged while you wire.</b> Connect the battery only where a check tells you to, and pull the plug apart again before the next wire.</p></div>
+<figure class="figure">
+<svg viewBox="0 0 900 350" role="img" aria-label="Power map without a breadboard: the L298N 5V screw feeds the UNO, the NodeMCU and the IR 5V joint; the three UNO GND pins connect to the L298N, the NodeMCU and the IR GND joint">
+  <g font-size="13" text-anchor="middle">
+  <g fill="none" stroke="#f97316" stroke-width="4"><path d="M190 60 H350"/><path d="M190 75 H270 V30 H620 V60 H690"/><path d="M190 90 H250 V290 H350"/><path d="M490 290 H690"/></g>
+  <g fill="none" stroke="#0f172a" stroke-width="4"><path d="M190 135 H350"/><path d="M550 135 H620 V95 H690"/><path d="M450 170 V215 H350 V230"/><path d="M490 245 H690"/></g>
+  <rect x="30" y="35" width="160" height="125" rx="8" fill="#dc2626"/><text x="85" y="102" fill="#fff" font-weight="800">L298N</text>
+  <text x="182" y="80" fill="#fff" font-weight="700" text-anchor="end">5V</text><text x="182" y="140" fill="#fff" font-weight="700" text-anchor="end">GND</text>
+  <rect x="350" y="45" width="200" height="125" rx="8" fill="#1d4ed8"/><text x="450" y="105" fill="#fff" font-weight="800">Arduino UNO</text>
+  <text x="358" y="65" fill="#fff" text-anchor="start">5V</text><text x="358" y="140" fill="#fff" text-anchor="start">GND 1</text><text x="542" y="140" fill="#fff" text-anchor="end">GND 2</text><text x="450" y="163" fill="#fff">GND 3</text>
+  <rect x="690" y="40" width="170" height="75" rx="8" fill="#0f172a"/><text x="795" y="82" fill="#fff" font-weight="800">NodeMCU</text>
+  <text x="698" y="65" fill="#fff" text-anchor="start">VIN</text><text x="698" y="100" fill="#fff" text-anchor="start">GND</text>
+  <rect x="310" y="228" width="180" height="34" rx="17" fill="#0f172a"/><text x="400" y="250" fill="#fff" font-weight="700">GND joint (4 wires)</text>
+  <rect x="310" y="273" width="180" height="34" rx="17" fill="#f97316"/><text x="400" y="295" fill="#111827" font-weight="700">5V joint (4 wires)</text>
+  <rect x="690" y="225" width="170" height="85" rx="8" fill="#2563eb"/><text x="795" y="263" fill="#fff" font-weight="800">3 × IR</text><text x="795" y="282" fill="#fff" font-size="11">one wire to each</text>
+  <text x="698" y="250" fill="#fff" text-anchor="start">GND</text><text x="698" y="295" fill="#fff" text-anchor="start">VCC</text>
+  </g>
+</svg>
+<figcaption>Power wires only. Orange = 5 V, black = GND. No black wire ever touches an orange one.</figcaption>
+</figure>
+
+<h4>Before you start</h4>
+<ul>
+<li><b>Tools:</b> small screwdriver, wire cutter or stripper, pliers, electrical tape, multimeter.</li>
+<li>Pull the <b>ENA</b> and <b>ENB</b> jumper caps off the L298N. Leave the <b>5V-EN</b> cap <b>on</b>.</li>
+<li>The UNO needs <b>male</b> ends. The L298N header, NodeMCU and IR sensors need <b>female</b> ends. Screw terminals take a <b>bare</b> end.</li>
+<li>“Bare” means: cut that end off the jumper, strip it and twist the strands. Strip about 7 mm for a screw terminal and 2 cm for a joint.</li>
+</ul>
+
+<h4>Part A: motors and battery</h4>
+<ul class="checks">
+<li><input type="checkbox" id="lw1"><label for="lw1"><b>Wire 1:</b> Left motor, first lead → <b>L298N OUT1</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="lw2"><label for="lw2"><b>Wire 2:</b> Left motor, second lead → <b>L298N OUT2</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="lw3"><label for="lw3"><b>Wire 3:</b> Right motor, first lead → <b>L298N OUT3</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="lw4"><label for="lw4"><b>Wire 4:</b> Right motor, second lead → <b>L298N OUT4</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="lw5"><label for="lw5"><b>Wire 5:</b> Battery DC lead, <b>red</b> → <b>L298N 12V</b>. Never to 5V.</label></li>
+<li><input type="checkbox" id="lw6"><label for="lw6"><b>Wire 6:</b> Battery DC lead, <b>black</b> <i>and</i> a black jumper (wire 7) → <b>L298N GND</b>. Twist the two bare ends together, put them in and tighten.</label></li>
+<li><input type="checkbox" id="lw7"><label for="lw7"><b>Wire 7:</b> Free end of that black jumper → <b>UNO GND 1</b> (beside 5V). Male end. Leave the UNO end unplugged until the check below is done, and tape over it.</label></li>
+<li><input type="checkbox" id="lwt1"><label for="lwt1"><b>Check:</b> measure for a short between L298N 12V and GND (no steady beep), then join the DC plug. L298N <b>5V</b> to <b>GND</b> must read about <b>5 V</b>. Pull the plug apart, then plug wire 7 into the UNO.</label></li>
+</ul>
+<h4>Part B: 5 V and GND</h4>
+<p>Wires 8, 9 and 10 share the L298N 5V screw. Twist their three bare ends together, push them in and tighten.</p>
+<ul class="checks">
+<li><input type="checkbox" id="lw8"><label for="lw8"><b>Wire 8:</b> <b>L298N 5V</b> → <b>UNO 5V</b> (between 3.3V and GND). Bare end to male end.</label></li>
+<li><input type="checkbox" id="lw9"><label for="lw9"><b>Wire 9:</b> <b>L298N 5V</b> → <b>NodeMCU VIN</b>. Bare end to female end. VIN, not 3V3.</label></li>
+<li><input type="checkbox" id="lw10"><label for="lw10"><b>Wire 10:</b> <b>L298N 5V</b> → <b>5V joint</b>. Bare at both ends.</label></li>
+<li><input type="checkbox" id="lw11"><label for="lw11"><b>Wire 11:</b> 5V joint → <b>IR left VCC</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="lw12"><label for="lw12"><b>Wire 12:</b> 5V joint → <b>IR centre VCC</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="lw13"><label for="lw13"><b>Wire 13:</b> 5V joint → <b>IR right VCC</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="lw14"><label for="lw14"><b>Wire 14:</b> <b>UNO GND 2</b> (next to GND 1) → <b>NodeMCU GND</b>. A whole M–F jumper, no cutting.</label></li>
+<li><input type="checkbox" id="lw15"><label for="lw15"><b>Wire 15:</b> <b>UNO GND 3</b> (beside D13) → <b>GND joint</b>. Male end to bare end.</label></li>
+<li><input type="checkbox" id="lw16"><label for="lw16"><b>Wire 16:</b> GND joint → <b>IR left GND</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="lw17"><label for="lw17"><b>Wire 17:</b> GND joint → <b>IR centre GND</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="lw18"><label for="lw18"><b>Wire 18:</b> GND joint → <b>IR right GND</b>. Bare end to female end.</label></li>
+</ul>
+<div class="callout tip"><p><b>Making a joint.</b> The 5V joint is wires 10–13 and the GND joint is wires 15–18. Hold the four bare ends side by side, twist them very tightly, fold the twist back on itself and squeeze it with pliers. Wrap it in tape until no metal shows. Then tape or zip-tie the wires to the chassis on both sides of the joint so nothing pulls on it. A twisted joint can work loose, so swap it for a screw terminal strip when you can get one.</p></div>
+<ul class="checks">
+<li><input type="checkbox" id="lwt2"><label for="lwt2"><b>Check:</b> measure between L298N <b>5V</b> and <b>GND</b>. There must be <b>no steady beep</b>. Then join the DC plug: the UNO, NodeMCU and all three IR sensors should show a power light. Pull the plug apart.</label></li>
+</ul>
+<h4>Part C: UNO to motor driver</h4>
+<p>Six M–F jumpers: female end on the L298N, male end in the UNO.</p>
+<ul class="checks">
+<li><input type="checkbox" id="lw19"><label for="lw19"><b>Wire 19:</b> <b>L298N ENA</b> → <b>UNO D5</b>. Left speed. Use the ENA pin next to IN1.</label></li>
+<li><input type="checkbox" id="lw20"><label for="lw20"><b>Wire 20:</b> <b>L298N IN1</b> → <b>UNO D7</b>. Left direction.</label></li>
+<li><input type="checkbox" id="lw21"><label for="lw21"><b>Wire 21:</b> <b>L298N IN2</b> → <b>UNO D8</b>. Left direction.</label></li>
+<li><input type="checkbox" id="lw22"><label for="lw22"><b>Wire 22:</b> <b>L298N IN3</b> → <b>UNO D9</b>. Right direction.</label></li>
+<li><input type="checkbox" id="lw23"><label for="lw23"><b>Wire 23:</b> <b>L298N IN4</b> → <b>UNO D10</b>. Right direction.</label></li>
+<li><input type="checkbox" id="lw24"><label for="lw24"><b>Wire 24:</b> <b>L298N ENB</b> → <b>UNO D6</b>. Right speed. Use the ENB pin next to IN4.</label></li>
+<li><input type="checkbox" id="lwt3"><label for="lwt3"><b>Check:</b> do <a href="#linebot-motor-test">Step 1: motor test</a> now, with the wheels in the air. With the battery off, upload over USB. Then unplug USB and join the DC plug.</label></li>
+</ul>
+<h4>Part D: sensors and radio</h4>
+<p>Four M–F jumpers: female end on the module, male end in the UNO. The HW-201 pins run OUT, GND, VCC, so read the labels.</p>
+<ul class="checks">
+<li><input type="checkbox" id="lw25"><label for="lw25"><b>Wire 25:</b> <b>IR left OUT</b> → <b>UNO A0</b>. Left as seen from behind the robot.</label></li>
+<li><input type="checkbox" id="lw26"><label for="lw26"><b>Wire 26:</b> <b>IR centre OUT</b> → <b>UNO A1</b>.</label></li>
+<li><input type="checkbox" id="lw27"><label for="lw27"><b>Wire 27:</b> <b>IR right OUT</b> → <b>UNO A2</b>.</label></li>
+<li><input type="checkbox" id="lw28"><label for="lw28"><b>Wire 28:</b> <b>NodeMCU D4</b> → <b>UNO D12</b>. Remote commands. Only used once you build the gesture remote.</label></li>
+<li><input type="checkbox" id="lwt4"><label for="lwt4"><b>Check:</b> tug every wire gently. Run sketch 01 and pass black tape under each sensor: the matching reading should change.</label></li>
+</ul>
+<p>The two status LEDs are left out here. They are optional and line following works without them.</p>
+
+<h3 id="linebot-motor-test">Step 1: motor test</h3>
 <p>Lift the robot, upload, switch the battery on. Both wheels should go forward, stop, go back, then spin each way. Wrong direction? Swap that motor's two wires at the L298N. Only one wheel turning? Check that its ENA/ENB jumper is removed and the wire is on a PWM pin.</p>
 <div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/02_motor_test_uno/02_motor_test_uno.ino</span><span class="codeacts"><a href="code/02_motor_test_uno/02_motor_test_uno.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// Day 2 - Drive both motors through the L298N with an Arduino UNO
 // Wiring: ENA-&gt;D5  IN1-&gt;D7  IN2-&gt;D8   (left motor on OUT1/OUT2)
