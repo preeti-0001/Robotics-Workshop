@@ -1,7 +1,7 @@
 
 <section id="remote">
 <h2><span class="num">8</span>Gesture remote for LineBot <span class="pill c">2 × NodeMCU + IMU</span></h2>
-<p class="kicker">Tilt your hand to drive. This builds on the ESP-NOW code already in <code>projects/transmitter</code>, but the remote now sends one command letter, which LineBot's UNO understands.</p>
+<p class="kicker">Tilt your hand to drive. This builds on the ESP-NOW code already in <code>projects/transmitter</code>, but the remote now sends one command letter, which LineBot's NodeMCU understands.</p>
 
 <figure class="figure">
 <svg viewBox="0 0 980 300" role="img" aria-label="Gesture remote wiring and the radio chain to LineBot">
@@ -26,12 +26,12 @@
   <text x="580" y="175" fill="#c2410c" text-anchor="middle">'F' 'B' 'L' 'R' 'S' 'A'</text>
   <rect x="660" y="70" width="130" height="130" rx="8" fill="#0f172a"/>
   <text x="725" y="130" fill="#fff" font-weight="800" text-anchor="middle">NodeMCU</text><text x="725" y="148" fill="#94a3b8" text-anchor="middle">on LineBot</text>
-  <path d="M790 135 H840" stroke="#f43f5e" stroke-width="4"/><text x="815" y="125" text-anchor="middle" font-weight="700">D4 → D12</text>
-  <rect x="840" y="70" width="120" height="130" rx="8" fill="#1d4ed8"/>
-  <text x="900" y="130" fill="#fff" font-weight="800" text-anchor="middle">UNO</text><text x="900" y="148" fill="#bfdbfe" text-anchor="middle">drives motors</text>
+  <path d="M790 135 H850" stroke="#16a34a" stroke-width="4"/><text x="820" y="125" text-anchor="middle" font-weight="700" font-size="10">6 wires</text>
+  <rect x="850" y="70" width="110" height="130" rx="8" fill="#dc2626"/>
+  <text x="905" y="130" fill="#fff" font-weight="800" text-anchor="middle">L298N</text><text x="905" y="148" fill="#fecaca" text-anchor="middle">drives motors</text>
   </g>
 </svg>
-<figcaption>Left: the remote (4 wires). Right: the command path, remote → radio → NodeMCU on LineBot → serial → UNO.</figcaption>
+<figcaption>Left: the remote (4 wires). Right: the command path, remote → radio → NodeMCU on LineBot → L298N → motors.</figcaption>
 </figure>
 
 <div class="grid g2">
@@ -55,10 +55,10 @@
 
 <h3>Remote firmware (NodeMCU in your hand)</h3>
 <!--CODE:04_gesture_remote/04_gesture_remote.ino-->
-<h3>Radio firmware (NodeMCU on LineBot)</h3>
-<!--CODE:05_linebot_radio/05_linebot_radio.ino-->
-<div class="callout tip"><p><b>Test in stages.</b> (1) Open the remote's Serial Monitor and tilt it: you should see the letters change. (2) Open the radio's Serial Monitor: the same letters should arrive. (3) Connect D4 → D12 and power LineBot: the robot obeys. If several teams broadcast in one room, put the receiver's MAC address (printed at boot) into <code>receiverMAC</code>.</p></div>
-<div class="callout note"><p><b>Safety built in:</b> if the remote goes out of range or its battery dies, the UNO gets no commands for 500 ms and stops the motors. That's the same “dead-man” idea as in <code>projects/car_test/serial_test</code>.</p></div>
+<h3>Receiver (already on LineBot)</h3>
+<p>You have nothing new to upload to the robot. <a href="linebot-build.html">Sketch 13</a> already listens for the remote.</p>
+<div class="callout tip"><p><b>Test in stages.</b> (1) Open the remote's Serial Monitor and tilt it: you should see the letters change. (2) Lift LineBot, power it and tilt the remote: its wheels should follow. (3) Put it on the floor and drive. If several teams broadcast in one room, put your LineBot's MAC address (sketch 13 prints it at boot) into <code>receiverMAC</code> in sketch 04.</p></div>
+<div class="callout note"><p><b>Safety built in:</b> if the remote goes out of range or its battery dies, LineBot gets no commands for 500 ms and stops the motors. In line-following mode it keeps following the line, so keep a hand near the DC plug. That's the same “dead-man” idea as in <code>projects/car_test/serial_test</code>.</p></div>
 </section>
 
 <section id="rosbot">

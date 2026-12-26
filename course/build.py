@@ -11,7 +11,7 @@ XP, badges, the loadout and wiring games) and writes:
   course/assets/quest.css    styles (base styles from src/00_head.html + src/quest.css)
   course/assets/quest.js     copied from src/quest.js
 
-A marker like <!--CODE:03_linebot/03_linebot.ino--> is replaced by that file from
+A marker like <!--CODE:13_linebot_nodemcu/13_linebot_nodemcu.ino--> is replaced by that file from
 course/code/, HTML-escaped, with Copy and Download buttons.
 """
 import html
@@ -53,7 +53,7 @@ LEVELS = [
                    ('B2-ir', 'Run sketch 01 and watch the IR readings flip over black and white', 40),
                    ('B2-power', 'Draw the power chain from memory: battery → L298N → 5 V → boards', 20)],
          engineer="""<ul>
-<li><b>PWM frequencies on the UNO.</b> Pins 5 and 6 run at ~980 Hz (Timer0, which also drives <code>millis()</code>), pins 9/10 at ~490 Hz (Timer1), and 3/11 at ~490 Hz (Timer2). That's why the motor speed pins are 5 and 6: same timer, same frequency for both wheels.</li>
+<li><b>PWM frequencies on the UNO.</b> Pins 5 and 6 run at ~980 Hz (Timer0, which also drives <code>millis()</code>), pins 9/10 at ~490 Hz (Timer1), and 3/11 at ~490 Hz (Timer2). For two motors you would pick 5 and 6: same timer, same frequency for both wheels. LineBot's NodeMCU makes its PWM in software instead, at 1 kHz on any pin from D0 to D8.</li>
 <li><b>Regulator heat.</b> The L298N's 78M05 dissipates (V<sub>in</sub> − 5 V) × I. At 12.6 V and 300 mA that is 2.3 W, which is too hot for its tiny package. Keep the 5 V load small, or add a buck converter for the ESP32 + servo.</li>
 <li><b>Non-blocking code.</b> Every sketch here uses <code>millis()</code> scheduling instead of <code>delay()</code>, so a 200 Hz control loop and serial command parsing can share one core. It's a tiny cooperative scheduler.</li>
 </ul>"""),
@@ -77,12 +77,14 @@ LEVELS = [
          briefing="Your LineBot starts as an empty red metal chassis with two motors. First, <b>load</b> the right parts onto it (watch out: some parts belong to ROSBot!). "
                   "Then play the <b>wiring game</b>: connect every pin correctly on screen, stage by stage. When you win, copy the same wires onto the real robot.",
          missions=[('L1-load', 'Load all LineBot parts onto the chassis (game)', 40, True),
-                   ('L1-wire', 'Finish all 5 stages of the wiring game', 60, True),
+                   ('L1-wire', 'Finish all 4 stages of the wiring game', 60, True),
                    ('L1-mount', 'Mount the real parts on the red chassis, insulated from the metal', 40),
                    ('L1-real', 'Wire the real LineBot exactly like the game, then check it with a friend', 60)],
          engineer="""<ul>
-<li><b>Why a power rail?</b> Every return current needs a path back to the battery. Taking all logic grounds to one rail strip (fed by one fat wire from the L298N) keeps motor current out of the sensor ground wires. This is a simple form of star grounding.</li>
-<li><b>Wire budget.</b> 32 connections is typical for a small robot, and every one is a possible fault. Professionals use connectors and harnesses for this reason. The game's stage order (power → actuators → logic → sensors) is also the order you should <i>test</i> in.</li>
+<li><b>Star grounding without a rail.</b> The battery and the NodeMCU meet at one point, the L298N's GND screw. Motor current goes straight back to the battery from there and never flows through the sensors' ground wires, which all end at the NodeMCU.</li>
+<li><b>Boot pins, used on purpose.</b> At power-on the ESP8266 needs D3 and D4 HIGH and D8 LOW. The NodeMCU has resistors that set those levels. D3 and D4 drive IN3/IN4 (both HIGH = no spin) and D8 drives ENB (LOW = right motor off), so the levels it needs to boot also keep that motor still.</li>
+<li><b>3.3 V budget.</b> The three HW-201s draw about 60 mA in total from the NodeMCU's own 3.3 V regulator, which also feeds the WiFi chip. That's fine for three sensors, but don't hang servos or motors on 3V3.</li>
+<li><b>Wire budget.</b> 23 connections, and every one is a possible fault. Professionals use connectors and harnesses for this reason. The game's stage order (power → actuators → logic → sensors) is also the order you should <i>test</i> in.</li>
 <li><b>Fault-finding tip.</b> Measure voltages under load. A loose jumper can show 5 V with no current flowing and drop to 3 V when the motors start.</li>
 </ul>"""),
     dict(id='L2', file='linebot-build.html', track='line', icon='🏁', title='LineBot: build & code',
@@ -90,26 +92,26 @@ LEVELS = [
          badge=('Line Master', '🏁'),
          briefing="Make it move, then make it think. Test the motors with the wheels in the air, mount the three IR eyes, "
                   "and upload the line-follower brain. Then tune it until it flies round the track without leaving the line.",
-         missions=[('L2-motor', 'Sketch 02: both wheels go forward, back and spin correctly', 40),
+         missions=[('L2-motor', 'Sketch 12: each wheel goes forward and backward when you ask', 40),
                    ('L2-bar', 'Mount the IR bar in front of the caster, LEDs down, 5–15 mm high', 30),
                    ('L2-tune', 'Tune all 3 IR knobs: OBS LED on over white, off over the tape', 30),
-                   ('L2-lap', 'Sketch 03: LineBot completes one full lap on its own', 80),
+                   ('L2-lap', 'Sketch 13: LineBot completes one full lap on its own', 80),
                    ('L2-pd', 'Tune KP, KD and BASE_SPEED for a faster clean lap, and write down your values', 50)],
          engineer="""<ul>
 <li><b>Discrete PD.</b> u[k] = K<sub>P</sub>·e[k] + K<sub>D</sub>·(e[k] − e[k−1]) at a fixed 5 ms step. Because Δt is constant it is folded into K<sub>D</sub>. Change the loop rate and you must rescale K<sub>D</sub>.</li>
-<li><b>Quantised error.</b> Three digital sensors give only 7 error levels, so the D term sees steps, not slopes. Try replacing the HW-201s' digital outputs with analog readings (the TCRT5000 type has an analog pin) and a weighted-average position for a much smoother controller.</li>
+<li><b>Quantised error.</b> Three digital sensors give only 7 error levels, so the D term sees steps, not slopes. Try replacing the HW-201s' digital outputs with analog readings (the TCRT5000 type has an analog pin) and a weighted-average position for a much smoother controller. The NodeMCU has only one analog input, so you would also need an ADC board such as the ADS1115.</li>
 <li><b>Add I?</b> An integral term removes steady offset on long curves but winds up when the line is lost. If you add it, clamp the integral and reset it in the line-lost state.</li>
 </ul>"""),
     dict(id='L3', file='linebot-remote.html', track='line', icon='✋', title='Gesture remote',
          sections=['remote'], game='remote', time='2 h', prereq=['L2'], pos=(720, 130),
          badge=('Jedi Hands', '✋'),
-         briefing="Drive LineBot by tilting your hand. A NodeMCU with an IMU in your hand reads the tilt and beams a command letter by radio to the second NodeMCU on the robot. "
+         briefing="Drive LineBot by tilting your hand. A NodeMCU with an IMU in your hand reads the tilt and beams a command letter by radio to the NodeMCU that runs the robot. "
                   "Wire the remote in the mini-game first.",
          missions=[('L3-wire', 'Wire the remote in the mini-game', 30, True),
                    ('L3-tx', 'Upload sketch 04 to the remote and see commands in the Serial Monitor', 30),
-                   ('L3-rx', 'Upload sketch 05 to LineBot\'s NodeMCU radio', 30),
+                   ('L3-rx', 'Power LineBot (sketch 13), wheels in the air, and see the wheels answer the remote', 30),
                    ('L3-drive', 'Drive LineBot round an obstacle by tilting your hand', 60),
-                   ('L3-auto', 'Press FLASH to hand over to line-following mode (green LED on)', 40)],
+                   ('L3-auto', 'Press FLASH to hand over to line-following mode', 40)],
          engineer="""<ul>
 <li><b>ESP-NOW</b> sends vendor-specific 802.11 action frames, up to 250 bytes, with no access point and no IP stack, so latency is a few milliseconds. Both ends must be on the same WiFi channel.</li>
 <li><b>Tilt from gravity.</b> pitch = atan2(−a<sub>x</sub>, √(a<sub>y</sub>² + a<sub>z</sub>²)). The sketch uses simple thresholds. A complementary filter (98 % gyro + 2 % accel) would reject the hand shaking.</li>
@@ -256,18 +258,15 @@ PARTS = {
 
 LOADOUTS = {
     'line': dict(
-        id='lo-line', mission='L1-load', chassis='metal', robot='LineBot',
+        id='lo-line-mcu', mission='L1-load', chassis='metal', robot='LineBot',
         slots=[('s-batt', 'Battery (under deck)', 10, 34, 14, 32), ('s-l298n', 'Motor driver', 28, 32, 15, 34),
-               ('s-uno', 'Brain', 47, 12, 21, 40), ('s-node', 'Radio', 47, 60, 21, 22),
-               ('s-rail', 'Power rail', 70, 12, 9, 46), ('s-leds', 'Status LEDs', 70, 64, 9, 18),
-               ('s-ir', 'Eyes × 3', 88, 22, 9, 56)],
-        parts=[('uno', 'line', 's-uno', 'Reads the IR eyes and drives the motors. 5 V logic talks straight to the sensors.'),
+               ('s-node', 'Brain + radio', 47, 26, 21, 46), ('s-ir', 'Eyes × 3', 88, 22, 9, 56)],
+        parts=[('node', 'line', 's-node', 'Brain and radio in one: reads the IR eyes, drives the motors and hears the gesture remote.'),
                ('l298n', 'line', 's-l298n', 'Turns tiny logic signals into the big currents the motors need.'),
                ('ir', 'line', 's-ir', 'Three downward-looking eyes that tell the black line from the white floor.'),
-               ('node', 'line', 's-node', 'Receives the gesture remote\'s radio commands and passes them to the UNO.'),
                ('pack11', 'line', 's-batt', 'LineBot\'s energy. The DC plug doubles as its on/off switch.'),
-               ('leds', 'line', 's-leds', 'Green = following the line, red = stopped. Instant debugging.'),
-               ('rail', 'line', 's-rail', 'One 5 V and one GND strip that every module plugs into.'),
+               ('uno', 'none', None, 'The UNO is your practice board for the Basecamp labs. LineBot\'s brain is a NodeMCU.'),
+               ('rail', 'ros', None, 'ROSBot needs the rail strip. LineBot\'s NodeMCU has enough 3V3 and GND pins of its own.'),
                ('esp32', 'ros', None, 'The ESP32 is ROSBot\'s brain: it runs micro-ROS over WiFi.'),
                ('hcsr04', 'ros', None, 'The ultrasonic radar sits on ROSBot\'s servo head.'),
                ('servo', 'ros', None, 'The servo turns ROSBot\'s radar head, not LineBot.'),
@@ -292,11 +291,11 @@ LOADOUTS = {
                ('rail', 'ros', 's-rail', 'The 5 V / GND bus for the servo, sensors and ESP32.'),
                ('res3', 'ros', 's-div', 'Shrinks the 5 V echo pulse to a safe 3.3 V for the ESP32.'),
                ('slot', 'ros', 's-enc', 'U-shaped sensors that count the encoder disc slots. You still need to buy these.'),
-               ('uno', 'line', None, 'The UNO is LineBot\'s brain.'),
+               ('uno', 'none', None, 'The UNO is your practice board for the Basecamp labs. No robot carries it.'),
                ('ir', 'line', None, 'The HW-201s are LineBot\'s eyes. ROSBot\'s encoders need U-shaped slot sensors.'),
-               ('node', 'line', None, 'The NodeMCUs are LineBot\'s radio and the gesture remote.'),
+               ('node', 'line', None, 'The NodeMCUs are LineBot\'s brain and the gesture remote.'),
                ('pack11', 'line', None, 'The ready-made pack with the DC plug powers LineBot.'),
-               ('leds', 'line', None, 'These status LEDs are wired into LineBot\'s code.'),
+               ('leds', 'none', None, 'The LEDs are for the Basecamp labs. No robot carries them.'),
                ('ball', 'none', None, 'ROSBot chases the ball, but doesn\'t carry it!')]),
 }
 
@@ -320,46 +319,35 @@ def drv_pins():
 
 WIRING = {
     'line': dict(
-        id='wg-line', mission='L1-wire', robot='LineBot', w=1000, h=750,
+        id='wg-line-mcu', mission='L1-wire', robot='LineBot', w=1000, h=690,
         comps=[comp('bat', '11.1 V pack (DC lead)', 20, 20, 170, '#0d9488', [('p', '+ red', 'right'), ('n', '− black', 'right')], 'battery-pack-11v'),
                comp('drv', 'L298N driver', 330, 30, 320, '#dc2626', drv_pins(), 'l298n'),
                comp('ml', 'Left motor', 30, 210, 150, '#ca8a04', [('a', 'wire A', 'right'), ('b', 'wire B', 'right')]),
                comp('mr', 'Right motor', 820, 210, 150, '#ca8a04', [('a', 'wire A', 'left'), ('b', 'wire B', 'left')]),
-               comp('uno', 'Arduino UNO', 290, 400, 430, '#1d4ed8',
-                    [('d2', 'D2', 'top'), ('d4', 'D4', 'top'), ('d5', 'D5~', 'top'), ('d6', 'D6~', 'top'), ('d7', 'D7', 'top'),
-                     ('d8', 'D8', 'top'), ('d9', 'D9~', 'top'), ('d10', 'D10~', 'top'), ('d12', 'D12', 'top'),
-                     ('a0', 'A0', 'left'), ('a1', 'A1', 'left'), ('a2', 'A2', 'left'),
-                     ('v5', '5V', 'bottom'), ('gnd', 'GND', 'bottom')], 'uno'),
+               comp('node', 'NodeMCU (brain + radio)', 290, 420, 430, '#0f172a',
+                    [('d0', 'D0', 'top'), ('d1', 'D1', 'top'), ('d2', 'D2', 'top'), ('d3', 'D3', 'top'), ('d4', 'D4', 'top'), ('d8', 'D8', 'top'),
+                     ('d5', 'D5', 'left'), ('d6', 'D6', 'left'), ('d7', 'D7', 'left'),
+                     ('v33', '3V3 (×3)', 'bottom'), ('gnd', 'GND (×4)', 'bottom'), ('vin', 'VIN', 'right')], 'nodemcu'),
                comp('irl', 'IR left', 20, 340, 150, '#2563eb', [('out', 'OUT', 'right'), ('gnd', 'GND', 'right'), ('vcc', 'VCC', 'right')], 'ir-hw201'),
                comp('irc', 'IR centre', 20, 460, 150, '#2563eb', [('out', 'OUT', 'right'), ('gnd', 'GND', 'right'), ('vcc', 'VCC', 'right')], 'ir-hw201'),
-               comp('irr', 'IR right', 20, 580, 150, '#2563eb', [('out', 'OUT', 'right'), ('gnd', 'GND', 'right'), ('vcc', 'VCC', 'right')], 'ir-hw201'),
-               comp('rail', 'Power rail strip', 330, 640, 360, '#64748b', [('p', '+5V rail', 'top'), ('n', 'GND rail', 'top')], 'breadboard'),
-               comp('node', 'NodeMCU (radio)', 810, 360, 170, '#0f172a', [('d4', 'D4', 'left'), ('vin', 'VIN', 'left'), ('gnd', 'GND', 'left')], 'nodemcu'),
-               comp('ledg', 'Green LED + 1 kΩ', 810, 500, 170, '#16a34a', [('p', '+ via 1 kΩ', 'left'), ('n', '− short leg', 'left')], 'leds'),
-               comp('ledr', 'Red LED + 1 kΩ', 810, 610, 170, '#dc2626', [('p', '+ via 1 kΩ', 'left'), ('n', '− short leg', 'left')], 'leds')],
+               comp('irr', 'IR right', 20, 580, 150, '#2563eb', [('out', 'OUT', 'right'), ('gnd', 'GND', 'right'), ('vcc', 'VCC', 'right')], 'ir-hw201')],
         stages=[
             dict(name='Power up', icon='⚡', wires=[
                 ('bat.p', 'drv.v12', R, 'Battery + into the driver\'s motor supply'),
                 ('bat.n', 'drv.gnd', K, 'Battery − to the driver ground'),
-                ('drv.v5', 'rail.p', O, 'The driver\'s 5 V regulator feeds the + rail'),
-                ('drv.gnd', 'rail.n', K, 'Driver ground to the GND rail')]),
+                ('drv.v5', 'node.vin', O, 'The driver\'s 5 V regulator powers the NodeMCU through VIN'),
+                ('drv.gnd', 'node.gnd', K, 'Driver ground to the NodeMCU ground')]),
             dict(name='Muscles', icon='💪', wires=[
                 ('drv.o1', 'ml.a', P, 'Left motor, first lead'), ('drv.o2', 'ml.b', P, 'Left motor, second lead'),
                 ('drv.o3', 'mr.a', P, 'Right motor, first lead'), ('drv.o4', 'mr.b', P, 'Right motor, second lead')]),
             dict(name='Brain link', icon='🧠', wires=[
-                ('uno.v5', 'rail.p', O, 'Power the UNO from the 5 V rail'), ('uno.gnd', 'rail.n', K, 'UNO ground to the GND rail'),
-                ('drv.ena', 'uno.d5', Y, 'Left motor speed (needs a PWM pin)'), ('drv.in1', 'uno.d7', G, 'Left motor direction A'),
-                ('drv.in2', 'uno.d8', G, 'Left motor direction B'), ('drv.in3', 'uno.d9', T, 'Right motor direction A'),
-                ('drv.in4', 'uno.d10', T, 'Right motor direction B'), ('drv.enb', 'uno.d6', Y, 'Right motor speed (needs a PWM pin)')]),
+                ('drv.ena', 'node.d0', Y, 'Left motor speed (PWM)'), ('drv.in1', 'node.d1', G, 'Left motor direction A'),
+                ('drv.in2', 'node.d2', G, 'Left motor direction B'), ('drv.in3', 'node.d3', T, 'Right motor direction A'),
+                ('drv.in4', 'node.d4', T, 'Right motor direction B'), ('drv.enb', 'node.d8', Y, 'Right motor speed (PWM)')]),
             dict(name='Eyes', icon='👀', wires=[
-                ('irl.vcc', 'rail.p', O, 'Left eye power'), ('irl.gnd', 'rail.n', K, 'Left eye ground'), ('irl.out', 'uno.a0', PK, 'Left eye signal'),
-                ('irc.vcc', 'rail.p', O, 'Centre eye power'), ('irc.gnd', 'rail.n', K, 'Centre eye ground'), ('irc.out', 'uno.a1', P, 'Centre eye signal'),
-                ('irr.vcc', 'rail.p', O, 'Right eye power'), ('irr.gnd', 'rail.n', K, 'Right eye ground'), ('irr.out', 'uno.a2', T, 'Right eye signal')]),
-            dict(name='Radio & lights', icon='📡', wires=[
-                ('node.vin', 'rail.p', O, 'Radio power (5 V into VIN)'), ('node.gnd', 'rail.n', K, 'Radio ground'),
-                ('node.d4', 'uno.d12', '#f43f5e', 'One-way serial: radio TX to the UNO\'s software-serial RX'),
-                ('ledg.p', 'uno.d2', G, 'Green status LED: line-following mode'), ('ledg.n', 'rail.n', K, 'Green LED to ground'),
-                ('ledr.p', 'uno.d4', R, 'Red status LED: stopped'), ('ledr.n', 'rail.n', K, 'Red LED to ground')])]),
+                ('irl.vcc', 'node.v33', '#7c3aed', 'Left eye power: 3.3 V, never 5 V'), ('irl.gnd', 'node.gnd', K, 'Left eye ground'), ('irl.out', 'node.d5', PK, 'Left eye signal'),
+                ('irc.vcc', 'node.v33', '#7c3aed', 'Centre eye power: 3.3 V, never 5 V'), ('irc.gnd', 'node.gnd', K, 'Centre eye ground'), ('irc.out', 'node.d6', '#0d9488', 'Centre eye signal'),
+                ('irr.vcc', 'node.v33', '#7c3aed', 'Right eye power: 3.3 V, never 5 V'), ('irr.gnd', 'node.gnd', K, 'Right eye ground'), ('irr.out', 'node.d7', T, 'Right eye signal')])]),
     'ros': dict(
         id='wg-ros', mission='R1-wire', robot='ROSBot', w=1000, h=830,
         comps=[comp('bat', '18650 pack + BMS', 20, 20, 160, '#0d9488', [('p', 'P+ / B+', 'right'), ('n', 'P−', 'right')], 'battery-18650'),
@@ -417,9 +405,9 @@ WIRING = {
 INVENTORY_JOBS = {'line': 'LineBot', 'ros': 'ROSBot'}
 
 # Which component cards belong to which robot (codex filter)
-CODEX_TAGS = {'c-uno': 'line', 'c-esp32': 'ros', 'c-esp8266': 'line remote', 'c-l298n': 'line ros', 'c-motor': 'line ros',
+CODEX_TAGS = {'c-uno': '', 'c-esp32': 'ros', 'c-esp8266': 'line remote', 'c-l298n': 'line ros', 'c-motor': 'line ros',
               'c-battery': 'line ros', 'c-bms': 'ros', 'c-ir': 'line', 'c-encoder': 'ros', 'c-servo': 'ros', 'c-ultra': 'ros',
-              'c-imu': 'ros remote', 'c-proto': 'line ros', 'c-misc': 'line ros'}
+              'c-imu': 'ros remote', 'c-proto': 'ros', 'c-misc': 'line ros'}
 
 
 # --------------------------------------------------------------------------
@@ -557,8 +545,8 @@ def game_html(kind):
 <div class="wiregame" data-game="wiring"><script type="application/json">{jdump(data)}</script></div>
 </section>''')
     if kind == 'line':
-        out.append('<div class="callout tip"><p><b>No breadboard for the power rail?</b> Play the game as it is, then wire the real robot with the '
-                   '<a href="linebot-build.html#linebot-wires">wire-by-wire steps</a>. They need no breadboard and no solder.</p></div>')
+        out.append('<div class="callout tip"><p><b>Wiring the real robot?</b> Follow the '
+                   '<a href="linebot-build.html#linebot-wires">wire-by-wire steps</a>. They show exactly which 3V3 and GND pin each wire uses, with no breadboard and no solder.</p></div>')
     return '\n'.join(out)
 
 

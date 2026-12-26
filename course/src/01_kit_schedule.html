@@ -6,7 +6,7 @@
 <div class="photos">
 <figure class="photo"><img src="img/chassis-metal.jpg" alt="Red metal chassis" loading="lazy"><figcaption><b>LineBot</b> gets the red metal chassis (ball caster, low and stiff)</figcaption></figure>
 <figure class="photo"><img src="img/chassis-acrylic.jpg" alt="Clear acrylic chassis" loading="lazy"><figcaption><b>ROSBot</b> gets the clear acrylic chassis (encoder discs, BMS and switch already fitted)</figcaption></figure>
-<figure class="photo"><img src="img/uno.jpg" alt="Arduino UNO" loading="lazy"><figcaption>Arduino UNO → LineBot</figcaption></figure>
+<figure class="photo"><img src="img/nodemcu.jpg" alt="NodeMCU ESP8266" loading="lazy"><figcaption>NodeMCU ESP8266 → one for LineBot, one for the remote</figcaption></figure>
 <figure class="photo"><img src="img/esp32.jpg" alt="ESP32 DevKit" loading="lazy"><figcaption>ESP32 (38-pin) → ROSBot</figcaption></figure>
 <figure class="photo"><img src="img/battery-pack-11v.jpg" alt="11.1 V Li-ion pack with DC plugs" loading="lazy"><figcaption>Ready-made 11.1 V pack → LineBot (the DC plug is its on/off)</figcaption></figure>
 <figure class="photo"><img src="img/battery-18650.jpg" alt="3 × 18650 in a holder" loading="lazy"><figcaption>3 × 18650 + BMS + switch → ROSBot</figcaption></figure>
@@ -24,10 +24,10 @@
   <text x="80" y="190" font-size="20" font-weight="800" fill="#c2410c">LineBot</text>
   <text x="80" y="210" font-size="13" fill="#9a3412">Line follower + gesture driving</text>
   <g font-size="12.5" fill="#0f172a">
-    <rect x="80" y="225" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="140" y="245" text-anchor="middle">Arduino UNO</text>
+    <rect x="80" y="225" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="140" y="245" text-anchor="middle">NodeMCU</text>
     <rect x="210" y="225" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="270" y="245" text-anchor="middle">L298N + 2 motors</text>
     <rect x="80" y="263" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="140" y="283" text-anchor="middle">3 × IR sensors</text>
-    <rect x="210" y="263" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="270" y="283" text-anchor="middle">NodeMCU radio</text>
+    <rect x="210" y="263" width="120" height="30" rx="6" fill="#fff" stroke="#fdba74"/><text x="270" y="283" text-anchor="middle">ESP-NOW radio</text>
   </g>
   <!-- remote -->
   <rect x="95" y="28" width="170" height="80" rx="14" fill="#fff" stroke="#64748b" stroke-width="2"/>
@@ -72,15 +72,15 @@
 
 <h3>Who gets which part</h3>
 <div class="tablewrap"><table>
-<tr><th>Part (you have)</th><th>Qty</th><th><span class="pill b">LineBot</span></th><th><span class="pill a">ROSBot</span></th><th><span class="pill c">Remote</span></th></tr>
+<tr><th>Part (you have)</th><th>Qty</th><th><span class="pill b">LineBot</span></th><th><span class="pill a">ROSBot</span></th><th><span class="pill c">Remote / labs</span></th></tr>
 <tr><td>2-wheel chassis (2 TT gear motors, 2 wheels, caster)</td><td>2</td><td>red metal</td><td>clear acrylic</td><td></td></tr>
 <tr><td>Ready-made Li-ion pack 11.1 V, 2600 mAh, DC barrel plugs</td><td>1</td><td>✓ (DC plug = on/off)</td><td></td><td>USB power bank</td></tr>
 <tr><td>3-cell holder + 3 × 18650 (EASTAR 2600 mAh) = 11.1 V</td><td>1</td><td></td><td>✓</td><td></td></tr>
 <tr><td>3S BMS protection board (20 A)</td><td>1</td><td></td><td>✓ (on the 18650 holder)</td><td></td></tr>
 <tr><td>L298N dual motor driver</td><td>2</td><td>1</td><td>1</td><td></td></tr>
-<tr><td>Arduino UNO (CH340 clone)</td><td>1</td><td>✓ brain</td><td></td><td></td></tr>
+<tr><td>Arduino UNO (CH340 clone)</td><td>1</td><td></td><td></td><td>Basecamp labs</td></tr>
 <tr><td>ESP32 DevKit (38-pin)</td><td>1</td><td></td><td>✓ brain</td><td></td></tr>
-<tr><td>ESP8266 NodeMCU (ESP-12E)</td><td>2</td><td>1 (radio receiver)</td><td></td><td>1</td></tr>
+<tr><td>ESP8266 NodeMCU (ESP-12E)</td><td>2</td><td>✓ brain + radio</td><td></td><td>1</td></tr>
 <tr><td>HW-201 IR sensor module</td><td>3</td><td>3 (line sensing)</td><td>encoder lab: see note*</td><td></td></tr>
 <tr><td>Slotted encoder disc (on the acrylic chassis)</td><td>2</td><td></td><td>2</td><td></td></tr>
 <tr><td>SG90 servo</td><td>1</td><td></td><td>1</td><td></td></tr>
@@ -88,9 +88,9 @@
 <tr><td>IMU MPU-6050 (GY-521)</td><td>2</td><td></td><td>1</td><td>1</td></tr>
 <tr><td>Switch (fitted on the acrylic chassis)</td><td>1</td><td>battery plug**</td><td>1</td><td></td></tr>
 <tr><td>Orange ball</td><td>1</td><td></td><td>vision target</td><td></td></tr>
-<tr><td>Full-size breadboard (830 holes, comes apart into strips)</td><td>1</td><td>1 power-rail strip</td><td>1 power-rail strip</td><td>bench labs</td></tr>
-<tr><td>Resistors (blue, 5-band; look like 1 kΩ)</td><td>5</td><td>2 (status LEDs)</td><td>3 (ultrasonic divider)</td><td></td></tr>
-<tr><td>3 mm LEDs (red, green, blue)</td><td>~9</td><td>green + red status</td><td></td><td>Day 1 labs</td></tr>
+<tr><td>Full-size breadboard (830 holes, comes apart into strips)</td><td>1</td><td></td><td>1 power-rail strip</td><td>bench labs</td></tr>
+<tr><td>Resistors (blue, 5-band; look like 1 kΩ)</td><td>5</td><td></td><td>3 (ultrasonic divider)</td><td>Day 1 labs</td></tr>
+<tr><td>3 mm LEDs (red, green, blue)</td><td>~9</td><td></td><td></td><td>Day 1 labs</td></tr>
 <tr><td>Jumper wires (M-M, M-F, F-F)</td><td>lots</td><td>✓</td><td>✓</td><td>✓</td></tr>
 </table></div>
 
@@ -100,7 +100,7 @@
 </div>
 
 <div class="callout note">
-<p><b>Checked against your photos:</b> the “IMU-9050” is an <b>MPU-6050</b> (GY-521), the “other ESP boards” are <b>NodeMCU ESP8266</b> boards, and the brain for LineBot is an <b>Arduino UNO</b>. The UNO has the same chip and pin numbers as a Nano, so all the code works unchanged.</p>
+<p><b>Checked against your photos:</b> the “IMU-9050” is an <b>MPU-6050</b> (GY-521), the “other ESP boards” are <b>NodeMCU ESP8266</b> boards, and your Arduino is a <b>UNO</b>. One NodeMCU is LineBot's brain and the other is the gesture remote. The UNO is the practice board for the first labs.</p>
 </div>
 
 <h3>Optional extras (cheap, highly recommended)</h3>
@@ -109,7 +109,7 @@
 <li>2 × LM393 slot-type speed sensors (U-shaped, for the slotted encoder discs)</li>
 <li>A 3S Li-ion charger (12.6 V, CC/CV) with a DC barrel plug, if your ready-made pack didn't come with one</li>
 <li>Plastic standoffs (M3) or foam tape to insulate boards from the metal chassis</li>
-<li>A few more 1 kΩ resistors (you have 5, and the course uses all 5)</li>
+<li>A few more 1 kΩ resistors (you have 5: ROSBot keeps 3, which leaves 2 for the labs)</li>
 <li>470 µF / 16 V capacitor (steadies the servo supply)</li>
 <li>White paint marker (encoder workaround)</li>
 <li>An old or broken portable speaker, for the optional <a href="#speaker">Speaker rescue</a> side quest (plus a protected TP4056 charger module, or a MAX98357A amplifier board)</li>
@@ -158,10 +158,10 @@
 <li><input type="checkbox" id="d2c"><label for="d2c">Control theory: bang-bang, then P and PD control</label></li>
 </ul></div>
 <div><h4>Afternoon: build</h4><ul class="checks">
-<li><input type="checkbox" id="d2d"><label for="d2d">Wire LineBot power + L298N + UNO (<a href="#linebot">§7</a>)</label></li>
-<li><input type="checkbox" id="d2e"><label for="d2e">Sketch 02: motor test, wheels in the air; fix wheel directions</label></li>
+<li><input type="checkbox" id="d2d"><label for="d2d">Wire LineBot power + L298N + NodeMCU (<a href="#linebot">§7</a>)</label></li>
+<li><input type="checkbox" id="d2e"><label for="d2e">Sketch 12: test motors and IR sensors, wheels in the air; fix wheel directions</label></li>
 <li><input type="checkbox" id="d2f"><label for="d2f">Mount the IR bar in front of the ball caster, LEDs down, 5–15 mm above the floor</label></li>
-<li><input type="checkbox" id="d2g"><label for="d2g">Sketch 03: LineBot follows the track; tune KP, KD, BASE_SPEED</label></li>
+<li><input type="checkbox" id="d2g"><label for="d2g">Sketch 13: LineBot follows the track; tune KP, KD, BASE_SPEED</label></li>
 <li><input type="checkbox" id="d2h"><label for="d2h">Team ROS, in parallel: wire ROSBot power and motors, test with sketch 08 (type a PWM value)</label></li>
 </ul></div>
 <div class="goal"><b>End of day:</b> LineBot completes a full lap of the track on its own.</div>
@@ -180,7 +180,7 @@
 <div><h4>Afternoon: build</h4><ul class="checks">
 <li><input type="checkbox" id="d3e"><label for="d3e">Team ROS: sketch 06 (radar), 07 (IMU), 08 (encoders: slot sensors or painted discs)</label></li>
 <li><input type="checkbox" id="d3f"><label for="d3f">Team ROS: sketch 09: ROSBot avoids obstacles on its own</label></li>
-<li><input type="checkbox" id="d3g"><label for="d3g">Team Line: build the gesture remote (sketch 04) + radio (sketch 05) (<a href="#remote">§8</a>)</label></li>
+<li><input type="checkbox" id="d3g"><label for="d3g">Team Line: build the gesture remote (sketch 04); LineBot already listens for it (<a href="#remote">§8</a>)</label></li>
 <li><input type="checkbox" id="d3h"><label for="d3h">Team Line: drive LineBot by tilting; press FLASH to switch to line-following mode</label></li>
 </ul></div>
 <div class="goal"><b>End of day:</b> ROSBot avoids walls on its own. LineBot can be driven by gestures and switched into line-following mode.</div>

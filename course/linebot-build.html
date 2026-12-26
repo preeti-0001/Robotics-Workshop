@@ -26,12 +26,13 @@
   <button type="button" class="startbtn" data-start>▶ Start mission</button>
 </div>
 <div class="briefing"><div class="br-tag">Mission briefing</div><p>Make it move, then make it think. Test the motors with the wheels in the air, mount the three IR eyes, and upload the line-follower brain. Then tune it until it flies round the track without leaving the line.</p></div>
-<div class="missions" data-level="L2"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 230 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="L2-motor" data-xp="40"><span class="mtext">Sketch 02: both wheels go forward, back and spin correctly</span><span class="mxp">+40 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-bar" data-xp="30"><span class="mtext">Mount the IR bar in front of the caster, LEDs down, 5–15 mm high</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-tune" data-xp="30"><span class="mtext">Tune all 3 IR knobs: OBS LED on over white, off over the tape</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-lap" data-xp="80"><span class="mtext">Sketch 03: LineBot completes one full lap on its own</span><span class="mxp">+80 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-pd" data-xp="50"><span class="mtext">Tune KP, KD and BASE_SPEED for a faster clean lap, and write down your values</span><span class="mxp">+50 XP</span></label></li></ul></div>
+<div class="missions" data-level="L2"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 230 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="L2-motor" data-xp="40"><span class="mtext">Sketch 12: each wheel goes forward and backward when you ask</span><span class="mxp">+40 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-bar" data-xp="30"><span class="mtext">Mount the IR bar in front of the caster, LEDs down, 5–15 mm high</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-tune" data-xp="30"><span class="mtext">Tune all 3 IR knobs: OBS LED on over white, off over the tape</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-lap" data-xp="80"><span class="mtext">Sketch 13: LineBot completes one full lap on its own</span><span class="mxp">+80 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L2-pd" data-xp="50"><span class="mtext">Tune KP, KD and BASE_SPEED for a faster clean lap, and write down your values</span><span class="mxp">+50 XP</span></label></li></ul></div>
 <nav class="onpage" aria-label="On this page"></nav>
-<div class="partstrip"><b>LineBot parts:</b> <a href="parts-codex.html#c-uno" class="pchip"><img src="img/uno.jpg" alt="">Arduino UNO</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ir" class="pchip"><img src="img/ir-hw201.jpg" alt="">HW-201 IR sensor × 3</a><a href="parts-codex.html#c-esp8266" class="pchip"><img src="img/nodemcu.jpg" alt="">NodeMCU ESP8266</a><a href="parts-codex.html#c-battery" class="pchip"><img src="img/battery-pack-11v.jpg" alt="">11.1 V Li-ion pack</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/leds.jpg" alt="">Green + red LED, 2 × 1 kΩ</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/breadboard.jpg" alt="">Breadboard rail strip</a></div>
+<div class="partstrip"><b>LineBot parts:</b> <a href="parts-codex.html#c-esp8266" class="pchip"><img src="img/nodemcu.jpg" alt="">NodeMCU ESP8266</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ir" class="pchip"><img src="img/ir-hw201.jpg" alt="">HW-201 IR sensor × 3</a><a href="parts-codex.html#c-battery" class="pchip"><img src="img/battery-pack-11v.jpg" alt="">11.1 V Li-ion pack</a></div>
 <section id="linebot">
-<h2>Build LineBot <span class="pill b">Arduino UNO</span></h2>
-<p class="kicker">A line follower with three IR sensors and a PD controller, plus a radio so the gesture remote can take over.</p>
+<h2>Build LineBot <span class="pill b">NodeMCU ESP8266</span></h2>
+<p class="kicker">A line follower with three IR sensors and a PD controller, all run by one NodeMCU. Its built-in radio lets the gesture remote take over.</p>
+<div class="callout note"><p><b>Got an older LineBot with an Arduino UNO?</b> It still works. Its sketches are in the course's code folder: <a href="code/02_motor_test_uno/02_motor_test_uno.ino" download>02 motor test</a>, <a href="code/03_linebot/03_linebot.ino" download>03 LineBot</a> and <a href="code/05_linebot_radio/05_linebot_radio.ino" download>05 radio</a>. The wiring is written at the top of each one. Don't mix them with the NodeMCU wiring on this page.</p></div>
 
 <h3>Layout on the chassis</h3>
 <figure class="figure">
@@ -45,9 +46,7 @@
   <circle cx="585" cy="165" r="20" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><text x="585" y="203" text-anchor="middle" fill="#475569">ball caster</text>
   <rect x="270" y="120" width="80" height="80" rx="6" fill="#dc2626" stroke="#7f1d1d"/><text x="310" y="165" fill="#fff" font-weight="700" text-anchor="middle">L298N</text>
   <rect x="160" y="125" width="30" height="80" rx="4" fill="#0d9488" opacity=".85"/><text x="175" y="222" text-anchor="middle" fill="#0f766e" font-size="11">battery</text><text x="175" y="236" text-anchor="middle" fill="#0f766e" font-size="11">(below)</text>
-  <rect x="370" y="88" width="130" height="96" rx="5" fill="#1d4ed8"/><text x="435" y="134" fill="#fff" text-anchor="middle" font-weight="700">Arduino UNO</text><text x="435" y="152" fill="#bfdbfe" text-anchor="middle" font-size="11">on standoffs</text>
-  <rect x="370" y="196" width="130" height="40" rx="4" fill="#0f172a"/><text x="435" y="221" fill="#fff" text-anchor="middle" font-size="12">NodeMCU</text>
-  <rect x="512" y="88" width="40" height="60" rx="3" fill="#f8fafc" stroke="#94a3b8"/><text x="532" y="162" text-anchor="middle" fill="#475569" font-size="10">rail strip</text><text x="532" y="174" text-anchor="middle" fill="#475569" font-size="10">+ LEDs</text>
+  <rect x="375" y="115" width="150" height="90" rx="5" fill="#0f172a"/><text x="450" y="155" fill="#fff" text-anchor="middle" font-weight="700">NodeMCU</text><text x="450" y="173" fill="#cbd5e1" text-anchor="middle" font-size="11">brain + radio</text><text x="450" y="189" fill="#cbd5e1" text-anchor="middle" font-size="11">on foam or standoffs</text>
   <rect x="660" y="105" width="28" height="120" rx="4" fill="#2563eb"/>
   <circle cx="674" cy="125" r="7" fill="#111"/><circle cx="674" cy="165" r="7" fill="#111"/><circle cx="674" cy="205" r="7" fill="#111"/>
   <path d="M620 115 H660 M620 215 H660" stroke="#64748b" stroke-width="4"/>
@@ -62,7 +61,7 @@
 <figcaption>On the red metal chassis the <b>ball caster end is the front</b>. Fix the IR bar (a strip of plastic, wood or stiff card) just past the caster, so the sensors are 8–12 cm ahead of the wheel axle. The further forward they are, the earlier the robot sees a curve.</figcaption>
 </figure>
 
-<div class="callout warn"><p><b>Metal chassis = conductor.</b> Put the UNO on plastic standoffs or a piece of foam tape, and the L298N on standoffs too: their solder joints underneath would otherwise short out on the metal. Wrap the battery holder's exposed contacts with tape. Run wires through the holes with a bit of tape or a grommet so the edges can't cut the insulation.</p></div>
+<div class="callout warn"><p><b>Metal chassis = conductor.</b> Keep the NodeMCU's pins well clear of the metal: raise it on plastic standoffs or thick foam so the jumpers fit on its pins. Put the L298N on standoffs too, because the solder joints underneath would otherwise short out on the metal. Wrap the battery holder's exposed contacts with tape. Run wires through the holes with a bit of tape or a grommet so the edges can't cut the insulation.</p></div>
 
 
 <h3>Wiring diagram</h3>
@@ -72,6 +71,7 @@
   <!-- legend -->
   <g transform="translate(700,22)" font-size="12">
     <rect x="-10" y="-14" width="290" height="96" rx="8" fill="#fff" stroke="#e2e8f0"/>
+    <path d="M210 20h26" stroke="#7c3aed" stroke-width="4"/><text x="242" y="24">3.3 V</text>
     <path d="M0 0h26" stroke="#dc2626" stroke-width="4"/><text x="34" y="4">battery + (9–12.6 V)</text>
     <path d="M0 20h26" stroke="#0f172a" stroke-width="4"/><text x="34" y="24">GND</text>
     <path d="M140 20h26" stroke="#f97316" stroke-width="4"/><text x="174" y="24">5 V</text>
@@ -104,7 +104,7 @@
   <rect x="200" y="160" width="100" height="70" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="250" y="192" font-weight="800" text-anchor="middle">LEFT</text><text x="250" y="208" text-anchor="middle">motor</text>
   <rect x="760" y="160" width="100" height="70" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="810" y="192" font-weight="800" text-anchor="middle">RIGHT</text><text x="810" y="208" text-anchor="middle">motor</text>
   <path d="M300 180 H380 M300 210 H380 M680 180 H760 M680 210 H760" stroke="#a855f7" stroke-width="4"/>
-  <!-- header to UNO -->
+  <!-- header to NodeMCU -->
   <path d="M520 350 V470" stroke="#eab308" stroke-width="4"/>
   <path d="M547 350 V470" stroke="#22c55e" stroke-width="4"/>
   <path d="M574 350 V470" stroke="#16a34a" stroke-width="4"/>
@@ -113,9 +113,9 @@
   <path d="M655 350 V470" stroke="#f59e0b" stroke-width="4"/>
   <path d="M470 350 V470" stroke="#f97316" stroke-width="4"/>
   <path d="M435 350 V470" stroke="#0f172a" stroke-width="4"/>
-  <!-- 5V and GND buses -->
-  <path d="M470 440 H250 V645 H740 V520 H770" stroke="#f97316" stroke-width="4" fill="none"/>
-  <path d="M435 425 H230 V658 H752 V545 H770" stroke="#0f172a" stroke-width="4" fill="none"/>
+  <!-- 3.3 V and GND to the sensors -->
+  <path d="M400 580 V645 H250 V464" stroke="#7c3aed" stroke-width="4" fill="none"/>
+  <path d="M460 580 V662 H230 V477" stroke="#0f172a" stroke-width="4" fill="none"/>
   <!-- IR sensors -->
   <g>
     <rect x="40" y="452" width="140" height="50" rx="6" fill="#2563eb"/><text x="52" y="481" fill="#fff" font-weight="700">IR LEFT</text>
@@ -127,175 +127,268 @@
       <text x="174" y="597">VCC</text><text x="174" y="610">GND</text><text x="174" y="623">OUT</text>
     </g>
   </g>
-  <path d="M180 464 H250 M180 529 H250 M180 594 H250" stroke="#f97316" stroke-width="3"/>
+  <path d="M180 464 H250 M180 529 H250 M180 594 H250" stroke="#7c3aed" stroke-width="3"/>
   <path d="M180 477 H230 M180 542 H230 M180 607 H230" stroke="#0f172a" stroke-width="3"/>
   <path d="M180 490 H330" stroke="#db2777" stroke-width="3" fill="none"/>
-  <path d="M180 555 H300 V515 H330" stroke="#9333ea" stroke-width="3" fill="none"/>
+  <path d="M180 555 H300 V515 H330" stroke="#0d9488" stroke-width="3" fill="none"/>
   <path d="M180 620 H310 V540 H330" stroke="#0891b2" stroke-width="3" fill="none"/>
-  <!-- UNO -->
-  <rect x="330" y="470" width="380" height="90" rx="6" fill="#1d4ed8"/>
-  <text x="520" y="535" fill="#fff" font-weight="800" font-size="15" text-anchor="middle">ARDUINO UNO</text>
-  <g fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">
-    <text x="435" y="488">GND</text><text x="470" y="488">5V</text><text x="520" y="488">D5</text><text x="547" y="488">D7</text><text x="574" y="488">D8</text><text x="601" y="488">D9</text><text x="628" y="488">D10</text><text x="655" y="488">D6</text>
-  </g>
-  <g fill="#fff" font-size="10.5" font-weight="700"><text x="338" y="494">A0</text><text x="338" y="519">A1</text><text x="338" y="544">A2</text><text x="702" y="499" text-anchor="end">D12</text></g>
   <!-- NodeMCU -->
-  <rect x="770" y="470" width="180" height="100" rx="6" fill="#0f172a"/>
-  <text x="900" y="525" fill="#fff" font-weight="800" text-anchor="middle">NodeMCU</text><text x="900" y="542" fill="#94a3b8" font-size="11" text-anchor="middle">(radio)</text>
-  <g fill="#fff" font-size="10.5" font-weight="700"><text x="778" y="499">D4</text><text x="778" y="524">VIN</text><text x="778" y="549">GND</text></g>
-  <path d="M770 495 H710" stroke="#f43f5e" stroke-width="3"/>
+  <rect x="330" y="470" width="380" height="110" rx="6" fill="#0f172a"/>
+  <text x="540" y="528" fill="#fff" font-weight="800" font-size="15" text-anchor="middle">NodeMCU ESP8266</text>
+  <text x="540" y="546" fill="#94a3b8" font-size="11" text-anchor="middle">brain + radio</text>
+  <g fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">
+    <text x="435" y="488">GND</text><text x="470" y="488">VIN</text><text x="520" y="488">D0</text><text x="547" y="488">D1</text><text x="574" y="488">D2</text><text x="601" y="488">D3</text><text x="628" y="488">D4</text><text x="655" y="488">D8</text>
+    <text x="400" y="573">3V3 ×3</text><text x="460" y="573">GND ×3</text>
+  </g>
+  <g fill="#fff" font-size="10.5" font-weight="700"><text x="338" y="494">D5</text><text x="338" y="519">D6</text><text x="338" y="544">D7</text></g>
+  <!-- radio -->
+  <g fill="none" stroke="#ea580c" stroke-width="3"><path d="M728 505 q14 20 0 40"/><path d="M742 495 q22 30 0 60"/><path d="M756 485 q30 40 0 80"/></g>
+  <text x="790" y="521" fill="#c2410c" font-weight="700">ESP-NOW</text><text x="790" y="538" fill="#c2410c">from the gesture remote</text>
   <!-- junctions -->
-  <g fill="#0f172a"><circle cx="435" cy="395" r="5"/><circle cx="435" cy="425" r="5"/><circle cx="470" cy="440" r="5"/>
-  <circle cx="250" cy="464" r="4.5"/><circle cx="250" cy="529" r="4.5"/><circle cx="250" cy="594" r="4.5"/>
-  <circle cx="230" cy="477" r="4.5"/><circle cx="230" cy="542" r="4.5"/><circle cx="230" cy="607" r="4.5"/></g>
+  <g fill="#0f172a"><circle cx="435" cy="395" r="5"/>
+  <circle cx="250" cy="529" r="4.5"/><circle cx="250" cy="594" r="4.5"/>
+  <circle cx="230" cy="542" r="4.5"/><circle cx="230" cy="607" r="4.5"/></g>
   <text x="30" y="118" fill="#475569" font-size="11">*pull the DC plug apart = off</text>
   </g>
 </svg>
-<figcaption>LineBot wiring. All the logic-pin wires drop straight down from the L298N header to the UNO. The IR sensors and NodeMCU take 5 V and GND from the L298N. On your HW-201 modules the pins are in the order <b>OUT, GND, VCC</b>: connect by name, not by position.</figcaption>
+<figcaption>LineBot wiring. All the logic-pin wires drop straight down from the L298N header to the NodeMCU, which gets 5 V on VIN. The IR sensors run on 3.3 V from the NodeMCU. The sensor power wires are drawn joined, but on the real robot each sensor gets its own 3V3 and GND pin. On your HW-201 modules the pins are in the order <b>OUT, GND, VCC</b>: connect by name, not by position.</figcaption>
 </figure>
+<div class="callout warn"><p><b>Two rules that save your NodeMCU.</b> (1) Power the IR sensors from <b>3V3, never 5V</b>. Their OUT voltage follows their VCC, and the NodeMCU's pins are made for 3.3 V. (2) Take the <b>ENA and ENB jumper caps off</b> the L298N before you wire D0 and D8, because the caps tie those pins to 5 V. Leave the 5V-EN cap on.</p></div>
 
 <div class="tablewrap"><table>
-<tr><th>From</th><th>To</th><th>Wire (M–F: the UNO has female sockets)</th><th>Why</th></tr>
+<tr><th>From</th><th>To</th><th>Wire (F–F: both boards have male pins)</th><th>Why</th></tr>
 <tr><td>Pack DC plug lead, <b>red</b></td><td>L298N <b>12V</b></td><td>red</td><td>Motor power (unplug the DC plug = off)</td></tr>
 <tr><td>Pack DC plug lead, <b>black</b></td><td>L298N <b>GND</b></td><td>black</td><td>Common ground</td></tr>
-<tr><td>L298N <b>5V</b></td><td>UNO <b>5V</b>, NodeMCU <b>VIN</b>, 3 × IR <b>VCC</b></td><td>orange</td><td>Logic power from the regulator</td></tr>
-<tr><td>L298N <b>GND</b></td><td>UNO <b>GND</b>, NodeMCU <b>GND</b>, 3 × IR <b>GND</b></td><td>black</td><td>Common ground</td></tr>
+<tr><td>L298N <b>5V</b></td><td>NodeMCU <b>VIN</b></td><td>orange</td><td>Power for the brain, from the regulator</td></tr>
+<tr><td>L298N <b>GND</b></td><td>NodeMCU <b>GND</b></td><td>black</td><td>Common ground</td></tr>
 <tr><td>L298N OUT1 / OUT2</td><td>Left motor</td><td>motor wires</td><td>Swap the two if the wheel spins backwards</td></tr>
 <tr><td>L298N OUT3 / OUT4</td><td>Right motor</td><td>motor wires</td><td>Same</td></tr>
-<tr><td>L298N ENA</td><td>UNO <b>D5</b> (PWM)</td><td>M–F</td><td>Left speed</td></tr>
-<tr><td>L298N IN1 / IN2</td><td>UNO <b>D7</b> / <b>D8</b></td><td>M–F</td><td>Left direction</td></tr>
-<tr><td>L298N IN3 / IN4</td><td>UNO <b>D9</b> / <b>D10</b></td><td>M–F</td><td>Right direction</td></tr>
-<tr><td>L298N ENB</td><td>UNO <b>D6</b> (PWM)</td><td>M–F</td><td>Right speed</td></tr>
-<tr><td>IR left / centre / right OUT</td><td>UNO <b>A0</b> / <b>A1</b> / <b>A2</b></td><td>M–F</td><td>Read as digital inputs</td></tr>
-<tr><td>NodeMCU <b>D4</b></td><td>UNO <b>D12</b></td><td>M–F</td><td>One-way serial: remote commands (3.3 V into a 5 V input is fine)</td></tr>
-<tr><td>UNO <b>D2</b> → 1 kΩ → green LED → GND</td><td>(optional)</td><td>on the rail strip</td><td>Lights in line-following mode</td></tr>
-<tr><td>UNO <b>D4</b> → 1 kΩ → red LED → GND</td><td>(optional)</td><td>on the rail strip</td><td>Lights when stopped</td></tr>
+<tr><td>L298N ENA</td><td>NodeMCU <b>D0</b></td><td>F–F</td><td>Left speed (PWM)</td></tr>
+<tr><td>L298N IN1 / IN2</td><td>NodeMCU <b>D1</b> / <b>D2</b></td><td>F–F</td><td>Left direction</td></tr>
+<tr><td>L298N IN3 / IN4</td><td>NodeMCU <b>D3</b> / <b>D4</b></td><td>F–F</td><td>Right direction</td></tr>
+<tr><td>L298N ENB</td><td>NodeMCU <b>D8</b></td><td>F–F</td><td>Right speed (PWM)</td></tr>
+<tr><td>IR left / centre / right OUT</td><td>NodeMCU <b>D5</b> / <b>D6</b> / <b>D7</b></td><td>F–F</td><td>Read as digital inputs</td></tr>
+<tr><td>3 × IR <b>VCC</b></td><td>NodeMCU <b>3V3</b> (one pin each)</td><td>F–F</td><td>3.3 V keeps the OUT signals safe</td></tr>
+<tr><td>3 × IR <b>GND</b></td><td>NodeMCU <b>GND</b> (one pin each)</td><td>F–F</td><td>Common ground</td></tr>
 </table></div>
-<div class="callout tip"><p><b>Tidy power wiring:</b> with a breadboard, peel off one power-rail strip, stick it on the deck and run one 5V and one GND wire to it from the L298N. Its two rails become the 5V and GND “bus”. <b>No breadboard?</b> Follow the wire-by-wire steps below.</p></div>
-
 <h3 id="linebot-wires">Wire by wire: no breadboard, no solder</h3>
-<p>28 wires, in order. Tick each one as you go; your ticks are saved in this browser. The L298N screw terminals and the UNO's three GND pins do the job of the power rail, so only two small twisted joints are needed, both for the IR sensors.</p>
+<p>23 wires, in order. Tick each one as you go; your ticks are saved in this browser. The NodeMCU has a 3V3 and a GND pin for every sensor, so you don't need a power rail or any joints.</p>
 <div class="callout warn"><p><b>Keep the DC plug apart and USB unplugged while you wire.</b> Connect the battery only where a check tells you to, and pull the plug apart again before the next wire.</p></div>
 <figure class="figure">
-<svg viewBox="0 0 900 350" role="img" aria-label="Power map without a breadboard: the L298N 5V screw feeds the UNO, the NodeMCU and the IR 5V joint; the three UNO GND pins connect to the L298N, the NodeMCU and the IR GND joint">
-  <g font-size="13" text-anchor="middle">
-  <g fill="none" stroke="#f97316" stroke-width="4"><path d="M190 60 H350"/><path d="M190 75 H270 V30 H620 V60 H690"/><path d="M190 90 H250 V290 H350"/><path d="M490 290 H690"/></g>
-  <g fill="none" stroke="#0f172a" stroke-width="4"><path d="M190 135 H350"/><path d="M550 135 H620 V95 H690"/><path d="M450 170 V215 H350 V230"/><path d="M490 245 H690"/></g>
-  <rect x="30" y="35" width="160" height="125" rx="8" fill="#dc2626"/><text x="85" y="102" fill="#fff" font-weight="800">L298N</text>
-  <text x="182" y="80" fill="#fff" font-weight="700" text-anchor="end">5V</text><text x="182" y="140" fill="#fff" font-weight="700" text-anchor="end">GND</text>
-  <rect x="350" y="45" width="200" height="125" rx="8" fill="#1d4ed8"/><text x="450" y="105" fill="#fff" font-weight="800">Arduino UNO</text>
-  <text x="358" y="65" fill="#fff" text-anchor="start">5V</text><text x="358" y="140" fill="#fff" text-anchor="start">GND 1</text><text x="542" y="140" fill="#fff" text-anchor="end">GND 2</text><text x="450" y="163" fill="#fff">GND 3</text>
-  <rect x="690" y="40" width="170" height="75" rx="8" fill="#0f172a"/><text x="795" y="82" fill="#fff" font-weight="800">NodeMCU</text>
-  <text x="698" y="65" fill="#fff" text-anchor="start">VIN</text><text x="698" y="100" fill="#fff" text-anchor="start">GND</text>
-  <rect x="310" y="228" width="180" height="34" rx="17" fill="#0f172a"/><text x="400" y="250" fill="#fff" font-weight="700">GND joint (4 wires)</text>
-  <rect x="310" y="273" width="180" height="34" rx="17" fill="#f97316"/><text x="400" y="295" fill="#111827" font-weight="700">5V joint (4 wires)</text>
-  <rect x="690" y="225" width="170" height="85" rx="8" fill="#2563eb"/><text x="795" y="263" fill="#fff" font-weight="800">3 × IR</text><text x="795" y="282" fill="#fff" font-size="11">one wire to each</text>
-  <text x="698" y="250" fill="#fff" text-anchor="start">GND</text><text x="698" y="295" fill="#fff" text-anchor="start">VCC</text>
+<svg viewBox="0 0 940 380" role="img" aria-label="NodeMCU pin map: which L298N or IR sensor wire goes to each pin">
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="60" y="120" width="840" height="150" rx="12" fill="#0f172a"/>
+  <rect x="42" y="172" width="42" height="46" rx="4" fill="#cbd5e1"/><text x="63" y="199" font-size="10">USB</text>
+  <text x="480" y="200" fill="#fff" font-weight="800" font-size="17">NodeMCU, seen from above</text>
+  <rect x="770" y="165" width="110" height="60" rx="4" fill="#1e293b" stroke="#475569"/><text x="825" y="199" fill="#facc15" font-size="11">antenna</text>
+  <circle cx="110" cy="134" r="6.5" fill="#f97316" stroke="#fff" stroke-width="2"/>
+  <text x="110" y="157" fill="#fff" font-size="11" font-weight="700">VIN</text>
+  <path d="M110 127 V104" stroke="#f97316" stroke-width="4"/>
+  <text transform="translate(114 98) rotate(-60)" text-anchor="start" fill="#f97316" font-weight="700">L298N 5V</text>
+  <circle cx="163" cy="134" r="6.5" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+  <text x="163" y="157" fill="#fff" font-size="11" font-weight="700">GND</text>
+  <path d="M163 127 V104" stroke="#0f172a" stroke-width="4"/>
+  <text transform="translate(167 98) rotate(-60)" text-anchor="start" fill="#0f172a" font-weight="700">L298N GND</text>
+  <circle cx="216" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="216" y="157" fill="#64748b" font-size="11" font-weight="700">RST</text>
+  <circle cx="269" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="269" y="157" fill="#64748b" font-size="11" font-weight="700">EN</text>
+  <circle cx="322" cy="134" r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="322" y="157" fill="#fff" font-size="11" font-weight="700">3V3</text>
+  <path d="M322 127 V104" stroke="#7c3aed" stroke-width="4"/>
+  <text transform="translate(326 98) rotate(-60)" text-anchor="start" fill="#7c3aed" font-weight="700">centre VCC</text>
+  <circle cx="375" cy="134" r="6.5" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+  <text x="375" y="157" fill="#fff" font-size="11" font-weight="700">GND</text>
+  <path d="M375 127 V104" stroke="#0f172a" stroke-width="4"/>
+  <text transform="translate(379 98) rotate(-60)" text-anchor="start" fill="#0f172a" font-weight="700">centre GND</text>
+  <circle cx="428" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="428" y="157" fill="#64748b" font-size="11" font-weight="700">CLK</text>
+  <circle cx="481" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="481" y="157" fill="#64748b" font-size="11" font-weight="700">SD0</text>
+  <circle cx="534" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="534" y="157" fill="#64748b" font-size="11" font-weight="700">CMD</text>
+  <circle cx="587" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="587" y="157" fill="#64748b" font-size="11" font-weight="700">SD1</text>
+  <circle cx="640" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="640" y="157" fill="#64748b" font-size="11" font-weight="700">SD2</text>
+  <circle cx="693" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="693" y="157" fill="#64748b" font-size="11" font-weight="700">SD3</text>
+  <circle cx="746" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="746" y="157" fill="#64748b" font-size="11" font-weight="700">RSV</text>
+  <circle cx="799" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="799" y="157" fill="#64748b" font-size="11" font-weight="700">RSV</text>
+  <circle cx="852" cy="134" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="852" y="157" fill="#64748b" font-size="11" font-weight="700">A0</text>
+  <circle cx="110" cy="256" r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="110" y="240" fill="#fff" font-size="11" font-weight="700">3V3</text>
+  <path d="M110 263 V286" stroke="#7c3aed" stroke-width="4"/>
+  <text transform="translate(114 296) rotate(-60)" text-anchor="end" fill="#7c3aed" font-weight="700">right VCC</text>
+  <circle cx="163" cy="256" r="6.5" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+  <text x="163" y="240" fill="#fff" font-size="11" font-weight="700">GND</text>
+  <path d="M163 263 V286" stroke="#0f172a" stroke-width="4"/>
+  <text transform="translate(167 296) rotate(-60)" text-anchor="end" fill="#0f172a" font-weight="700">right GND</text>
+  <circle cx="216" cy="256" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="216" y="240" fill="#64748b" font-size="11" font-weight="700">TX</text>
+  <circle cx="269" cy="256" r="6.5" fill="#475569" stroke="#fff" stroke-width="0"/>
+  <text x="269" y="240" fill="#64748b" font-size="11" font-weight="700">RX</text>
+  <circle cx="322" cy="256" r="6.5" fill="#ca8a04" stroke="#fff" stroke-width="2"/>
+  <text x="322" y="240" fill="#fff" font-size="11" font-weight="700">D8</text>
+  <path d="M322 263 V286" stroke="#ca8a04" stroke-width="4"/>
+  <text transform="translate(326 296) rotate(-60)" text-anchor="end" fill="#ca8a04" font-weight="700">ENB</text>
+  <circle cx="375" cy="256" r="6.5" fill="#0891b2" stroke="#fff" stroke-width="2"/>
+  <text x="375" y="240" fill="#fff" font-size="11" font-weight="700">D7</text>
+  <path d="M375 263 V286" stroke="#0891b2" stroke-width="4"/>
+  <text transform="translate(379 296) rotate(-60)" text-anchor="end" fill="#0891b2" font-weight="700">IR right</text>
+  <circle cx="428" cy="256" r="6.5" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+  <text x="428" y="240" fill="#fff" font-size="11" font-weight="700">D6</text>
+  <path d="M428 263 V286" stroke="#0d9488" stroke-width="4"/>
+  <text transform="translate(432 296) rotate(-60)" text-anchor="end" fill="#0d9488" font-weight="700">IR centre</text>
+  <circle cx="481" cy="256" r="6.5" fill="#db2777" stroke="#fff" stroke-width="2"/>
+  <text x="481" y="240" fill="#fff" font-size="11" font-weight="700">D5</text>
+  <path d="M481 263 V286" stroke="#db2777" stroke-width="4"/>
+  <text transform="translate(485 296) rotate(-60)" text-anchor="end" fill="#db2777" font-weight="700">IR left</text>
+  <circle cx="534" cy="256" r="6.5" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+  <text x="534" y="240" fill="#fff" font-size="11" font-weight="700">GND</text>
+  <path d="M534 263 V286" stroke="#0f172a" stroke-width="4"/>
+  <text transform="translate(538 296) rotate(-60)" text-anchor="end" fill="#0f172a" font-weight="700">left GND</text>
+  <circle cx="587" cy="256" r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="587" y="240" fill="#fff" font-size="11" font-weight="700">3V3</text>
+  <path d="M587 263 V286" stroke="#7c3aed" stroke-width="4"/>
+  <text transform="translate(591 296) rotate(-60)" text-anchor="end" fill="#7c3aed" font-weight="700">left VCC</text>
+  <circle cx="640" cy="256" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+  <text x="640" y="240" fill="#fff" font-size="11" font-weight="700">D4</text>
+  <path d="M640 263 V286" stroke="#2563eb" stroke-width="4"/>
+  <text transform="translate(644 296) rotate(-60)" text-anchor="end" fill="#2563eb" font-weight="700">IN4</text>
+  <circle cx="693" cy="256" r="6.5" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+  <text x="693" y="240" fill="#fff" font-size="11" font-weight="700">D3</text>
+  <path d="M693 263 V286" stroke="#0284c7" stroke-width="4"/>
+  <text transform="translate(697 296) rotate(-60)" text-anchor="end" fill="#0284c7" font-weight="700">IN3</text>
+  <circle cx="746" cy="256" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+  <text x="746" y="240" fill="#fff" font-size="11" font-weight="700">D2</text>
+  <path d="M746 263 V286" stroke="#16a34a" stroke-width="4"/>
+  <text transform="translate(750 296) rotate(-60)" text-anchor="end" fill="#16a34a" font-weight="700">IN2</text>
+  <circle cx="799" cy="256" r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+  <text x="799" y="240" fill="#fff" font-size="11" font-weight="700">D1</text>
+  <path d="M799 263 V286" stroke="#16a34a" stroke-width="4"/>
+  <text transform="translate(803 296) rotate(-60)" text-anchor="end" fill="#16a34a" font-weight="700">IN1</text>
+  <circle cx="852" cy="256" r="6.5" fill="#ca8a04" stroke="#fff" stroke-width="2"/>
+  <text x="852" y="240" fill="#fff" font-size="11" font-weight="700">D0</text>
+  <path d="M852 263 V286" stroke="#ca8a04" stroke-width="4"/>
+  <text transform="translate(856 296) rotate(-60)" text-anchor="end" fill="#ca8a04" font-weight="700">ENA</text>
   </g>
 </svg>
-<figcaption>Power wires only. Orange = 5 V, black = GND. No black wire ever touches an orange one.</figcaption>
+<figcaption>Hold the board with the USB socket on the left and read the names printed on it. Each IR sensor uses a 3V3 pin and the GND pin right beside it. Grey pins stay empty.</figcaption>
 </figure>
 
 <h4>Before you start</h4>
 <ul>
-<li><b>Tools:</b> small screwdriver, wire cutter or stripper, pliers, electrical tape, multimeter.</li>
+<li><b>Tools:</b> small screwdriver, wire cutter or stripper, electrical tape, multimeter.</li>
 <li>Pull the <b>ENA</b> and <b>ENB</b> jumper caps off the L298N. Leave the <b>5V-EN</b> cap <b>on</b>.</li>
-<li>The UNO needs <b>male</b> ends. The L298N header, NodeMCU and IR sensors need <b>female</b> ends. Screw terminals take a <b>bare</b> end.</li>
-<li>“Bare” means: cut that end off the jumper, strip it and twist the strands. Strip about 7 mm for a screw terminal and 2 cm for a joint.</li>
+<li>The NodeMCU, the L298N header and the IR sensors all have male pins, so use <b>F–F</b> jumpers. Screw terminals take a <b>bare</b> end.</li>
+<li>“Bare” means: cut that end off the jumper, strip about 7 mm and twist the strands.</li>
+<li>If your NodeMCU is new, upload sketch 12 over USB before you wire it. Then you know the board works.</li>
 </ul>
 
 <h4>Part A: motors and battery</h4>
 <ul class="checks">
-<li><input type="checkbox" id="lw1"><label for="lw1"><b>Wire 1:</b> Left motor, first lead → <b>L298N OUT1</b>. Bare end in the screw terminal.</label></li>
-<li><input type="checkbox" id="lw2"><label for="lw2"><b>Wire 2:</b> Left motor, second lead → <b>L298N OUT2</b>. Bare end in the screw terminal.</label></li>
-<li><input type="checkbox" id="lw3"><label for="lw3"><b>Wire 3:</b> Right motor, first lead → <b>L298N OUT3</b>. Bare end in the screw terminal.</label></li>
-<li><input type="checkbox" id="lw4"><label for="lw4"><b>Wire 4:</b> Right motor, second lead → <b>L298N OUT4</b>. Bare end in the screw terminal.</label></li>
-<li><input type="checkbox" id="lw5"><label for="lw5"><b>Wire 5:</b> Battery DC lead, <b>red</b> → <b>L298N 12V</b>. Never to 5V.</label></li>
-<li><input type="checkbox" id="lw6"><label for="lw6"><b>Wire 6:</b> Battery DC lead, <b>black</b> <i>and</i> a black jumper (wire 7) → <b>L298N GND</b>. Twist the two bare ends together, put them in and tighten.</label></li>
-<li><input type="checkbox" id="lw7"><label for="lw7"><b>Wire 7:</b> Free end of that black jumper → <b>UNO GND 1</b> (beside 5V). Male end. Leave the UNO end unplugged until the check below is done, and tape over it.</label></li>
-<li><input type="checkbox" id="lwt1"><label for="lwt1"><b>Check:</b> measure for a short between L298N 12V and GND (no steady beep), then join the DC plug. L298N <b>5V</b> to <b>GND</b> must read about <b>5 V</b>. Pull the plug apart, then plug wire 7 into the UNO.</label></li>
+<li><input type="checkbox" id="nw1"><label for="nw1"><b>Wire 1:</b> Left motor, first lead → <b>L298N OUT1</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="nw2"><label for="nw2"><b>Wire 2:</b> Left motor, second lead → <b>L298N OUT2</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="nw3"><label for="nw3"><b>Wire 3:</b> Right motor, first lead → <b>L298N OUT3</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="nw4"><label for="nw4"><b>Wire 4:</b> Right motor, second lead → <b>L298N OUT4</b>. Bare end in the screw terminal.</label></li>
+<li><input type="checkbox" id="nw5"><label for="nw5"><b>Wire 5:</b> Battery DC lead, <b>red</b> → <b>L298N 12V</b>. Never to 5V.</label></li>
+<li><input type="checkbox" id="nw6"><label for="nw6"><b>Wire 6:</b> Battery DC lead, <b>black</b> <i>and</i> a black jumper (wire 7) → <b>L298N GND</b>. Twist the two bare ends together, put them in and tighten.</label></li>
+<li><input type="checkbox" id="nw7"><label for="nw7"><b>Wire 7:</b> Free end of that black jumper → <b>NodeMCU GND</b>, the one next to VIN. Female end. Leave the NodeMCU end off and taped over until the check below is done.</label></li>
+<li><input type="checkbox" id="nw8"><label for="nw8"><b>Wire 8:</b> <b>L298N 5V</b> → <b>NodeMCU VIN</b>. Bare end to female end. VIN, not 3V3. Leave the NodeMCU end off and taped over for now.</label></li>
+<li><input type="checkbox" id="nwt1"><label for="nwt1"><b>Check:</b> measure for a short between L298N 12V and GND (no steady beep), then join the DC plug. L298N <b>5V</b> to <b>GND</b> must read about <b>5 V</b>. Pull the plug apart, then plug wires 7 and 8 into the NodeMCU.</label></li>
+<li><input type="checkbox" id="nwt2"><label for="nwt2"><b>Check:</b> join the DC plug again. NodeMCU <b>3V3</b> to <b>GND</b> must read about <b>3.3 V</b>. Pull the plug apart.</label></li>
 </ul>
-<h4>Part B: 5 V and GND</h4>
-<p>Wires 8, 9 and 10 share the L298N 5V screw. Twist their three bare ends together, push them in and tighten.</p>
+<h4>Part B: NodeMCU to motor driver</h4>
+<p>Six F–F jumpers.</p>
 <ul class="checks">
-<li><input type="checkbox" id="lw8"><label for="lw8"><b>Wire 8:</b> <b>L298N 5V</b> → <b>UNO 5V</b> (between 3.3V and GND). Bare end to male end.</label></li>
-<li><input type="checkbox" id="lw9"><label for="lw9"><b>Wire 9:</b> <b>L298N 5V</b> → <b>NodeMCU VIN</b>. Bare end to female end. VIN, not 3V3.</label></li>
-<li><input type="checkbox" id="lw10"><label for="lw10"><b>Wire 10:</b> <b>L298N 5V</b> → <b>5V joint</b>. Bare at both ends.</label></li>
-<li><input type="checkbox" id="lw11"><label for="lw11"><b>Wire 11:</b> 5V joint → <b>IR left VCC</b>. Bare end to female end.</label></li>
-<li><input type="checkbox" id="lw12"><label for="lw12"><b>Wire 12:</b> 5V joint → <b>IR centre VCC</b>. Bare end to female end.</label></li>
-<li><input type="checkbox" id="lw13"><label for="lw13"><b>Wire 13:</b> 5V joint → <b>IR right VCC</b>. Bare end to female end.</label></li>
-<li><input type="checkbox" id="lw14"><label for="lw14"><b>Wire 14:</b> <b>UNO GND 2</b> (next to GND 1) → <b>NodeMCU GND</b>. A whole M–F jumper, no cutting.</label></li>
-<li><input type="checkbox" id="lw15"><label for="lw15"><b>Wire 15:</b> <b>UNO GND 3</b> (beside D13) → <b>GND joint</b>. Male end to bare end.</label></li>
-<li><input type="checkbox" id="lw16"><label for="lw16"><b>Wire 16:</b> GND joint → <b>IR left GND</b>. Bare end to female end.</label></li>
-<li><input type="checkbox" id="lw17"><label for="lw17"><b>Wire 17:</b> GND joint → <b>IR centre GND</b>. Bare end to female end.</label></li>
-<li><input type="checkbox" id="lw18"><label for="lw18"><b>Wire 18:</b> GND joint → <b>IR right GND</b>. Bare end to female end.</label></li>
+<li><input type="checkbox" id="nw9"><label for="nw9"><b>Wire 9:</b> <b>L298N ENA</b> → <b>D0</b>. Left speed. Use the ENA pin next to IN1.</label></li>
+<li><input type="checkbox" id="nw10"><label for="nw10"><b>Wire 10:</b> <b>L298N IN1</b> → <b>D1</b>. Left direction.</label></li>
+<li><input type="checkbox" id="nw11"><label for="nw11"><b>Wire 11:</b> <b>L298N IN2</b> → <b>D2</b>. Left direction.</label></li>
+<li><input type="checkbox" id="nw12"><label for="nw12"><b>Wire 12:</b> <b>L298N IN3</b> → <b>D3</b>. Right direction.</label></li>
+<li><input type="checkbox" id="nw13"><label for="nw13"><b>Wire 13:</b> <b>L298N IN4</b> → <b>D4</b>. Right direction.</label></li>
+<li><input type="checkbox" id="nw14"><label for="nw14"><b>Wire 14:</b> <b>L298N ENB</b> → <b>D8</b>. Right speed. Use the ENB pin next to IN4.</label></li>
+<li><input type="checkbox" id="nwt3"><label for="nwt3"><b>Check:</b> do the motor part of <a href="#linebot-motor-test">Step 1</a> now, with the wheels in the air.</label></li>
 </ul>
-<div class="callout tip"><p><b>Making a joint.</b> The 5V joint is wires 10–13 and the GND joint is wires 15–18. Hold the four bare ends side by side, twist them very tightly, fold the twist back on itself and squeeze it with pliers. Wrap it in tape until no metal shows. Then tape or zip-tie the wires to the chassis on both sides of the joint so nothing pulls on it. A twisted joint can work loose, so swap it for a screw terminal strip when you can get one.</p></div>
+<h4>Part C: sensors</h4>
+<p>Nine F–F jumpers. The HW-201 pins run OUT, GND, VCC, so read the labels. Left means left as seen from behind the robot.</p>
 <ul class="checks">
-<li><input type="checkbox" id="lwt2"><label for="lwt2"><b>Check:</b> measure between L298N <b>5V</b> and <b>GND</b>. There must be <b>no steady beep</b>. Then join the DC plug: the UNO, NodeMCU and all three IR sensors should show a power light. Pull the plug apart.</label></li>
+<li><input type="checkbox" id="nw15"><label for="nw15"><b>Wire 15:</b> <b>IR left VCC</b> → <b>3V3</b> between D5 and D4. Never 5V.</label></li>
+<li><input type="checkbox" id="nw16"><label for="nw16"><b>Wire 16:</b> <b>IR left GND</b> → the <b>GND</b> beside that 3V3 pin.</label></li>
+<li><input type="checkbox" id="nw17"><label for="nw17"><b>Wire 17:</b> <b>IR left OUT</b> → <b>D5</b>.</label></li>
+<li><input type="checkbox" id="nw18"><label for="nw18"><b>Wire 18:</b> <b>IR centre VCC</b> → <b>3V3</b> next to EN. Never 5V.</label></li>
+<li><input type="checkbox" id="nw19"><label for="nw19"><b>Wire 19:</b> <b>IR centre GND</b> → the <b>GND</b> beside that 3V3 pin.</label></li>
+<li><input type="checkbox" id="nw20"><label for="nw20"><b>Wire 20:</b> <b>IR centre OUT</b> → <b>D6</b>.</label></li>
+<li><input type="checkbox" id="nw21"><label for="nw21"><b>Wire 21:</b> <b>IR right VCC</b> → <b>3V3</b> next to TX, at the end of the row. Never 5V.</label></li>
+<li><input type="checkbox" id="nw22"><label for="nw22"><b>Wire 22:</b> <b>IR right GND</b> → the <b>GND</b> beside that 3V3 pin.</label></li>
+<li><input type="checkbox" id="nw23"><label for="nw23"><b>Wire 23:</b> <b>IR right OUT</b> → <b>D7</b>.</label></li>
+<li><input type="checkbox" id="nwt4"><label for="nwt4"><b>Check:</b> tug every wire gently, then do the sensor part of <a href="#linebot-motor-test">Step 1</a>. Each sensor should show its power light, and its reading should change over black tape.</label></li>
 </ul>
-<h4>Part C: UNO to motor driver</h4>
-<p>Six M–F jumpers: female end on the L298N, male end in the UNO.</p>
-<ul class="checks">
-<li><input type="checkbox" id="lw19"><label for="lw19"><b>Wire 19:</b> <b>L298N ENA</b> → <b>UNO D5</b>. Left speed. Use the ENA pin next to IN1.</label></li>
-<li><input type="checkbox" id="lw20"><label for="lw20"><b>Wire 20:</b> <b>L298N IN1</b> → <b>UNO D7</b>. Left direction.</label></li>
-<li><input type="checkbox" id="lw21"><label for="lw21"><b>Wire 21:</b> <b>L298N IN2</b> → <b>UNO D8</b>. Left direction.</label></li>
-<li><input type="checkbox" id="lw22"><label for="lw22"><b>Wire 22:</b> <b>L298N IN3</b> → <b>UNO D9</b>. Right direction.</label></li>
-<li><input type="checkbox" id="lw23"><label for="lw23"><b>Wire 23:</b> <b>L298N IN4</b> → <b>UNO D10</b>. Right direction.</label></li>
-<li><input type="checkbox" id="lw24"><label for="lw24"><b>Wire 24:</b> <b>L298N ENB</b> → <b>UNO D6</b>. Right speed. Use the ENB pin next to IN4.</label></li>
-<li><input type="checkbox" id="lwt3"><label for="lwt3"><b>Check:</b> do <a href="#linebot-motor-test">Step 1: motor test</a> now, with the wheels in the air. With the battery off, upload over USB. Then unplug USB and join the DC plug.</label></li>
-</ul>
-<h4>Part D: sensors and radio</h4>
-<p>Four M–F jumpers: female end on the module, male end in the UNO. The HW-201 pins run OUT, GND, VCC, so read the labels.</p>
-<ul class="checks">
-<li><input type="checkbox" id="lw25"><label for="lw25"><b>Wire 25:</b> <b>IR left OUT</b> → <b>UNO A0</b>. Left as seen from behind the robot.</label></li>
-<li><input type="checkbox" id="lw26"><label for="lw26"><b>Wire 26:</b> <b>IR centre OUT</b> → <b>UNO A1</b>.</label></li>
-<li><input type="checkbox" id="lw27"><label for="lw27"><b>Wire 27:</b> <b>IR right OUT</b> → <b>UNO A2</b>.</label></li>
-<li><input type="checkbox" id="lw28"><label for="lw28"><b>Wire 28:</b> <b>NodeMCU D4</b> → <b>UNO D12</b>. Remote commands. Only used once you build the gesture remote.</label></li>
-<li><input type="checkbox" id="lwt4"><label for="lwt4"><b>Check:</b> tug every wire gently. Run sketch 01 and pass black tape under each sensor: the matching reading should change.</label></li>
-</ul>
-<p>The two status LEDs are left out here. They are optional and line following works without them.</p>
+<p>There are no status LEDs on this version, because the motors and sensors use all the easy pins. The Serial Monitor tells you when line following starts.</p>
 
-<h3 id="linebot-motor-test">Step 1: motor test</h3>
-<p>Lift the robot, upload, switch the battery on. Both wheels should go forward, stop, go back, then spin each way. Wrong direction? Swap that motor's two wires at the L298N. Only one wheel turning? Check that its ENA/ENB jumper is removed and the wire is on a PWM pin.</p>
-<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/02_motor_test_uno/02_motor_test_uno.ino</span><span class="codeacts"><a href="code/02_motor_test_uno/02_motor_test_uno.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// Day 2 - Drive both motors through the L298N with an Arduino UNO
-// Wiring: ENA-&gt;D5  IN1-&gt;D7  IN2-&gt;D8   (left motor on OUT1/OUT2)
-//         ENB-&gt;D6  IN3-&gt;D9  IN4-&gt;D10  (right motor on OUT3/OUT4)
-//         REMOVE the ENA and ENB jumpers on the L298N so PWM can control speed.
-// Lift the robot so the wheels spin in the air for the first test!
+<h3 id="linebot-motor-test">Step 1: test the sensors and motors</h3>
+<p>Choose <i>Tools → Board → esp8266 → <b>NodeMCU 1.0 (ESP-12E Module)</b></i>. With the battery off, upload sketch 12 over USB and open the Serial Monitor at <b>115200</b>.</p>
+<ol class="steps">
+<li><b>Sensors:</b> black tape should read <b>1</b> and white <b>0</b>. Turn the blue knobs until each one switches cleanly. Tune them on 3.3 V, because a setting made on the UNO's 5 V will be off.</li>
+<li><b>Motors:</b> lift the robot, join the DC plug and keep USB in. Send <kbd>1</kbd> and <kbd>2</kbd> for the left motor forward and backward, then <kbd>3</kbd> and <kbd>4</kbd> for the right. Each runs for one second.</li>
+</ol>
+<p>Wrong direction? Pull the plug apart and swap that motor's two wires at the L298N. No movement? Check that the battery is on, the ENA/ENB caps are off and all the grounds are connected.</p>
+<div class="callout note"><p><b>Upload fails, or the board won't start?</b> D3, D4 and D8 also decide how the NodeMCU boots. Unplug those three wires, upload, then put them back with the power off. Don't press the robot's <b>FLASH</b> button while it's running: it shares D3 with the motor driver.</p></div>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/12_linebot_nodemcu_test/12_linebot_nodemcu_test.ino</span><span class="codeacts"><a href="code/12_linebot_nodemcu_test/12_linebot_nodemcu_test.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// LineBot without an Arduino UNO - wiring test (NodeMCU ESP8266)
+// Prints the 3 IR sensors all the time. Motors move only when you ask:
+//   1 = left motor forward   2 = left motor backward
+//   3 = right motor forward  4 = right motor backward   (1 second each)
+// Serial Monitor: 115200 baud. KEEP THE WHEELS OFF THE GROUND.
+//
+// Wiring: IN1-&gt;D1 IN2-&gt;D2 IN3-&gt;D3 IN4-&gt;D4 | ENA-&gt;D0 ENB-&gt;D8
+//         IR L/C/R OUT -&gt; D5/D6/D7, IR VCC -&gt; 3V3 (never 5V), IR GND -&gt; GND
+//         L298N 5V -&gt; VIN, L298N GND -&gt; GND
+// REMOVE the ENA and ENB jumper caps on the L298N.
 
-const int ENA = 5, IN1 = 7, IN2 = 8;    // left motor
-const int ENB = 6, IN3 = 9, IN4 = 10;   // right motor
+const int ENA = D0, IN1 = D1, IN2 = D2;  // left motor  (OUT1/OUT2)
+const int ENB = D8, IN3 = D3, IN4 = D4;  // right motor (OUT3/OUT4)
+const int IR_L = D5, IR_C = D6, IR_R = D7;
+const int TEST_SPEED = 150;              // out of 255
 
-// speed: -255 (full reverse) ... 0 (stop) ... +255 (full forward)
-void setMotor(int en, int inA, int inB, int speed) {
-  speed = constrain(speed, -255, 255);
-  digitalWrite(inA, speed &gt; 0 ? HIGH : LOW);
-  digitalWrite(inB, speed &lt; 0 ? HIGH : LOW);
-  analogWrite(en, abs(speed));
+void stopMotors() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
 }
 
-void drive(int left, int right) {
-  setMotor(ENA, IN1, IN2, left);
-  setMotor(ENB, IN3, IN4, right);
+void pulse(const char *name, int en, int on, int off) {
+  Serial.println(name);
+  digitalWrite(off, LOW);
+  digitalWrite(on, HIGH);
+  analogWrite(en, TEST_SPEED);
+  delay(1000);
+  stopMotors();
 }
 
 void setup() {
-  Serial.begin(9600);
-  int pins[] = {ENA, IN1, IN2, ENB, IN3, IN4};
-  for (int p : pins) pinMode(p, OUTPUT);
-  drive(0, 0);
-  delay(2000);                     // time to put the robot down
+  int outs[] = {ENA, ENB, IN1, IN2, IN3, IN4};
+  for (int p : outs) { digitalWrite(p, LOW); pinMode(p, OUTPUT); }
+  analogWriteRange(255);
+  stopMotors();
+  pinMode(IR_L, INPUT); pinMode(IR_C, INPUT); pinMode(IR_R, INPUT);
+
+  Serial.begin(115200);
+  Serial.println("\nLineBot NodeMCU test: 1 = black, 0 = white. Send 1-4 to test a motor.");
 }
 
 void loop() {
-  Serial.println("Forward");     drive(150, 150);   delay(2000);
-  Serial.println("Stop");        drive(0, 0);       delay(1000);
-  Serial.println("Backward");    drive(-150, -150); delay(2000);
-  Serial.println("Spin left");   drive(-130, 130);  delay(1000);
-  Serial.println("Spin right");  drive(130, -130);  delay(1000);
-  Serial.println("Stop");        drive(0, 0);       delay(2000);
-  // If one wheel turns the wrong way: swap that motor's two wires on the L298N.
+  while (Serial.available()) {
+    switch (Serial.read()) {
+      case '1': pulse("LEFT forward",   ENA, IN1, IN2); break;
+      case '2': pulse("LEFT backward",  ENA, IN2, IN1); break;
+      case '3': pulse("RIGHT forward",  ENB, IN3, IN4); break;
+      case '4': pulse("RIGHT backward", ENB, IN4, IN3); break;
+    }
+  }
+  Serial.printf("L:%d  C:%d  R:%d\n", digitalRead(IR_L), digitalRead(IR_C), digitalRead(IR_R));
+  delay(200);
 }</code></pre></div>
 
 <h3>Step 2: understand line following</h3>
@@ -368,27 +461,40 @@ right = BASE_SPEED - correction;</code></pre>
 </div>
 
 <h3>Step 3: the LineBot firmware</h3>
-<p>This sketch does the line following and also listens for commands from the gesture remote (via the NodeMCU on D12) and from the USB Serial Monitor. Send <kbd>A</kbd> to start line following and <kbd>X</kbd> to stop. That's handy for testing before the remote exists.</p>
-<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/03_linebot/03_linebot.ino</span><span class="codeacts"><a href="code/03_linebot/03_linebot.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// LineBot - final firmware (Arduino UNO)
+<p>This sketch does the line following and also listens for commands from the gesture remote (over the NodeMCU's own radio) and from the USB Serial Monitor at <b>115200</b>. Send <kbd>A</kbd> to start line following and <kbd>X</kbd> to stop. That's handy for testing before the remote exists.</p>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/13_linebot_nodemcu/13_linebot_nodemcu.ino</span><span class="codeacts"><a href="code/13_linebot_nodemcu/13_linebot_nodemcu.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// LineBot without an Arduino UNO - final firmware (NodeMCU ESP8266)
+// One NodeMCU does everything: motors, 3 IR sensors and the gesture radio.
 //  * AUTO   mode: PD line follower with 3 IR sensors
-//  * MANUAL mode: commands F/B/L/R/S from the gesture remote (via the NodeMCU
-//                 radio on D12) or from the USB Serial Monitor
+//  * MANUAL mode: commands F/B/L/R/S from the gesture remote (04_gesture_remote,
+//                 unchanged) or from the USB Serial Monitor (115200 baud)
 //  Commands:  A = start line following   F/B/L/R = drive   S = stop (manual)
 //             X = emergency stop (any mode)
 //
-// Wiring: ENA-&gt;D5 IN1-&gt;D7 IN2-&gt;D8 | ENB-&gt;D6 IN3-&gt;D9 IN4-&gt;D10
-//         IR L/C/R -&gt; A0/A1/A2     | NodeMCU D4 (TX) -&gt; UNO D12, common GND
-//         Optional status LEDs (each through a 1 kOhm resistor to GND):
-//         green -&gt; D2 (AUTO), red -&gt; D4 (stopped)
+// Wiring: IN1-&gt;D1 IN2-&gt;D2 IN3-&gt;D3 IN4-&gt;D4 | ENA-&gt;D0 ENB-&gt;D8
+//         IR L/C/R OUT -&gt; D5/D6/D7, IR VCC -&gt; 3V3 (never 5V), IR GND -&gt; GND
+//         L298N 5V -&gt; VIN, L298N GND -&gt; GND
+// REMOVE the ENA and ENB jumper caps on the L298N.
+// Run 12_linebot_nodemcu_test first.
 
-#include &lt;SoftwareSerial.h&gt;
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;espnow.h&gt;
 
 // ---------------- Pins ----------------
-const int ENA = 5, IN1 = 7, IN2 = 8;     // left motor  (OUT1/OUT2)
-const int ENB = 6, IN3 = 9, IN4 = 10;    // right motor (OUT3/OUT4)
-const int IR_L = A0, IR_C = A1, IR_R = A2;
-SoftwareSerial radio(12, 11);            // RX = D12, TX = D11 (not used)
-const int LED_AUTO = 2, LED_STOP = 4;    // optional status LEDs
+const int ENA = D0, IN1 = D1, IN2 = D2;  // left motor  (OUT1/OUT2)
+const int ENB = D8, IN3 = D3, IN4 = D4;  // right motor (OUT3/OUT4)
+const int IR_L = D5, IR_C = D6, IR_R = D7;
+
+// ---------------- Radio ----------------
+typedef struct { char cmd; } RemoteMsg;   // must match the remote
+volatile char radioCmd = 'S';
+volatile bool radioFresh = false;
+
+void onDataRecv(uint8_t *mac, uint8_t *data, uint8_t len) {
+  if (len == sizeof(RemoteMsg)) {
+    radioCmd = ((RemoteMsg *)data)-&gt;cmd;
+    radioFresh = true;
+  }
+}
 
 // ---------------- Tuning ----------------
 const bool LINE_IS_HIGH = true;   // false if your sensors read 0 over black
@@ -471,26 +577,34 @@ void runManual() {
 }
 
 void setup() {
-  Serial.begin(9600);
-  radio.begin(9600);
-  int outs[] = {ENA, IN1, IN2, ENB, IN3, IN4};
-  for (int p : outs) pinMode(p, OUTPUT);
-  pinMode(IR_L, INPUT); pinMode(IR_C, INPUT); pinMode(IR_R, INPUT);
-  pinMode(LED_AUTO, OUTPUT); pinMode(LED_STOP, OUTPUT);
+  int outs[] = {ENA, ENB, IN1, IN2, IN3, IN4};
+  for (int p : outs) { digitalWrite(p, LOW); pinMode(p, OUTPUT); }
+  analogWriteRange(255);
   drive(0, 0);
+  pinMode(IR_L, INPUT); pinMode(IR_C, INPUT); pinMode(IR_R, INPUT);
+
+  Serial.begin(115200);
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  Serial.print("\nLineBot MAC: ");
+  Serial.println(WiFi.macAddress());
+  if (esp_now_init() == 0) {
+    esp_now_set_self_role(ESP_NOW_ROLE_SLAVE);
+    esp_now_register_recv_cb(onDataRecv);
+  } else {
+    Serial.println("ESP-NOW init failed: no gesture remote, USB commands still work");
+  }
   Serial.println("LineBot ready. Send A to follow the line, F/B/L/R/S to drive, X to stop.");
 }
 
 void loop() {
   while (Serial.available()) handleCommand(toupper(Serial.read()));
-  while (radio.available())  handleCommand(radio.read());
+  if (radioFresh) { radioFresh = false; handleCommand(radioCmd); }
 
   if (millis() - lastStepMs &gt;= 5) {        // run the controller at a steady 200 Hz
     lastStepMs = millis();
     if (mode == AUTO) followLine();
     else              runManual();
-    digitalWrite(LED_AUTO, mode == AUTO ? HIGH : LOW);
-    digitalWrite(LED_STOP, (mode == MANUAL &amp;&amp; manualCmd == 'S') ? HIGH : LOW);
   }
 }</code></pre></div>
 
@@ -502,11 +616,11 @@ void loop() {
 <li>Raise <code>BASE_SPEED</code> by 10 at a time. When it starts missing curves, go back one step or raise KP and KD a little.</li>
 <li>Write your best values in your notebook. The battery voltage drops through the day, and slower motors may need re-tuning.</li>
 </ol>
-<div class="callout warn"><p><b>Robot runs off at the first curve?</b> Check <code>LINE_IS_HIGH</code>. Run sketch 01 again: if black reads 0, set it to <code>false</code>. Also check left/right: cover the <i>left</i> sensor and confirm A0 changes.</p></div>
+<div class="callout warn"><p><b>Robot runs off at the first curve?</b> Check <code>LINE_IS_HIGH</code>. Run sketch 12 again: if black reads 0, set it to <code>false</code>. Also check left/right: slide black tape under the <i>left</i> sensor and confirm <code>L</code> changes.</p></div>
 </section>
 <details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
 <li><b>Discrete PD.</b> u[k] = K<sub>P</sub>·e[k] + K<sub>D</sub>·(e[k] − e[k−1]) at a fixed 5 ms step. Because Δt is constant it is folded into K<sub>D</sub>. Change the loop rate and you must rescale K<sub>D</sub>.</li>
-<li><b>Quantised error.</b> Three digital sensors give only 7 error levels, so the D term sees steps, not slopes. Try replacing the HW-201s' digital outputs with analog readings (the TCRT5000 type has an analog pin) and a weighted-average position for a much smoother controller.</li>
+<li><b>Quantised error.</b> Three digital sensors give only 7 error levels, so the D term sees steps, not slopes. Try replacing the HW-201s' digital outputs with analog readings (the TCRT5000 type has an analog pin) and a weighted-average position for a much smoother controller. The NodeMCU has only one analog input, so you would also need an ADC board such as the ADS1115.</li>
 <li><b>Add I?</b> An integral term removes steady offset on long curves but winds up when the line is lost. If you add it, clamp the integral and reset it in the line-lost state.</li>
 </ul></details>
 <nav class="levelnav"><a class="prev" href="linebot-loadout.html">← 🧩 LineBot: load & wire</a><div class="nexts"><a class="next t-line" href="linebot-remote.html">Next: ✋ Gesture remote →</a><a class="next t-final" href="demo-day.html">Next: 🏆 Demo Day →</a></div></nav>

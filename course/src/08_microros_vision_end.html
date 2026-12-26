@@ -160,6 +160,8 @@ ros2 launch workshop_bot ball_game.launch.py mode:=joystick</code></pre>
 <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
 <tr><td>No COM / tty port appears</td><td>Charge-only USB cable, or missing driver</td><td>Try another cable. Install the CH340 or CP210x driver. Linux: join the <code>dialout</code> group.</td></tr>
 <tr><td>UNO: <i>avrdude: not in sync</i> / no port</td><td>Wrong port, CH340 driver missing, or something on D0/D1</td><td>Install the CH340 driver, pick the right port, unplug wires from D0/D1 while uploading</td></tr>
+<tr><td>NodeMCU upload fails, or it won't start once wired</td><td>Wrong board selected, or a wire on D3, D4 or D8 is upsetting the boot</td><td>Select NodeMCU 1.0 (ESP-12E Module). Unplug D3, D4 and D8, upload, then reconnect them with the power off. Check that the ENB cap is off.</td></tr>
+<tr><td>Upload: <i>Access is denied</i> on the COM port</td><td>Another program is using the port, often the Serial Monitor</td><td>Close the Serial Monitor and other Arduino windows, replug USB and try again</td></tr>
 <tr><td>Robot dead though cells are charged</td><td>BMS tripped or never activated</td><td>Check all 4 BMS cell wires; briefly connect the charger to wake it; measure P+ to P−</td></tr>
 <tr><td>Random resets, sparks, a hot battery on LineBot</td><td>A board or wire touching the metal chassis</td><td>Switch off at once. Insulate with standoffs and tape.</td></tr>
 <tr><td>ESP32 upload stuck at “Connecting…”</td><td>Auto-reset not working</td><td>Hold <kbd>BOOT</kbd> until uploading starts. Disconnect anything on GPIO0/2/12.</td></tr>
@@ -170,7 +172,7 @@ ros2 launch workshop_bot ball_game.launch.py mode:=joystick</code></pre>
 <tr><td>ESP32 resets when motors or the servo start</td><td>Voltage dip (brown-out)</td><td>Fully charged battery, 470 µF capacitor on the 5 V rail, 100 nF on the motors, shorter power wires</td></tr>
 <tr><td>Nothing powers on from the battery</td><td>Battery flat, switch wired wrong, 5V-EN jumper missing</td><td>Measure the pack (&gt; 9 V) and check the L298N 5V terminal (≈ 5 V)</td></tr>
 <tr><td>IR sensor LED always on or always off</td><td>Threshold or height wrong</td><td>Turn the pot slowly over black and white. Height 3–10 mm. Avoid sunlight.</td></tr>
-<tr><td>LineBot spins in circles</td><td><code>LINE_IS_HIGH</code> inverted, or left/right sensors swapped</td><td>Re-run sketch 01 and check A0 = left</td></tr>
+<tr><td>LineBot spins in circles</td><td><code>LINE_IS_HIGH</code> inverted, or left/right sensors swapped</td><td>Re-run sketch 12 and check that <code>L</code> changes for the left sensor</td></tr>
 <tr><td>Distance always −1 or 0</td><td>ECHO not connected, divider wrong, sensor on 3.3 V</td><td>HC-SR04 VCC = 5 V. Check the divider output (~3.3 V pulses).</td></tr>
 <tr><td>IMU: WHO_AM_I = 0xFF or 0x00</td><td>SDA/SCL swapped, or no power</td><td>SDA → 21, SCL → 22, VCC → 3V3</td></tr>
 <tr><td>Yaw slowly creeps</td><td>Gyro drift</td><td>Normal. Keep still during startup calibration, and reset yaw at the start of each task.</td></tr>

@@ -37,7 +37,7 @@
 <div class="card"><h4>Current (A)</h4><p>How much electricity flows. A TT motor draws about 0.15–0.25 A when running and up to about 1 A when stalled. An LED draws about 0.02 A (20 mA).</p></div>
 <div class="card"><h4>Resistance (Ω)</h4><p>How hard it is for current to flow. <b>Ohm’s law: V = I × R.</b> Example: 5 V across 1 kΩ gives 5 mA.</p></div>
 <div class="card"><h4>Power (W)</h4><p><b>P = V × I.</b> Two motors at 0.25 A from 10 V use about 5 W. Batteries are rated in mAh: 2000 mAh ≈ 2 A for 1 hour.</p></div>
-<div class="card"><h4>Common ground</h4><p>A signal is a voltage <i>relative to GND</i>. If the UNO’s GND and the NodeMCU’s GND aren’t connected, their signals mean nothing to each other. <b>Connect all GNDs.</b></p></div>
+<div class="card"><h4>Common ground</h4><p>A signal is a voltage <i>relative to GND</i>. If the L298N’s GND and the NodeMCU’s GND aren’t connected, their signals mean nothing to each other. <b>Connect all GNDs.</b></p></div>
 <div class="card"><h4>Digital vs analog</h4><p>Digital pins read or write only HIGH or LOW. Analog inputs read any voltage as a number (UNO: 0–1023). PWM fakes an analog output by switching very fast.</p></div>
 </div>
 
@@ -48,7 +48,7 @@
 <tr><td>ESP32 DevKit</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN / 5V pin (5 V) or USB</td></tr>
 <tr><td>ESP8266 NodeMCU</td><td>3.3 V</td><td><b>No</b>, use a divider</td><td>VIN (5 V) or USB</td></tr>
 </table></div>
-<p>A 3.3 V output driving a 5 V input (ESP → UNO, ESP → L298N) is fine, because 3.3 V is still read as HIGH. A <b>5 V output into a 3.3 V input</b> (HC-SR04 ECHO → ESP32) slowly damages the ESP. Fix it with a <b>voltage divider</b>:</p>
+<p>A 3.3 V output driving a 5 V input (ESP → UNO, ESP → L298N) is fine, because 3.3 V is still read as HIGH. A <b>5 V output into a 3.3 V input</b> (HC-SR04 ECHO → ESP32) slowly damages the ESP. If the sensor also runs on 3.3 V, power it from 3V3 and the problem is gone (LineBot's IR sensors do this). If it needs 5 V, fix it with a <b>voltage divider</b>:</p>
 
 <figure class="figure">
 <svg viewBox="0 0 760 270" role="img" aria-label="Voltage divider: HC-SR04 ECHO through 1 kilo-ohm to the ESP32 pin, with 2 kilo-ohm from the pin to ground">

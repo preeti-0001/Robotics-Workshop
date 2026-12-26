@@ -34,7 +34,7 @@
 <p class="kicker">What each part is, how it works, its pins, and the mistakes people usually make with it. Each card shows a <b>photo of your actual part</b> and a drawing with the pins labelled. If they ever disagree, trust the labels printed on your board.</p>
 
 <!-- ======================= UNO ======================= -->
-<article class="comp" id="c-uno" data-robots="line">
+<article class="comp" id="c-uno" data-robots="">
 <div class="pic">
 <figure class="photo"><img src="img/uno.jpg" alt="Your Arduino UNO clone" loading="lazy"><figcaption>Your Arduino UNO clone</figcaption></figure>
 <svg viewBox="0 0 340 258" role="img" aria-label="Arduino UNO board drawing">
@@ -117,14 +117,14 @@
 </svg>
 </div>
 <div>
-<h3>Arduino UNO (CH340 clone)</h3><span class="qty">× 1 · LineBot’s brain</span>
+<h3>Arduino UNO (CH340 clone)</h3><span class="qty">× 1 · practice board for the first labs</span>
 <p>The classic Arduino, built around the ATmega328P microcontroller. It runs one program (a “sketch”) in a loop forever. It is simple, very hard to break, and has 5 V logic, so it connects directly to the IR sensors and the L298N. It's the same chip as the Arduino Nano, so every UNO pin number in this course works unchanged on a Nano.</p>
 <dl>
 <dt>Chip</dt><dd>ATmega328P, 16 MHz, 32 KB flash, 2 KB RAM</dd>
 <dt>I/O</dt><dd>D0–D13 digital (PWM on D3, D5, D6, D9, D10, D11, marked <code>~</code>), A0–A5 analog in (10-bit, 0–1023), which also work as digital pins</dd>
 <dt>Power</dt><dd>USB-B, or regulated 5 V into the <b>5V</b> pin, or 7–12 V into <b>VIN</b> or the barrel jack</dd>
 <dt>Headers</dt><dd><b>Female</b> sockets, so wires from the UNO to a module with male pins (L298N, IR sensors, NodeMCU) are <b>M–F</b> jumpers</dd>
-<dt>Used for</dt><dd>Reading 3 IR sensors, PD line-following, driving the L298N, receiving remote commands</dd>
+<dt>Used for</dt><dd>The Basecamp labs: Blink, an external LED, the first IR readings. It can also run LineBot with sketches 02, 03 and 05, but the course uses a NodeMCU for that.</dd>
 <dt>Watch out</dt><dd>Your clone uses a <b>CH340</b> USB chip: install its driver if no port appears. D0/D1 are the USB serial pins, so leave them free. The board's underside has bare solder joints, so <b>never lay it directly on the metal chassis</b>. Use plastic standoffs, or a piece of cardboard or foam tape underneath.</dd>
 </dl>
 </div>
@@ -264,14 +264,14 @@
 </svg>
 </div>
 <div>
-<h3>ESP8266 NodeMCU</h3><span class="qty">× 2 · gesture remote + LineBot radio</span>
-<p>The older, single-core cousin of the ESP32, still with WiFi. We use two of them as a wireless link with <b>ESP-NOW</b>, Espressif’s router-free radio protocol (your <code>projects/transmitter</code> code already does this). One sits in your hand with an IMU. The other rides on LineBot and passes commands to the UNO.</p>
+<h3>ESP8266 NodeMCU</h3><span class="qty">× 2 · LineBot’s brain + gesture remote</span>
+<p>The older, single-core cousin of the ESP32, still with WiFi. We use two of them, linked by <b>ESP-NOW</b>, Espressif’s router-free radio protocol (your <code>projects/transmitter</code> code already does this). One sits in your hand with an IMU. The other is LineBot’s brain: it reads the IR sensors, drives the motors and listens for the remote, all on one board.</p>
 <dl>
 <dt>Chip</dt><dd>ESP8266, 80 MHz, WiFi 2.4 GHz</dd>
 <dt>I/O</dt><dd>D0–D8 (~11 GPIO), one analog input A0, I²C on D2 (SDA) / D1 (SCL)</dd>
 <dt>Power</dt><dd>USB or 5 V into <b>VIN</b></dd>
-<dt>Used for</dt><dd>Reading tilt from the IMU and sending commands (remote). Receiving them and forwarding over serial (robot).</dd>
-<dt>Watch out</dt><dd>Code names like <code>D4</code> are <b>not</b> GPIO numbers (D4 = GPIO2). D3, D4 and D8 affect booting. 3.3 V logic. <code>Serial1</code> can only transmit, on D4. That is exactly how we use it. Yours has a <b>CP2102</b> USB chip, so install the CP210x driver if no port appears.</dd>
+<dt>Used for</dt><dd>Remote: reading tilt from the IMU and sending commands. LineBot: PD line following, driving the L298N, receiving commands.</dd>
+<dt>Watch out</dt><dd>Code names like <code>D4</code> are <b>not</b> GPIO numbers (D4 = GPIO2). D3, D4 and D8 affect booting: on LineBot they go to the L298N, so unplug them if an upload fails. 3.3 V logic, so <b>power the IR sensors from 3V3, never 5 V</b>. Yours has a <b>CP2102</b> USB chip, so install the CP210x driver if no port appears.</dd>
 </dl>
 </div>
 </article>
@@ -504,8 +504,8 @@
 <p>Your modules are <b>HW-201 IR obstacle sensors</b>. A clear infrared LED shines out and the black receiver next to it measures how much light bounces back. A comparator chip (LM393) turns that into a clean digital signal, and the blue potentiometer sets the threshold. They are made to detect obstacles in front of them, but <b>pointed at the floor from about 1 cm</b> they tell white from black, which is all a line follower needs.</p>
 <dl>
 <dt>Pins</dt><dd><b>OUT · GND · VCC</b>, in that order on your board (other modules use a different order, so always read the labels)</dd>
-<dt>Supply</dt><dd>3.3–5 V (use 5 V on the UNO, <b>3.3 V on the ESP32</b>)</dd>
-<dt>Output</dt><dd>Digital only (no analog pin): <b>LOW over white, HIGH over black</b>. The second LED (OBS) lights when it sees white. Check with sketch 01.</dd>
+<dt>Supply</dt><dd>3.3–5 V (<b>3.3 V on the NodeMCU and ESP32</b>, 5 V only on the UNO)</dd>
+<dt>Output</dt><dd>Digital only (no analog pin): <b>LOW over white, HIGH over black</b>. The second LED (OBS) lights when it sees white. Check with sketch 01 (UNO) or 12 (NodeMCU).</dd>
 <dt>Mounting</dt><dd>Mount the board vertically, or bend the two LEDs down 90°, so both point straight at the floor <b>5–15 mm</b> above it. Keep the clear and black LEDs side by side, not one behind the other.</dd>
 <dt>Used for</dt><dd>3 sensors in a row for line following (LineBot). Spare idea: one pointing forward makes a cheap obstacle detector.</dd>
 <dt>Watch out</dt><dd>Sunlight contains lots of IR and will confuse it. Shield the sensors or work away from windows. Re-tune the pot whenever you change height or floor: turn it until the OBS LED is on over white paper and off over the tape.</dd>
@@ -661,7 +661,7 @@
 </article>
 
 <!-- ======================= BREADBOARD / LED / RESISTOR ======================= -->
-<article class="comp" id="c-proto" data-robots="line ros">
+<article class="comp" id="c-proto" data-robots="ros">
 <div class="pic">
 <div class="photos" style="grid-template-columns:1fr 1fr; margin:0 0 10px">
 <figure class="photo" style="grid-row:span 2"><img src="img/breadboard.jpg" alt="Your full-size breadboard" loading="lazy"><figcaption>Breadboard</figcaption></figure>
@@ -701,10 +701,10 @@
 <p>A <b>breadboard</b> lets you build circuits without soldering. Push wires and component legs into the holes, and metal clips underneath join them. A <b>resistor</b> limits current. An <b>LED</b> (light-emitting diode) lights when current flows from its long leg (+, anode) to its short leg (−, cathode, on the flat side of the rim). It needs a resistor in series, or it burns out (or burns the pin).</p>
 <dl>
 <dt>Breadboard</dt><dd>Full size, 830 holes. Each short column of 5 holes is one connection. The long rails along the edges are + and −. On some boards the rails are split in the middle, so check with a multimeter or bridge them with a wire.</dd>
-<dt>Yours comes apart</dt><dd>It's made of 4 strips. Peel off a <b>power-rail strip</b> for each robot and stick it on the deck as the 5 V / GND bus (this replaces the “mini breadboard” on the layouts). The ESP32 38-pin is too wide for a normal breadboard: separate the two middle strips by about 18 mm and it fits across them with free holes on both sides.</dd>
-<dt>Resistors</dt><dd>Blue body = 1 % metal film, 5 colour bands. Yours look like <b>brown-black-black-brown-brown = 1 kΩ</b>. Measure one with a multimeter to be sure. You have 5. <b>3 go to the ultrasonic divider</b> (1 kΩ on top, two 1 kΩ in series = 2 kΩ below) and 2 go to LineBot's status LEDs.</dd>
+<dt>Yours comes apart</dt><dd>It's made of 4 strips. Peel off a <b>power-rail strip</b> for ROSBot and stick it on the deck as the 5 V / GND bus (this replaces the “mini breadboard” on the layouts). The ESP32 38-pin is too wide for a normal breadboard: separate the two middle strips by about 18 mm and it fits across them with free holes on both sides.</dd>
+<dt>Resistors</dt><dd>Blue body = 1 % metal film, 5 colour bands. Yours look like <b>brown-black-black-brown-brown = 1 kΩ</b>. Measure one with a multimeter to be sure. You have 5. <b>3 go to the ultrasonic divider</b> (1 kΩ on top, two 1 kΩ in series = 2 kΩ below) and 2 are for the Day 1 LED labs.</dd>
 <dt>LEDs</dt><dd>3 mm red, green, blue. ~2 V forward voltage (blue ~3 V). Through 1 kΩ: 2–3 mA from 5 V and 0.3–1.3 mA from 3.3 V, enough to see indoors.</dd>
-<dt>Used for</dt><dd>Day 1: Blink an external LED. LineBot: <b>green on D2</b> = line-following (AUTO), <b>red on D4</b> = stopped. Sketch 03 drives them already. Without them the code still runs.</dd>
+<dt>Used for</dt><dd>Day 1: Blink an external LED. ROSBot: the power rail and the ultrasonic divider. LineBot doesn't need any of these.</dd>
 <dt>Watch out</dt><dd>An LED put in backwards just stays dark, so turn it round. An LED <b>without</b> a resistor straight on 5 V dies instantly. Never put anything straight across the + and − rails.</dd>
 </dl>
 </div>

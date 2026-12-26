@@ -44,11 +44,11 @@
       <p class="rb-one">A line follower you can also drive with hand gestures.</p>
       <dl>
         <dt>Chassis</dt><dd><b>Red metal</b>, steel ball caster. Drives caster-first.</dd>
-        <dt>Brain</dt><dd>Arduino UNO</dd>
+        <dt>Brain</dt><dd>NodeMCU ESP8266, with the radio built in</dd>
         <dt>Senses</dt><dd>3 × HW-201 IR sensors looking down at the floor</dd>
         <dt>Skills</dt><dd>Follows a black tape line on its own (PD control) · stops at the finish bar · obeys the gesture remote over radio</dd>
         <dt>Power</dt><dd>Ready-made 11.1 V Li-ion pack. The DC plug is its on/off.</dd>
-        <dt>Extras</dt><dd>NodeMCU radio · green/red status LEDs · L298N driver</dd>
+        <dt>Extras</dt><dd>L298N driver · no breadboard needed</dd>
       </dl>
       <div class="rb-learn"><b>You'll learn:</b> Arduino, sensors, motor drivers, feedback control, wireless links</div>
       <a class="rb-go" href="linebot-loadout.html">Start the LineBot track →</a>
@@ -83,7 +83,7 @@
 <div class="tablewrap"><table class="compare">
 <tr><th></th><th class="c-line">🟧 LineBot</th><th class="c-ros">🟦 ROSBot</th></tr>
 <tr><td>Chassis</td><td>Red metal</td><td>Clear acrylic</td></tr>
-<tr><td>Brain</td><td>Arduino UNO</td><td>ESP32</td></tr>
+<tr><td>Brain</td><td>NodeMCU ESP8266</td><td>ESP32</td></tr>
 <tr><td>Main skill</td><td>Line following + gesture driving</td><td>ROS 2 control, obstacle avoidance, ball following</td></tr>
 <tr><td>Battery</td><td>Ready-made 11.1 V pack</td><td>3 × 18650 + BMS + switch</td></tr>
 <tr><td>Hardest idea</td><td>PD control</td><td>Distributed software (ROS 2)</td></tr>

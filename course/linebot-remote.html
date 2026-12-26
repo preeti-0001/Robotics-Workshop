@@ -25,8 +25,8 @@
   </div>
   <button type="button" class="startbtn" data-start>▶ Start mission</button>
 </div>
-<div class="briefing"><div class="br-tag">Mission briefing</div><p>Drive LineBot by tilting your hand. A NodeMCU with an IMU in your hand reads the tilt and beams a command letter by radio to the second NodeMCU on the robot. Wire the remote in the mini-game first.</p></div>
-<div class="missions" data-level="L3"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 190 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="L3-wire" data-xp="30" disabled><span class="mtext">Wire the remote in the mini-game<span class="auto">auto: complete the game</span></span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-tx" data-xp="30"><span class="mtext">Upload sketch 04 to the remote and see commands in the Serial Monitor</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-rx" data-xp="30"><span class="mtext">Upload sketch 05 to LineBot's NodeMCU radio</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-drive" data-xp="60"><span class="mtext">Drive LineBot round an obstacle by tilting your hand</span><span class="mxp">+60 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-auto" data-xp="40"><span class="mtext">Press FLASH to hand over to line-following mode (green LED on)</span><span class="mxp">+40 XP</span></label></li></ul></div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Drive LineBot by tilting your hand. A NodeMCU with an IMU in your hand reads the tilt and beams a command letter by radio to the NodeMCU that runs the robot. Wire the remote in the mini-game first.</p></div>
+<div class="missions" data-level="L3"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/5 · 190 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="L3-wire" data-xp="30" disabled><span class="mtext">Wire the remote in the mini-game<span class="auto">auto: complete the game</span></span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-tx" data-xp="30"><span class="mtext">Upload sketch 04 to the remote and see commands in the Serial Monitor</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-rx" data-xp="30"><span class="mtext">Power LineBot (sketch 13), wheels in the air, and see the wheels answer the remote</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-drive" data-xp="60"><span class="mtext">Drive LineBot round an obstacle by tilting your hand</span><span class="mxp">+60 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="L3-auto" data-xp="40"><span class="mtext">Press FLASH to hand over to line-following mode</span><span class="mxp">+40 XP</span></label></li></ul></div>
 <nav class="onpage" aria-label="On this page"></nav>
 <section class="game" id="wiring">
 <h2>Mini-game · Wire the remote</h2>
@@ -34,10 +34,10 @@
 <b>Guided</b> mode names both pins; <b>Engineer</b> mode only tells you what the wire is for. Beat your best time!</p>
 <div class="wiregame" data-game="wiring"><script type="application/json">{"id": "wg-remote", "mission": "L3-wire", "robot": "Gesture remote", "w": 1000, "h": 340, "comps": [{"id": "node", "name": "NodeMCU (remote)", "x": 160, "y": 100, "w": 220, "color": "#0f172a", "pins": [{"id": "v33", "label": "3V3", "side": "right"}, {"id": "gnd", "label": "GND", "side": "right"}, {"id": "d1", "label": "D1", "side": "right"}, {"id": "d2", "label": "D2", "side": "right"}], "img": "img/nodemcu.jpg"}, {"id": "imu", "name": "MPU-6050", "x": 620, "y": 100, "w": 200, "color": "#4338ca", "pins": [{"id": "vcc", "label": "VCC", "side": "left"}, {"id": "gnd", "label": "GND", "side": "left"}, {"id": "scl", "label": "SCL", "side": "left"}, {"id": "sda", "label": "SDA", "side": "left"}], "img": "img/mpu6050.jpg"}], "stages": [{"name": "Hand controller", "icon": "✋", "wires": [{"a": "node.v33", "b": "imu.vcc", "color": "#7c3aed", "desc": "IMU power from 3.3 V"}, {"a": "node.gnd", "b": "imu.gnd", "color": "#0f172a", "desc": "Common ground"}, {"a": "node.d2", "b": "imu.sda", "color": "#2563eb", "desc": "I²C data (the code says Wire.begin(D2, D1))"}, {"a": "node.d1", "b": "imu.scl", "color": "#0891b2", "desc": "I²C clock"}]}]}</script></div>
 </section>
-<div class="partstrip"><b>LineBot parts:</b> <a href="parts-codex.html#c-uno" class="pchip"><img src="img/uno.jpg" alt="">Arduino UNO</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ir" class="pchip"><img src="img/ir-hw201.jpg" alt="">HW-201 IR sensor × 3</a><a href="parts-codex.html#c-esp8266" class="pchip"><img src="img/nodemcu.jpg" alt="">NodeMCU ESP8266</a><a href="parts-codex.html#c-battery" class="pchip"><img src="img/battery-pack-11v.jpg" alt="">11.1 V Li-ion pack</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/leds.jpg" alt="">Green + red LED, 2 × 1 kΩ</a><a href="parts-codex.html#c-proto" class="pchip"><img src="img/breadboard.jpg" alt="">Breadboard rail strip</a></div>
+<div class="partstrip"><b>LineBot parts:</b> <a href="parts-codex.html#c-esp8266" class="pchip"><img src="img/nodemcu.jpg" alt="">NodeMCU ESP8266</a><a href="parts-codex.html#c-l298n" class="pchip"><img src="img/l298n.jpg" alt="">L298N motor driver</a><a href="parts-codex.html#c-ir" class="pchip"><img src="img/ir-hw201.jpg" alt="">HW-201 IR sensor × 3</a><a href="parts-codex.html#c-battery" class="pchip"><img src="img/battery-pack-11v.jpg" alt="">11.1 V Li-ion pack</a></div>
 <section id="remote">
 <h2>Gesture remote for LineBot <span class="pill c">2 × NodeMCU + IMU</span></h2>
-<p class="kicker">Tilt your hand to drive. This builds on the ESP-NOW code already in <code>projects/transmitter</code>, but the remote now sends one command letter, which LineBot's UNO understands.</p>
+<p class="kicker">Tilt your hand to drive. This builds on the ESP-NOW code already in <code>projects/transmitter</code>, but the remote now sends one command letter, which LineBot's NodeMCU understands.</p>
 
 <figure class="figure">
 <svg viewBox="0 0 980 300" role="img" aria-label="Gesture remote wiring and the radio chain to LineBot">
@@ -62,12 +62,12 @@
   <text x="580" y="175" fill="#c2410c" text-anchor="middle">'F' 'B' 'L' 'R' 'S' 'A'</text>
   <rect x="660" y="70" width="130" height="130" rx="8" fill="#0f172a"/>
   <text x="725" y="130" fill="#fff" font-weight="800" text-anchor="middle">NodeMCU</text><text x="725" y="148" fill="#94a3b8" text-anchor="middle">on LineBot</text>
-  <path d="M790 135 H840" stroke="#f43f5e" stroke-width="4"/><text x="815" y="125" text-anchor="middle" font-weight="700">D4 → D12</text>
-  <rect x="840" y="70" width="120" height="130" rx="8" fill="#1d4ed8"/>
-  <text x="900" y="130" fill="#fff" font-weight="800" text-anchor="middle">UNO</text><text x="900" y="148" fill="#bfdbfe" text-anchor="middle">drives motors</text>
+  <path d="M790 135 H850" stroke="#16a34a" stroke-width="4"/><text x="820" y="125" text-anchor="middle" font-weight="700" font-size="10">6 wires</text>
+  <rect x="850" y="70" width="110" height="130" rx="8" fill="#dc2626"/>
+  <text x="905" y="130" fill="#fff" font-weight="800" text-anchor="middle">L298N</text><text x="905" y="148" fill="#fecaca" text-anchor="middle">drives motors</text>
   </g>
 </svg>
-<figcaption>Left: the remote (4 wires). Right: the command path, remote → radio → NodeMCU on LineBot → serial → UNO.</figcaption>
+<figcaption>Left: the remote (4 wires). Right: the command path, remote → radio → NodeMCU on LineBot → L298N → motors.</figcaption>
 </figure>
 
 <div class="grid g2">
@@ -156,59 +156,10 @@ void loop() {
   Serial.printf("pitch %6.1f  roll %6.1f  -&gt; %c\n", pitch, roll, msg.cmd);
   delay(50);                       // 20 messages per second
 }</code></pre></div>
-<h3>Radio firmware (NodeMCU on LineBot)</h3>
-<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/05_linebot_radio/05_linebot_radio.ino</span><span class="codeacts"><a href="code/05_linebot_radio/05_linebot_radio.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// LineBot radio - NodeMCU ESP8266 mounted on LineBot
-// Receives ESP-NOW messages from the gesture remote and forwards the command
-// letter to the Arduino UNO over a one-way serial link.
-//
-// Wiring: NodeMCU D4 (Serial1 TX) -&gt; UNO D12
-//         NodeMCU VIN -&gt; L298N 5V,  NodeMCU GND -&gt; common GND
-// Serial1 on the ESP8266 can only transmit, on GPIO2 = D4. That is all we need,
-// and it keeps the USB Serial port free for debugging.
-
-#include &lt;ESP8266WiFi.h&gt;
-#include &lt;espnow.h&gt;
-
-typedef struct { char cmd; } RemoteMsg;   // must match the remote
-
-volatile char lastCmd = 'S';
-volatile bool fresh = false;
-
-void onDataRecv(uint8_t *mac, uint8_t *data, uint8_t len) {
-  if (len == sizeof(RemoteMsg)) {
-    lastCmd = ((RemoteMsg *)data)-&gt;cmd;
-    fresh = true;
-  }
-}
-
-void setup() {
-  Serial.begin(115200);     // USB debug
-  Serial1.begin(9600);      // to the UNO (D4 -&gt; D12)
-
-  WiFi.mode(WIFI_STA);
-  WiFi.disconnect();
-  Serial.print("LineBot radio MAC: ");
-  Serial.println(WiFi.macAddress());
-
-  if (esp_now_init() != 0) {
-    Serial.println("ESP-NOW init failed");
-    while (true) delay(100);
-  }
-  esp_now_set_self_role(ESP_NOW_ROLE_SLAVE);
-  esp_now_register_recv_cb(onDataRecv);
-  Serial.println("Waiting for the gesture remote...");
-}
-
-void loop() {
-  if (fresh) {
-    fresh = false;
-    char c = lastCmd;
-    Serial1.write(c);       // forward to the UNO
-    Serial.println(c);
-  }
-}</code></pre></div>
-<div class="callout tip"><p><b>Test in stages.</b> (1) Open the remote's Serial Monitor and tilt it: you should see the letters change. (2) Open the radio's Serial Monitor: the same letters should arrive. (3) Connect D4 → D12 and power LineBot: the robot obeys. If several teams broadcast in one room, put the receiver's MAC address (printed at boot) into <code>receiverMAC</code>.</p></div>
-<div class="callout note"><p><b>Safety built in:</b> if the remote goes out of range or its battery dies, the UNO gets no commands for 500 ms and stops the motors. That's the same “dead-man” idea as in <code>projects/car_test/serial_test</code>.</p></div>
+<h3>Receiver (already on LineBot)</h3>
+<p>You have nothing new to upload to the robot. <a href="linebot-build.html">Sketch 13</a> already listens for the remote.</p>
+<div class="callout tip"><p><b>Test in stages.</b> (1) Open the remote's Serial Monitor and tilt it: you should see the letters change. (2) Lift LineBot, power it and tilt the remote: its wheels should follow. (3) Put it on the floor and drive. If several teams broadcast in one room, put your LineBot's MAC address (sketch 13 prints it at boot) into <code>receiverMAC</code> in sketch 04.</p></div>
+<div class="callout note"><p><b>Safety built in:</b> if the remote goes out of range or its battery dies, LineBot gets no commands for 500 ms and stops the motors. In line-following mode it keeps following the line, so keep a hand near the DC plug. That's the same “dead-man” idea as in <code>projects/car_test/serial_test</code>.</p></div>
 </section>
 <details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
 <li><b>ESP-NOW</b> sends vendor-specific 802.11 action frames, up to 250 bytes, with no access point and no IP stack, so latency is a few milliseconds. Both ends must be on the same WiFi channel.</li>

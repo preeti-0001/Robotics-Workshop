@@ -37,7 +37,7 @@ void loop() {                // runs FOREVER, over and over
   digitalWrite(LED, LOW);
   delay(500);
 }</code></pre>
-<div class="callout tip"><p><b>Next step, a real circuit:</b> put a green LED on the breadboard. Long leg → a 1 kΩ resistor → UNO <b>D2</b>, short leg → <b>GND</b>. Change <code>LED = 13</code> to <code>LED = 2</code> and upload. If it stays dark, turn the LED round. This is exactly LineBot's status LED (see the <a href="#c-proto">breadboard card</a>).</p></div>
+<div class="callout tip"><p><b>Next step, a real circuit:</b> put a green LED on the breadboard. Long leg → a 1 kΩ resistor → UNO <b>D2</b>, short leg → <b>GND</b>. Change <code>LED = 13</code> to <code>LED = 2</code> and upload. If it stays dark, turn the LED round. See the <a href="#c-proto">breadboard card</a> for how the holes connect.</p></div>
 </div>
 <div class="card">
 <h4>The core vocabulary</h4>
@@ -99,7 +99,8 @@ void setup() {
 <p>The IMU talks over I²C: <b>SDA</b> (data) and <b>SCL</b> (clock), shared by many devices, each with an address (MPU = 0x68). You write a register number, then read bytes back. Sketch 07 does exactly this with the <code>Wire</code> library, with no extra libraries needed.</p>
 
 <h3>Your first labs</h3>
-<p>Sketch 01 reads the line sensors. It's the first thing to run on Day 1, before any motors move.</p>
+<p>Sketch 01 reads the line sensors. It's the first thing to run on Day 1, before any motors move. This lab uses the <b>UNO</b> with the sensors on <b>5 V</b>. LineBot itself uses a NodeMCU, so there they move to <b>3V3</b>.</p>
+<div class="callout tip"><p><b>UNO not uploading?</b> You can skip it. Wire the sensors to a NodeMCU as shown in <a href="#linebot-wires">LineBot, wire by wire</a> (3V3, GND, D5, D6, D7) and use sketch 12 on USB power.</p></div>
 <!--CODE:01_ir_sensor_test/01_ir_sensor_test.ino-->
 </section>
 
@@ -118,8 +119,8 @@ void setup() {
   <rect x="405" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="457" y="95" text-anchor="middle" font-weight="700">H-bridges</text><text x="457" y="115" text-anchor="middle" font-size="12" fill="#475569">~2 V drop</text><text x="457" y="140" text-anchor="middle" font-size="12" fill="#475569">→ motors ~9 V</text>
   <rect x="520" y="65" width="105" height="105" rx="8" fill="#fff" opacity=".95"/><text x="572" y="95" text-anchor="middle" font-weight="700">78M05</text><text x="572" y="115" text-anchor="middle" font-size="12" fill="#475569">regulator</text><text x="572" y="140" text-anchor="middle" font-size="12" fill="#475569">5V-EN jumper ON</text>
   <rect x="700" y="25" width="120" height="60" rx="10" fill="#fef3c7" stroke="#ca8a04"/><text x="760" y="60" text-anchor="middle" font-weight="700">2 × motors</text>
-  <rect x="700" y="120" width="250" height="65" rx="10" fill="#111827"/><text x="825" y="148" fill="#fff" font-weight="700" text-anchor="middle">UNO 5V pin / ESP32 V5 (VIN)</text><text x="825" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle">(+ NodeMCU VIN, servo, HC-SR04)</text>
-  <rect x="700" y="235" width="250" height="65" rx="10" fill="#4338ca"/><text x="825" y="263" fill="#fff" font-weight="700" text-anchor="middle">3.3 V (ESP onboard regulator)</text><text x="825" y="285" fill="#c7d2fe" font-size="12" text-anchor="middle">IMU, IR sensors on ESP32</text>
+  <rect x="700" y="120" width="250" height="65" rx="10" fill="#111827"/><text x="825" y="148" fill="#fff" font-weight="700" text-anchor="middle">NodeMCU VIN / ESP32 V5 (VIN)</text><text x="825" y="170" fill="#cbd5e1" font-size="12" text-anchor="middle">(+ servo and HC-SR04 on ROSBot)</text>
+  <rect x="700" y="235" width="250" height="65" rx="10" fill="#4338ca"/><text x="825" y="263" fill="#fff" font-weight="700" text-anchor="middle">3.3 V (ESP onboard regulator)</text><text x="825" y="285" fill="#c7d2fe" font-size="12" text-anchor="middle">IMU, IR sensors</text>
   <path d="M180 80 H226" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/>
   <path d="M330 80 H386" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="358" y="70" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">12V</text>
   <path d="M640 55 H696" stroke="#dc2626" stroke-width="4" marker-end="url(#arP)"/><text x="668" y="45" text-anchor="middle" font-size="12">OUT1–4</text>
@@ -137,13 +138,13 @@ void setup() {
 <div class="card"><h4>Rules</h4><ol>
 <li>Battery <b>+</b> (BMS P+/B+) → switch → L298N <b>12V</b> terminal. Nothing else touches raw battery voltage.</li>
 <li>Battery <b>−</b> (BMS <b>P−</b>) → L298N <b>GND</b>. Every other GND joins here.</li>
-<li>L298N <b>5V</b> terminal → UNO <b>5V</b> pin (not VIN, not the barrel jack) or ESP32 <b>V5</b>/NodeMCU <b>VIN</b>.</li>
+<li>L298N <b>5V</b> terminal → NodeMCU <b>VIN</b> (LineBot) or ESP32 <b>V5</b> (ROSBot). Never to a 3V3 pin.</li>
 <li>Leave the <b>5V-EN</b> jumper on. Battery ≤ 12.6 V is fine for the regulator.</li>
 <li>Sensors on an ESP get <b>3.3 V</b>, except the HC-SR04 and servo, which need 5 V.</li>
 </ol></div>
 <div class="card"><h4>Is it OK to plug in USB while the battery is on?</h4>
-<p>Yes, for uploading code. The ESP boards have a diode between USB and VIN, and the UNO switches its USB supply through a transistor, so the two supplies don't fight in a harmful way. Two good habits: <b>lift the wheels</b> before uploading (the new code starts immediately), and when you're only coding, leave the battery switched off.</p>
+<p>Yes, for uploading code. The NodeMCU and ESP32 boards have a diode between USB and VIN, so the two supplies don't fight in a harmful way. Two good habits: <b>lift the wheels</b> before uploading (the new code starts immediately), and when you're only coding, leave the battery switched off.</p>
 <h4>5 V budget</h4>
-<p>The 78M05 gives ~500 mA. UNO (~50 mA) + 3 IR (~60 mA) + NodeMCU (~80 mA, peaks 300) fits. ESP32 (~150 mA, WiFi peaks 300+) + servo (150–650 mA) is <b>tight</b>, so add the 470 µF capacitor and avoid stalling the servo.</p></div>
+<p>The 78M05 gives ~500 mA. LineBot, with a NodeMCU (~80 mA, peaks 300) + 3 IR (~60 mA), fits. ESP32 (~150 mA, WiFi peaks 300+) + servo (150–650 mA) is <b>tight</b>, so add the 470 µF capacitor and avoid stalling the servo.</p></div>
 </div>
 </section>
