@@ -3,7 +3,7 @@
 <package format="3">
   <name>workshop_bot</name>
   <version>0.1.0</version>
-  <description>ROS 2 nodes for the 5-day robotics workshop: talker/listener, wanderer, ball tracker</description>
+  <description>ROS 2 nodes for the 5-day robotics workshop: talker/listener, wanderer, ball tracker, voice</description>
   <maintainer email="workshop@example.com">Workshop</maintainer>
   <license>MIT</license>
 

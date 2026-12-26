@@ -263,6 +263,7 @@ h2{font-size:28px}
 .node .lbl{font-size:12.5px; font-weight:700; text-align:center; line-height:1.2; margin-top:5px; background:rgba(255,255,255,.85); padding:1px 6px; border-radius:6px}
 .node .st{font-size:11px; color:var(--soft); min-height:14px}
 .node.t-base .disc{border-color:#99f6e4} .node.t-line .disc{border-color:#fed7aa} .node.t-ros .disc{border-color:#c7d2fe} .node.t-final .disc{border-color:#fde68a}
+.node.optional .disc{border-style:dashed}
 .node.later .disc{filter:grayscale(1); opacity:.6}
 .node.ready .disc{border-color:#f97316; animation:glow 1.8s ease-in-out infinite}
 .node.prog .disc{border-color:#8b5cf6; background:conic-gradient(#ddd6fe var(--p,0%), #fff 0)}

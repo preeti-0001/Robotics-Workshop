@@ -1,0 +1,130 @@
+<section id="speaker">
+<h2>Give ROSBot a voice <span class="pill c">optional side quest</span></h2>
+<p class="kicker">A portable speaker with a snapped-off charging port usually ends up in the bin, although everything else in it still works. Here you rescue one and use it to make ROSBot beep like a car's parking sensor. Don't have a broken speaker? Skip this level. Nothing else in the course depends on it.</p>
+
+<h3>What came out of the speaker</h3>
+<div class="photos">
+<figure class="photo"><img src="img/speaker-parts.jpg" alt="Speaker driver, green control board, orange lithium cell and a loose charging port on a desk" loading="lazy"><figcaption>The rescued parts, still plugged together and working</figcaption></figure>
+<figure class="photo"><img src="img/speaker-board.jpg" alt="Close-up of the control board with buttons, USB-A socket, capacitor and power switch" loading="lazy"><figcaption>The control board. The charging port used to sit on the lower edge, between the USB-A socket and the power switch.</figcaption></figure>
+<figure class="photo"><img src="img/speaker-port.jpg" alt="The broken-off micro-USB charging port" loading="lazy"><figcaption>The torn-off port. The pink patches look like copper pulled off the board.</figcaption></figure>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Part</th><th>What it does</th><th>Use it for</th></tr>
+<tr><td><b>Speaker driver</b> (round, big magnet)</td><td>A coil pushes a cone to make sound. It needs an amplifier.</td><td>Both routes</td></tr>
+<tr><td><b>Control board</b></td><td>Plays the music, amplifies it, and handles the buttons and power switch</td><td>Route A. Keep it in one piece.</td></tr>
+<tr><td><b>Orange cell</b> (red plug)</td><td>One lithium-ion cell, about 3.7 V</td><td>Powering the speaker's own board only</td></tr>
+<tr><td><b>USB-A socket</b></td><td>Reads music from a pen drive</td><td>Testing the sound. It is not a charging input.</td></tr>
+<tr><td><b>Broken port</b></td><td>Used to bring in 5 V for charging</td><td>Recycling</td></tr>
+</table></div>
+
+<h3>Charge it safely first</h3>
+<p>The speaker works today, but without its port the cell can't recharge. Solve that before you build anything on top.</p>
+<div class="callout danger"><p><b>Never do these:</b></p><ul>
+<li>Never connect 5 V, a phone charger or the robot's 5 V rail straight to the cell. Lithium cells need a charger that stops at 4.2 V, or they can catch fire.</li>
+<li>Never add this cell to ROSBot's 3 × 18650 pack. Cells in a pack must match.</li>
+<li>Never solder onto the cell itself. Use the wires it already has.</li>
+<li>Don't use or charge a cell that is dented, swollen, leaking, hot, or below 2.5 V. Take it to battery recycling.</li>
+</ul></div>
+<ol class="steps">
+<li><b>Look and measure.</b> Slide the power switch off and pull out the red battery plug. Check the cell's wrapper for damage. With a multimeter on DC volts, a healthy cell reads between <b>3.0 V and 4.2 V</b>.</li>
+<li><b>Cover the scar.</b> Look for loose copper where the port was and make sure no two pads touch. Put a piece of insulating tape over it.</li>
+<li><b>Add a charger outside the board.</b> Use a <b>TP4056 module with protection</b> (the version with <b>OUT+ / OUT−</b> pads as well as B+ / B−). Cell red → <b>B+</b>, cell black → <b>B−</b>, then <b>OUT+ / OUT−</b> → the board's battery plug, red to red. Check polarity with the multimeter before plugging in, because a reversed cell destroys the module.</li>
+<li><b>Check the charging current.</b> These modules usually charge at 1 A. That suits a cell marked 1000 mAh or more. For a smaller or unmarked cell, ask your instructor to change the module's current-setting resistor.</li>
+<li><b>Charge with the speaker switched off</b>, on a surface that can't burn, while somebody is watching. Stop if the cell gets hot.</li>
+</ol>
+<div class="callout note"><p><b>Why not solder the port back on?</b> You can try if all its pads are still on the board. If the copper came off with the port, there is nothing left to solder to, and a bad repair on a charging circuit is a fire risk. The external charger avoids the damaged area.</p></div>
+
+<h3>Pick your route</h3>
+<div class="grid g2">
+<div class="card"><h4>Route A · Ride-along speaker (start here)</h4>
+<p>Keep the speaker whole and strap it to ROSBot. The laptop sends it sound over Bluetooth, and a ROS 2 node decides what to play.</p>
+<p><b>Needs:</b> a speaker with Bluetooth, and a finished <a href="rosbot-microros.html">micro-ROS level</a>.<br><b>New wires on the robot:</b> none.</p></div>
+<div class="card"><h4>Route B · Transplant the driver</h4>
+<p>Take only the round speaker and let the ESP32 make the sound itself through a small amplifier. No laptop needed.</p>
+<p><b>Needs:</b> a <b>MAX98357A I²S amplifier board</b>, and a finished <a href="rosbot-build.html">sensors level</a>.<br><b>New wires on the robot:</b> 5, plus the speaker.</p></div>
+</div>
+<div class="callout tip"><p><b>Does yours have Bluetooth?</b> Switch it on and search for new devices on your phone. If nothing appears, plug in a pen drive with an MP3 file to check that the sound works, then use Route B.</p></div>
+
+<h3>Mount it on the robot</h3>
+<ul>
+<li>Put the speaker near the <b>back, over the caster</b>, facing up or backwards. It is heavy, so keep it low.</li>
+<li>Keep it away from the <b>IMU</b>, which picks up vibration. Loose screws also jump onto the magnet.</li>
+<li>Hold everything with foam tape and zip ties. Don't drill near the cell or squeeze it with a zip tie.</li>
+<li>Drive slowly for a minute and check that the robot still goes straight and nothing touches the wheels.</li>
+</ul>
+
+<h3>Route A: a voice over ROS 2</h3>
+<figure class="figure">
+<svg viewBox="0 0 960 170" role="img" aria-label="ESP32 sends distance to the voice node on the laptop, which plays beeps over Bluetooth on the speaker riding on ROSBot">
+  <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+  <rect x="20" y="40" width="210" height="90" rx="12" fill="#111827"/><text x="125" y="80" fill="#fff" font-weight="800" font-size="15">ESP32 on ROSBot</text><text x="125" y="102" fill="#cbd5e1">measures the distance</text>
+  <path d="M232 85 H372" stroke="#334155" stroke-width="3" marker-end="url(#arS)"/><text x="302" y="72" font-weight="700">/distance</text><text x="302" y="108" font-size="12" fill="#475569">WiFi + agent</text>
+  <rect x="376" y="40" width="210" height="90" rx="12" fill="#4338ca"/><text x="481" y="80" fill="#fff" font-weight="800" font-size="15">voice node</text><text x="481" y="102" fill="#e0e7ff">on the laptop</text>
+  <path d="M588 85 H726" stroke="#334155" stroke-width="3" marker-end="url(#arS)"/><text x="657" y="72" font-weight="700">sound</text><text x="657" y="108" font-size="12" fill="#475569">Bluetooth</text>
+  <rect x="730" y="40" width="210" height="90" rx="12" fill="#0f766e"/><text x="835" y="80" fill="#fff" font-weight="800" font-size="15">rescued speaker</text><text x="835" y="102" fill="#ccfbf1">riding on ROSBot</text>
+  </g>
+</svg>
+<figcaption>The speaker sits on the robot, but the sound comes from the laptop. The ESP32 firmware stays exactly the same.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Pair the speaker</b> with the laptop and choose it as the sound output. If ROS 2 runs in a virtual machine, pair it with the main system; the virtual machine's sound goes there too.</li>
+<li><b>Update the workspace.</b> Copy the new <code>workshop_bot</code> folder into your workspace, then rebuild:
+<pre class="sh" data-lang="bash"><code>cd ~/ros2_ws
+colcon build --packages-select workshop_bot
+source install/setup.bash</code></pre></li>
+<li><b>Start ROSBot</b> with the micro-ROS agent, as in the <a href="#microros">micro-ROS level</a>, then run the voice:
+<pre class="sh" data-lang="bash"><code>ros2 run workshop_bot voice</code></pre></li>
+<li><b>Move your hand towards the ultrasonic sensor.</b> The beeps start at about 80 cm and get faster as you come closer.</li>
+<li><b>Make it talk</b> from another terminal:
+<pre class="sh" data-lang="bash"><code>ros2 topic pub --once /say std_msgs/msg/String "{data: 'Hello, I am ROSBot'}"</code></pre></li>
+<li><b>Combine it.</b> Run the wanderer at the same time. Two nodes now use <code>/distance</code> and neither one knows about the other.</li>
+</ol>
+<details class="code"><summary>The voice node</summary>
+<!--CODE:ros2_ws/src/workshop_bot/workshop_bot/voice.py-->
+</details>
+
+<h3>Route B: the ESP32 makes the sound</h3>
+<div class="callout warn"><p><b>Never connect the speaker straight to an ESP32 pin.</b> A 4 Ω speaker on 3.3 V would try to draw about 0.8 A, and a pin can safely give only a few hundredths of that. The amplifier takes the tiny signal and supplies the big current, just as the L298N does for the motors.</p></div>
+<figure class="figure">
+<svg viewBox="0 0 960 300" role="img" aria-label="Wiring from the ESP32 and power rails to the MAX98357A amplifier and on to the speaker">
+  <g font-size="12">
+  <rect x="40" y="30" width="190" height="130" rx="8" fill="#111827"/><text x="105" y="100" fill="#fff" font-weight="800" font-size="16" text-anchor="middle">ESP32</text>
+  <g fill="#fff" font-weight="700" text-anchor="end"><text x="222" y="59">G16</text><text x="222" y="94">G17</text><text x="222" y="129">G32</text></g>
+  <rect x="40" y="185" width="190" height="90" rx="8" fill="#64748b"/><text x="105" y="235" fill="#fff" font-weight="800" text-anchor="middle">Power rails</text>
+  <g fill="#fff" font-weight="700" text-anchor="end"><text x="222" y="214">+5V</text><text x="222" y="254">GND</text></g>
+  <rect x="450" y="30" width="210" height="245" rx="8" fill="#7c3aed"/><text x="575" y="150" fill="#fff" font-weight="800" font-size="15" text-anchor="middle">MAX98357A</text><text x="575" y="168" fill="#ede9fe" text-anchor="middle">amplifier</text>
+  <g fill="#fff" font-weight="700"><text x="458" y="59">BCLK</text><text x="458" y="94">LRC</text><text x="458" y="129">DIN</text><text x="458" y="214">VIN</text><text x="458" y="254">GND</text><g text-anchor="end"><text x="652" y="124">+</text><text x="652" y="194">−</text></g></g>
+  <path d="M230 55 H450" stroke="#2563eb" stroke-width="4"/><path d="M230 90 H450" stroke="#0891b2" stroke-width="4"/><path d="M230 125 H450" stroke="#db2777" stroke-width="4"/>
+  <path d="M230 210 H450" stroke="#f97316" stroke-width="4"/><path d="M230 250 H450" stroke="#0f172a" stroke-width="4"/>
+  <g text-anchor="middle" fill="#475569"><text x="340" y="48">bit clock</text><text x="340" y="83">left / right clock</text><text x="340" y="118">sound data</text><text x="340" y="203">5 V</text><text x="340" y="243">ground</text></g>
+  <circle cx="835" cy="155" r="72" fill="#334155" stroke="#94a3b8" stroke-width="6"/><circle cx="835" cy="155" r="26" fill="#94a3b8"/><text x="835" y="252" text-anchor="middle" font-weight="800">speaker</text>
+  <path d="M660 120 H771" stroke="#dc2626" stroke-width="4"/><path d="M660 190 H771" stroke="#0f172a" stroke-width="4"/>
+  </g>
+</svg>
+<figcaption>Five wires to the amplifier and two to the speaker. The speaker's black wire goes to the amplifier's − output, <b>not</b> to GND.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Power everything off</b>, then unplug the speaker (white plug) from its old board. Put the old cell and board away. Route B doesn't use them.</li>
+<li><b>Wire the amplifier</b> as in the drawing. The three ESP32 pins it uses (G16, G17 and G32) are free on ROSBot, so nothing from the wiring game moves.</li>
+<li><b>Upload sketch 11.</b> You should hear three rising notes. Then move your hand towards the sensor and listen to the beeps speed up.</li>
+<li><b>Turn it up slowly.</b> Raise <code>VOLUME</code> in small steps. If the ESP32 resets on a beep, the 5 V supply is overloaded: lower the volume again.</li>
+</ol>
+<details class="code"><summary>Sketch 11: parking-sensor beeps</summary>
+<!--CODE:11_speaker_beep/11_speaker_beep.ino-->
+</details>
+<div class="callout note"><p>Sketch 11 is a bench test and replaces the program on the ESP32. Upload sketch 09 or 10 again to drive the robot.</p></div>
+
+<h3>If something goes wrong</h3>
+<div class="tablewrap"><table>
+<tr><th>Symptom</th><th>Try this</th></tr>
+<tr><td>Speaker is dead, or cuts out when loud</td><td>Measure the cell. Below about 3.2 V it needs charging. Then check the red plug.</td></tr>
+<tr><td>Route A: no beeps</td><td>Is the laptop's sound output set to the speaker? Does <code>ros2 topic echo /distance</code> show numbers?</td></tr>
+<tr><td>Route A: beeps lag behind</td><td>Bluetooth adds a short delay. That's normal, so never use the beeps as a safety stop.</td></tr>
+<tr><td>Route A: beeps work but <code>/say</code> is silent</td><td>Run <code>sudo apt install espeak-ng</code> and restart the node.</td></tr>
+<tr><td>Route B: silence</td><td>Check that BCLK, LRC and DIN aren't swapped, and that the amplifier has 5 V.</td></tr>
+<tr><td>Route B: crackling or resets</td><td>Lower <code>VOLUME</code>, shorten the power wires, and add the 470 µF capacitor to the 5 V rail.</td></tr>
+</table></div>
+
+<div class="callout tip"><p><b>Go further:</b> make the wanderer publish to <code>/say</code> when it meets an obstacle • play a victory tune when the ball tracker reaches the ball • for Route B, add a <code>/beep</code> subscriber to sketch 10 so any ROS 2 node can trigger the sound.</p></div>
+</section>

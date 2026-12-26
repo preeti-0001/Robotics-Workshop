@@ -200,6 +200,22 @@ LEVELS = [
 <li><b>Odometry.</b> Integrate x += d·cos θ, y += d·sin θ from encoder distance d and IMU yaw θ, then publish <code>nav_msgs/Odometry</code> and a TF. RViz will draw ROSBot's path.</li>
 <li><b>Next steps.</b> Swap the ultrasonic for a cheap 2D LiDAR and you can run SLAM Toolbox and Nav2, the same stack that runs commercial robots.</li>
 </ul>"""),
+    # ---------------- Optional side quest ----------------
+    dict(id='X1', file='rosbot-speaker.html', track='ros', icon='🔊', title='Speaker rescue',
+         sections=['speaker'], time='2 h', prereq=['R4'], pos=(935, 480), optional=True,
+         badge=('Second Life', '♻️'),
+         briefing="Got a portable speaker with a broken charging port? Don't throw it away. Rescue its working parts, charge its battery safely "
+                  "and give ROSBot a voice that beeps faster as it gets closer to a wall. This level is <b>optional</b>: you can finish the course without it.",
+         missions=[('X1-check', 'Name every rescued part and measure the cell (3.0–4.2 V is healthy)', 20),
+                   ('X1-charge', 'Set up safe charging with a protected TP4056 module (Route A), or store the cell safely (Route B)', 30),
+                   ('X1-mount', 'Mount the speaker on ROSBot, away from the IMU, and check it still drives straight', 20),
+                   ('X1-voice', 'Route A or B: ROSBot beeps faster as a wall gets closer', 60)],
+         engineer="""<ul>
+<li><b>Why a bridge output can't touch GND.</b> The MAX98357A drives both speaker terminals in antiphase (a bridge-tied load), which doubles the voltage swing across the coil and gives up to four times the power of a single-ended output. Grounding either terminal shorts half of the bridge.</li>
+<li><b>Power budget.</b> A few watts of audio from 5 V means current peaks of several hundred mA, on a rail where the L298N's 78M05 already feeds the ESP32 and servo. <code>VOLUME = 0.15</code> cuts the power to about 2 % of full scale (power goes with amplitude squared). For loud audio, add a separate 5 V buck converter.</li>
+<li><b>I²S vs PWM audio.</b> I²S sends 16-bit samples by DMA with its own clocks, so <code>pulseIn()</code> doesn't disturb a playing tone. It also leaves the LEDC channels to the motors and servo.</li>
+<li><b>Latency.</b> Bluetooth audio commonly adds 100–300 ms. At 0.2 m/s ROSBot travels 2–6 cm in that time, so the beep informs people while the 15 cm stop stays in the firmware.</li>
+</ul>"""),
 ]
 
 EXTRAS = [
@@ -209,7 +225,7 @@ EXTRAS = [
 ]
 
 EDGES = [('B1', 'B2'), ('B2', 'B3'), ('B3', 'L1'), ('L1', 'L2'), ('L2', 'L3'), ('L3', 'F'),
-         ('B3', 'R1'), ('R1', 'R2'), ('R2', 'R3'), ('R3', 'R4'), ('R4', 'R5'), ('R5', 'F')]
+         ('B3', 'R1'), ('R1', 'R2'), ('R2', 'R3'), ('R3', 'R4'), ('R4', 'R5'), ('R5', 'F'), ('R4', 'X1')]
 
 TRACKS = {'base': ('Basecamp', 'everyone'), 'line': ('LineBot track', 'Team Line'),
           'ros': ('ROSBot track', 'Team ROS'), 'final': ('Finale', 'everyone')}
@@ -463,7 +479,7 @@ def topbar(active):
 
 def page_shell(title, body, page_id, track, active, extra_head=''):
     data = dict(levels=[dict(id=l['id'], file=l['file'], title=l['title'], icon=l['icon'], track=l['track'],
-                             prereq=l['prereq'], badge=l['badge'],
+                             prereq=l['prereq'], badge=l['badge'], optional=l.get('optional', False),
                              missions=[dict(id=m[0], xp=m[2]) for m in l['missions']]) for l in LEVELS],
                 ranks=RANKS)
     return f'''<!DOCTYPE html>
@@ -567,10 +583,11 @@ def level_page(level, secs, idmap):
     i = LEVELS.index(level)
     tname = TRACKS[level['track']][0]
     lvl_in_track = [l for l in LEVELS if l['track'] == level['track']].index(level) + 1
+    chip = 'Optional side quest' if level.get('optional') else f'{tname} · Level {lvl_in_track}'
     total = sum(m[2] for m in level['missions'])
     hero = f'''<div class="levelhero t-{level['track']}">
   <div class="lh-left">
-    <span class="lh-chip">{tname} · Level {lvl_in_track}</span>
+    <span class="lh-chip">{chip}</span>
     <h1><span class="lh-icon">{level['icon']}</span>{level['title']}</h1>
     <div class="lh-meta"><span>⏱ {level['time']}</span><span>⭐ {total} XP</span><span>🏅 Badge: {level['badge'][1]} {level['badge'][0]}</span></div>
   </div>
@@ -582,7 +599,7 @@ def level_page(level, secs, idmap):
     body_parts = [hero]
     if level.get('game'):
         body_parts.append(game_html(level['game']))
-    if level['track'] in ('line', 'ros') and level['id'] not in ('L1', 'R1') and level['id'] != 'R3':
+    if level['track'] in ('line', 'ros') and level['id'] not in ('L1', 'R1', 'R3', 'X1'):
         robot = level['track']
         chips = ''.join(f'<a href="parts-codex.html#{PARTS[p]["codex"]}" class="pchip">'
                         + (f'<img src="img/{PARTS[p]["img"]}.jpg" alt="">' if 'img' in PARTS[p] else PARTS[p]['icon'])
@@ -603,7 +620,7 @@ def level_page(level, secs, idmap):
     prev = next((l for l in LEVELS if l['id'] == level['prereq'][-1]), None) if level['prereq'] else None
     nav = '<nav class="levelnav">'
     nav += f'<a class="prev" href="{prev["file"]}">← {prev["icon"]} {prev["title"]}</a>' if prev else '<a class="prev" href="index.html">← Map</a>'
-    nav += '<div class="nexts">' + ''.join(f'<a class="next t-{n["track"]}" href="{n["file"]}">Next: {n["icon"]} {n["title"]} →</a>' for n in nxt) + \
+    nav += '<div class="nexts">' + ''.join(f'<a class="next t-{n["track"]}" href="{n["file"]}">{"Optional" if n.get("optional") else "Next"}: {n["icon"]} {n["title"]} →</a>' for n in nxt) + \
            ('' if nxt else '<a class="next" href="index.html">Back to the map 🗺️</a>') + '</div></nav>'
     body_parts.append(nav)
     body = '\n'.join(body_parts)
@@ -627,7 +644,7 @@ def quest_map():
         dx = (x2 - x1) / 2
         paths.append(f'<path class="edge" data-to="{b}" d="M{x1} {y1} C{x1 + dx} {y1} {x2 - dx} {y2} {x2} {y2}"/>')
     nodes = ''.join(
-        f'<a class="node t-{l["track"]}" data-level="{l["id"]}" href="{l["file"]}" style="left:{l["pos"][0] / 10}%;top:{l["pos"][1] / 5.4}%">'
+        f'<a class="node t-{l["track"]}{" optional" if l.get("optional") else ""}" data-level="{l["id"]}" href="{l["file"]}" style="left:{l["pos"][0] / 10}%;top:{l["pos"][1] / 5.4}%">'
         f'<span class="disc">{l["icon"]}</span><span class="lbl">{l["title"]}</span><span class="st"></span></a>' for l in LEVELS)
     return f'''<div class="qmap-wrap"><div class="qmap">
 <svg viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
@@ -645,7 +662,7 @@ def home_page(idmap):
     intro = (SRC / 'home.html').read_text(encoding='utf-8')
     intro = intro.replace('<!--QUESTMAP-->', quest_map())
     log = ''.join(f'<li data-level="{l["id"]}"><a href="{l["file"]}"><span class="li-ico">{l["icon"]}</span>'
-                  f'<span class="li-t"><b>{l["title"]}</b><small>{TRACKS[l["track"]][0]} · {sum(m[2] for m in l["missions"])} XP · {l["time"]}</small></span>'
+                  f'<span class="li-t"><b>{l["title"]}</b><small>{"Optional side quest" if l.get("optional") else TRACKS[l["track"]][0]} · {sum(m[2] for m in l["missions"])} XP · {l["time"]}</small></span>'
                   f'<span class="li-st"></span></a></li>' for l in LEVELS)
     intro = intro.replace('<!--QUESTLOG-->', f'<ol class="questlog">{log}</ol>')
     badges = ''.join(f'<div class="badge" data-badge="{l["id"]}"><span class="medal">{l["badge"][1]}</span><b>{l["badge"][0]}</b><small>{l["title"]}</small></div>' for l in LEVELS)

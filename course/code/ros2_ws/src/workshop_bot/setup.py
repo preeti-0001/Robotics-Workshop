@@ -26,6 +26,7 @@ setup(
             'listener = workshop_bot.listener:main',
             'wanderer = workshop_bot.wanderer:main',
             'ball_tracker = workshop_bot.ball_tracker:main',
+            'voice = workshop_bot.voice:main',
         ],
     },
 )

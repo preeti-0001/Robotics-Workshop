@@ -154,7 +154,7 @@
   }
   function showBadge(lid) {
     var l = LEVEL[lid], nx = nextLevelsOf(lid);
-    var btns = nx.map(function (n) { return '<a class="primary" href="' + n.file + '">Next: ' + n.icon + ' ' + n.title + ' →</a>'; }).join('');
+    var btns = nx.map(function (n) { return '<a class="primary" href="' + n.file + '">' + (n.optional ? 'Optional: ' : 'Next: ') + n.icon + ' ' + n.title + ' →</a>'; }).join('');
     overlay('<div class="modal" role="dialog" aria-label="Badge unlocked"><div class="m-tag">Level cleared · badge unlocked</div>'
       + '<div class="m-medal">' + l.badge[1] + '</div><h3>' + l.badge[0] + '</h3><p>You finished every mission in <b>' + l.title + '</b>. '
       + 'Rank: <b>' + rankOf(totalXP()).name + '</b> · ' + totalXP() + ' XP</p><div class="m-btns">' + btns
@@ -245,7 +245,7 @@
     document.querySelectorAll('.badge[data-badge]').forEach(function (b) { b.classList.toggle('got', levelDone(b.dataset.badge)); });
     var cont = document.querySelector('[data-continue]');
     if (cont && totalXP() > 0) {
-      var nx = DATA.levels.filter(function (l) { var s = levelStatus(l.id); return s === 'prog' || s === 'ready'; })[0];
+      var nx = DATA.levels.filter(function (l) { var s = levelStatus(l.id); return !l.optional && (s === 'prog' || s === 'ready'); })[0];
       if (nx) { cont.href = nx.file; cont.textContent = '▶ Continue: ' + nx.icon + ' ' + nx.title; }
       else { cont.href = '#badges'; cont.textContent = '🏆 Quest complete!'; }
     }

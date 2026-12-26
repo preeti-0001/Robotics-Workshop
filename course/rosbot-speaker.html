@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker rescue · Robot Quest</title>
+<link rel="stylesheet" href="assets/quest.css">
+</head>
+<body data-page="X1" data-track="ros">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🤖</span><span>Robot Quest<small>Build two robots in five days</small></span></a>
+  <nav class="toplinks"><a href="index.html" class="">🗺️ Map</a><a href="linebot-loadout.html" class="">🟧 LineBot</a><a href="rosbot-loadout.html" class="on">🟦 ROSBot</a><a href="parts-codex.html" class="">📖 Parts</a><a href="plan.html" class="">🗓️ Plan</a><a href="help.html" class="">🛟 Help</a></nav>
+  <a class="player" href="index.html#profile" title="Your rank and XP">
+    <span class="rank" data-rank>Rookie</span>
+    <span class="xpbar"><i data-xpfill></i></span>
+    <span class="xp"><b data-xp>0</b> XP</span>
+  </a>
+</header>
+<main class="page">
+<div class="levelhero t-ros">
+  <div class="lh-left">
+    <span class="lh-chip">Optional side quest</span>
+    <h1><span class="lh-icon">🔊</span>Speaker rescue</h1>
+    <div class="lh-meta"><span>⏱ 2 h</span><span>⭐ 130 XP</span><span>🏅 Badge: ♻️ Second Life</span></div>
+  </div>
+  <button type="button" class="startbtn" data-start>▶ Start mission</button>
+</div>
+<div class="briefing"><div class="br-tag">Mission briefing</div><p>Got a portable speaker with a broken charging port? Don't throw it away. Rescue its working parts, charge its battery safely and give ROSBot a voice that beeps faster as it gets closer to a wall. This level is <b>optional</b>: you can finish the course without it.</p></div>
+<div class="missions" data-level="X1"><div class="mhead"><h2>Missions</h2><span class="mprog"><b data-mdone>0</b>/4 · 130 XP</span></div><ul><li><label><input type="checkbox" class="mission" data-mid="X1-check" data-xp="20"><span class="mtext">Name every rescued part and measure the cell (3.0–4.2 V is healthy)</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="X1-charge" data-xp="30"><span class="mtext">Set up safe charging with a protected TP4056 module (Route A), or store the cell safely (Route B)</span><span class="mxp">+30 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="X1-mount" data-xp="20"><span class="mtext">Mount the speaker on ROSBot, away from the IMU, and check it still drives straight</span><span class="mxp">+20 XP</span></label></li><li><label><input type="checkbox" class="mission" data-mid="X1-voice" data-xp="60"><span class="mtext">Route A or B: ROSBot beeps faster as a wall gets closer</span><span class="mxp">+60 XP</span></label></li></ul></div>
+<nav class="onpage" aria-label="On this page"></nav>
+<section id="speaker">
+<h2>Give ROSBot a voice <span class="pill c">optional side quest</span></h2>
+<p class="kicker">A portable speaker with a snapped-off charging port usually ends up in the bin, although everything else in it still works. Here you rescue one and use it to make ROSBot beep like a car's parking sensor. Don't have a broken speaker? Skip this level. Nothing else in the course depends on it.</p>
+
+<h3>What came out of the speaker</h3>
+<div class="photos">
+<figure class="photo"><img src="img/speaker-parts.jpg" alt="Speaker driver, green control board, orange lithium cell and a loose charging port on a desk" loading="lazy"><figcaption>The rescued parts, still plugged together and working</figcaption></figure>
+<figure class="photo"><img src="img/speaker-board.jpg" alt="Close-up of the control board with buttons, USB-A socket, capacitor and power switch" loading="lazy"><figcaption>The control board. The charging port used to sit on the lower edge, between the USB-A socket and the power switch.</figcaption></figure>
+<figure class="photo"><img src="img/speaker-port.jpg" alt="The broken-off micro-USB charging port" loading="lazy"><figcaption>The torn-off port. The pink patches look like copper pulled off the board.</figcaption></figure>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Part</th><th>What it does</th><th>Use it for</th></tr>
+<tr><td><b>Speaker driver</b> (round, big magnet)</td><td>A coil pushes a cone to make sound. It needs an amplifier.</td><td>Both routes</td></tr>
+<tr><td><b>Control board</b></td><td>Plays the music, amplifies it, and handles the buttons and power switch</td><td>Route A. Keep it in one piece.</td></tr>
+<tr><td><b>Orange cell</b> (red plug)</td><td>One lithium-ion cell, about 3.7 V</td><td>Powering the speaker's own board only</td></tr>
+<tr><td><b>USB-A socket</b></td><td>Reads music from a pen drive</td><td>Testing the sound. It is not a charging input.</td></tr>
+<tr><td><b>Broken port</b></td><td>Used to bring in 5 V for charging</td><td>Recycling</td></tr>
+</table></div>
+
+<h3>Charge it safely first</h3>
+<p>The speaker works today, but without its port the cell can't recharge. Solve that before you build anything on top.</p>
+<div class="callout danger"><p><b>Never do these:</b></p><ul>
+<li>Never connect 5 V, a phone charger or the robot's 5 V rail straight to the cell. Lithium cells need a charger that stops at 4.2 V, or they can catch fire.</li>
+<li>Never add this cell to ROSBot's 3 × 18650 pack. Cells in a pack must match.</li>
+<li>Never solder onto the cell itself. Use the wires it already has.</li>
+<li>Don't use or charge a cell that is dented, swollen, leaking, hot, or below 2.5 V. Take it to battery recycling.</li>
+</ul></div>
+<ol class="steps">
+<li><b>Look and measure.</b> Slide the power switch off and pull out the red battery plug. Check the cell's wrapper for damage. With a multimeter on DC volts, a healthy cell reads between <b>3.0 V and 4.2 V</b>.</li>
+<li><b>Cover the scar.</b> Look for loose copper where the port was and make sure no two pads touch. Put a piece of insulating tape over it.</li>
+<li><b>Add a charger outside the board.</b> Use a <b>TP4056 module with protection</b> (the version with <b>OUT+ / OUT−</b> pads as well as B+ / B−). Cell red → <b>B+</b>, cell black → <b>B−</b>, then <b>OUT+ / OUT−</b> → the board's battery plug, red to red. Check polarity with the multimeter before plugging in, because a reversed cell destroys the module.</li>
+<li><b>Check the charging current.</b> These modules usually charge at 1 A. That suits a cell marked 1000 mAh or more. For a smaller or unmarked cell, ask your instructor to change the module's current-setting resistor.</li>
+<li><b>Charge with the speaker switched off</b>, on a surface that can't burn, while somebody is watching. Stop if the cell gets hot.</li>
+</ol>
+<div class="callout note"><p><b>Why not solder the port back on?</b> You can try if all its pads are still on the board. If the copper came off with the port, there is nothing left to solder to, and a bad repair on a charging circuit is a fire risk. The external charger avoids the damaged area.</p></div>
+
+<h3>Pick your route</h3>
+<div class="grid g2">
+<div class="card"><h4>Route A · Ride-along speaker (start here)</h4>
+<p>Keep the speaker whole and strap it to ROSBot. The laptop sends it sound over Bluetooth, and a ROS 2 node decides what to play.</p>
+<p><b>Needs:</b> a speaker with Bluetooth, and a finished <a href="rosbot-microros.html">micro-ROS level</a>.<br><b>New wires on the robot:</b> none.</p></div>
+<div class="card"><h4>Route B · Transplant the driver</h4>
+<p>Take only the round speaker and let the ESP32 make the sound itself through a small amplifier. No laptop needed.</p>
+<p><b>Needs:</b> a <b>MAX98357A I²S amplifier board</b>, and a finished <a href="rosbot-build.html">sensors level</a>.<br><b>New wires on the robot:</b> 5, plus the speaker.</p></div>
+</div>
+<div class="callout tip"><p><b>Does yours have Bluetooth?</b> Switch it on and search for new devices on your phone. If nothing appears, plug in a pen drive with an MP3 file to check that the sound works, then use Route B.</p></div>
+
+<h3>Mount it on the robot</h3>
+<ul>
+<li>Put the speaker near the <b>back, over the caster</b>, facing up or backwards. It is heavy, so keep it low.</li>
+<li>Keep it away from the <b>IMU</b>, which picks up vibration. Loose screws also jump onto the magnet.</li>
+<li>Hold everything with foam tape and zip ties. Don't drill near the cell or squeeze it with a zip tie.</li>
+<li>Drive slowly for a minute and check that the robot still goes straight and nothing touches the wheels.</li>
+</ul>
+
+<h3>Route A: a voice over ROS 2</h3>
+<figure class="figure">
+<svg viewBox="0 0 960 170" role="img" aria-label="ESP32 sends distance to the voice node on the laptop, which plays beeps over Bluetooth on the speaker riding on ROSBot">
+  <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+  <rect x="20" y="40" width="210" height="90" rx="12" fill="#111827"/><text x="125" y="80" fill="#fff" font-weight="800" font-size="15">ESP32 on ROSBot</text><text x="125" y="102" fill="#cbd5e1">measures the distance</text>
+  <path d="M232 85 H372" stroke="#334155" stroke-width="3" marker-end="url(#arS)"/><text x="302" y="72" font-weight="700">/distance</text><text x="302" y="108" font-size="12" fill="#475569">WiFi + agent</text>
+  <rect x="376" y="40" width="210" height="90" rx="12" fill="#4338ca"/><text x="481" y="80" fill="#fff" font-weight="800" font-size="15">voice node</text><text x="481" y="102" fill="#e0e7ff">on the laptop</text>
+  <path d="M588 85 H726" stroke="#334155" stroke-width="3" marker-end="url(#arS)"/><text x="657" y="72" font-weight="700">sound</text><text x="657" y="108" font-size="12" fill="#475569">Bluetooth</text>
+  <rect x="730" y="40" width="210" height="90" rx="12" fill="#0f766e"/><text x="835" y="80" fill="#fff" font-weight="800" font-size="15">rescued speaker</text><text x="835" y="102" fill="#ccfbf1">riding on ROSBot</text>
+  </g>
+</svg>
+<figcaption>The speaker sits on the robot, but the sound comes from the laptop. The ESP32 firmware stays exactly the same.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Pair the speaker</b> with the laptop and choose it as the sound output. If ROS 2 runs in a virtual machine, pair it with the main system; the virtual machine's sound goes there too.</li>
+<li><b>Update the workspace.</b> Copy the new <code>workshop_bot</code> folder into your workspace, then rebuild:
+<pre class="sh" data-lang="bash"><code>cd ~/ros2_ws
+colcon build --packages-select workshop_bot
+source install/setup.bash</code></pre></li>
+<li><b>Start ROSBot</b> with the micro-ROS agent, as in the <a href="rosbot-microros.html#microros">micro-ROS level</a>, then run the voice:
+<pre class="sh" data-lang="bash"><code>ros2 run workshop_bot voice</code></pre></li>
+<li><b>Move your hand towards the ultrasonic sensor.</b> The beeps start at about 80 cm and get faster as you come closer.</li>
+<li><b>Make it talk</b> from another terminal:
+<pre class="sh" data-lang="bash"><code>ros2 topic pub --once /say std_msgs/msg/String "{data: 'Hello, I am ROSBot'}"</code></pre></li>
+<li><b>Combine it.</b> Run the wanderer at the same time. Two nodes now use <code>/distance</code> and neither one knows about the other.</li>
+</ol>
+<details class="code"><summary>The voice node</summary>
+<div class="codeblock" data-lang="python"><div class="codehead"><span class="fname">code/ros2_ws/src/workshop_bot/workshop_bot/voice.py</span><span class="codeacts"><a href="code/ros2_ws/src/workshop_bot/workshop_bot/voice.py" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>"""Side quest - give ROSBot a voice through a rescued Bluetooth speaker.
+
+Plays sound on the laptop's current audio output, so pair the speaker first.
+Beeps faster as /distance (from the ESP32) gets smaller, and speaks any text
+sent to /say. Nothing changes in the robot's firmware.
+
+    ros2 run workshop_bot voice --ros-args -p far:=80.0
+    ros2 topic pub --once /say std_msgs/msg/String "{data: 'Hello, I am ROSBot'}"
+"""
+import math
+import os
+import shutil
+import struct
+import subprocess
+import tempfile
+import wave
+
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32, String
+
+NEAR_CM = 15.0      # the firmware refuses to drive forward closer than this
+
+
+def write_beep(path, hz=1000, seconds=0.12, volume=0.4, rate=44100):
+    """Save one sine beep as a WAV file, with 5 ms fades so it doesn't click."""
+    total, fade = int(rate * seconds), int(rate * 0.005)
+    frames = bytearray()
+    for n in range(total):
+        edge = min(1.0, n / fade, (total - n) / fade)
+        frames += struct.pack('&lt;h', int(32767 * volume * edge * math.sin(2 * math.pi * hz * n / rate)))
+    with wave.open(path, 'wb') as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(rate)
+        f.writeframes(bytes(frames))
+
+
+def beep_period(distance, far):
+    """Seconds between beeps, or None for silence. -1 means "no echo"."""
+    if distance is None or distance &lt; 0 or distance &gt; far:
+        return None
+    closeness = (distance - NEAR_CM) / max(far - NEAR_CM, 1.0)
+    return 0.25 + 0.95 * min(1.0, max(0.0, closeness))
+
+
+def first_installed(*programs):
+    return next((p for p in programs if shutil.which(p)), None)
+
+
+class Voice(Node):
+    def __init__(self):
+        super().__init__('voice')
+        self.declare_parameter('far', 80.0)            # cm, silent beyond this
+        self.player = first_installed('paplay', 'pw-play', 'aplay')
+        self.speaker = first_installed('spd-say', 'espeak-ng', 'espeak')
+        if self.player is None:
+            self.get_logger().error('No audio player found: sudo apt install alsa-utils')
+        if self.speaker is None:
+            self.get_logger().warn('No speech program found: sudo apt install espeak-ng')
+
+        self.beep_file = os.path.join(tempfile.mkdtemp(prefix='rosbot_voice_'), 'beep.wav')
+        write_beep(self.beep_file)
+
+        self.distance = None
+        self.last_reading = 0.0
+        self.last_beep = 0.0
+        self.sound = None                              # the beep that is playing now
+        self.speech = None
+        self.create_subscription(Float32, 'distance', self.on_distance, 10)
+        self.create_subscription(String, 'say', self.on_say, 10)
+        self.create_timer(0.05, self.step)
+        self.get_logger().info('Voice ready - listening to /distance and /say')
+
+    def now(self):
+        return self.get_clock().now().nanoseconds / 1e9
+
+    def on_distance(self, msg):
+        self.distance = msg.data
+        self.last_reading = self.now()
+
+    def on_say(self, msg):
+        if self.speaker is None or not msg.data.strip():
+            return
+        if self.speech and self.speech.poll() is None:
+            self.get_logger().warn('Still talking - skipped a message')
+            return
+        # "--" stops text that starts with a dash from being read as an option
+        self.speech = subprocess.Popen([self.speaker, '--', msg.data])
+
+    def step(self):
+        now = self.now()
+        if self.player is None or now - self.last_reading &gt; 1.0:
+            return                                     # robot is silent: so are we
+        period = beep_period(self.distance, self.get_parameter('far').value)
+        if period is None or now - self.last_beep &lt; period:
+            return
+        if self.sound and self.sound.poll() is None:
+            return                                     # previous beep still playing
+        self.sound = subprocess.Popen([self.player, self.beep_file])
+        self.last_beep = now
+
+
+def main():
+    rclpy.init()
+    node = Voice()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        shutil.rmtree(os.path.dirname(node.beep_file), ignore_errors=True)
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+</details>
+
+<h3>Route B: the ESP32 makes the sound</h3>
+<div class="callout warn"><p><b>Never connect the speaker straight to an ESP32 pin.</b> A 4 Ω speaker on 3.3 V would try to draw about 0.8 A, and a pin can safely give only a few hundredths of that. The amplifier takes the tiny signal and supplies the big current, just as the L298N does for the motors.</p></div>
+<figure class="figure">
+<svg viewBox="0 0 960 300" role="img" aria-label="Wiring from the ESP32 and power rails to the MAX98357A amplifier and on to the speaker">
+  <g font-size="12">
+  <rect x="40" y="30" width="190" height="130" rx="8" fill="#111827"/><text x="105" y="100" fill="#fff" font-weight="800" font-size="16" text-anchor="middle">ESP32</text>
+  <g fill="#fff" font-weight="700" text-anchor="end"><text x="222" y="59">G16</text><text x="222" y="94">G17</text><text x="222" y="129">G32</text></g>
+  <rect x="40" y="185" width="190" height="90" rx="8" fill="#64748b"/><text x="105" y="235" fill="#fff" font-weight="800" text-anchor="middle">Power rails</text>
+  <g fill="#fff" font-weight="700" text-anchor="end"><text x="222" y="214">+5V</text><text x="222" y="254">GND</text></g>
+  <rect x="450" y="30" width="210" height="245" rx="8" fill="#7c3aed"/><text x="575" y="150" fill="#fff" font-weight="800" font-size="15" text-anchor="middle">MAX98357A</text><text x="575" y="168" fill="#ede9fe" text-anchor="middle">amplifier</text>
+  <g fill="#fff" font-weight="700"><text x="458" y="59">BCLK</text><text x="458" y="94">LRC</text><text x="458" y="129">DIN</text><text x="458" y="214">VIN</text><text x="458" y="254">GND</text><g text-anchor="end"><text x="652" y="124">+</text><text x="652" y="194">−</text></g></g>
+  <path d="M230 55 H450" stroke="#2563eb" stroke-width="4"/><path d="M230 90 H450" stroke="#0891b2" stroke-width="4"/><path d="M230 125 H450" stroke="#db2777" stroke-width="4"/>
+  <path d="M230 210 H450" stroke="#f97316" stroke-width="4"/><path d="M230 250 H450" stroke="#0f172a" stroke-width="4"/>
+  <g text-anchor="middle" fill="#475569"><text x="340" y="48">bit clock</text><text x="340" y="83">left / right clock</text><text x="340" y="118">sound data</text><text x="340" y="203">5 V</text><text x="340" y="243">ground</text></g>
+  <circle cx="835" cy="155" r="72" fill="#334155" stroke="#94a3b8" stroke-width="6"/><circle cx="835" cy="155" r="26" fill="#94a3b8"/><text x="835" y="252" text-anchor="middle" font-weight="800">speaker</text>
+  <path d="M660 120 H771" stroke="#dc2626" stroke-width="4"/><path d="M660 190 H771" stroke="#0f172a" stroke-width="4"/>
+  </g>
+</svg>
+<figcaption>Five wires to the amplifier and two to the speaker. The speaker's black wire goes to the amplifier's − output, <b>not</b> to GND.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Power everything off</b>, then unplug the speaker (white plug) from its old board. Put the old cell and board away. Route B doesn't use them.</li>
+<li><b>Wire the amplifier</b> as in the drawing. The three ESP32 pins it uses (G16, G17 and G32) are free on ROSBot, so nothing from the wiring game moves.</li>
+<li><b>Upload sketch 11.</b> You should hear three rising notes. Then move your hand towards the sensor and listen to the beeps speed up.</li>
+<li><b>Turn it up slowly.</b> Raise <code>VOLUME</code> in small steps. If the ESP32 resets on a beep, the 5 V supply is overloaded: lower the volume again.</li>
+</ol>
+<details class="code"><summary>Sketch 11: parking-sensor beeps</summary>
+<div class="codeblock" data-lang="cpp"><div class="codehead"><span class="fname">code/11_speaker_beep/11_speaker_beep.ino</span><span class="codeacts"><a href="code/11_speaker_beep/11_speaker_beep.ino" download>Download</a><button type="button" class="copy">Copy</button></span></div><pre><code>// Side quest - Speaker rescue, route B: ROSBot as a parking sensor (ESP32)
+// The salvaged speaker beeps faster as the ultrasonic sensor gets closer to a wall.
+//
+// Needs a MAX98357A I2S amplifier board between the ESP32 and the speaker.
+// NEVER wire a speaker straight to a GPIO pin.
+//
+// Wiring: amp VIN -&gt; 5V rail, GND -&gt; GND rail, BCLK -&gt; GPIO16, LRC -&gt; GPIO17, DIN -&gt; GPIO32
+//         speaker -&gt; the amp's + and - outputs (neither one goes to GND!)
+//         TRIG 23, ECHO 18 (via divider), as before. The motors stay off.
+
+#include &lt;driver/i2s.h&gt;
+
+const int TRIG = 23, ECHO = 18;
+const int I2S_BCLK = 16, I2S_LRC = 17, I2S_DOUT = 32;
+const int RATE = 16000;                 // audio samples per second
+
+const float VOLUME  = 0.15;             // 0.0 .. 1.0 - start low, the 5 V rail is shared
+const float FAR_CM  = 80.0;             // silent beyond this
+const float NEAR_CM = 15.0;             // fastest beeping from here on
+
+void audioSetup() {
+  i2s_config_t cfg = {};
+  cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
+  cfg.sample_rate = RATE;
+  cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
+  cfg.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
+  cfg.communication_format = I2S_COMM_FORMAT_STAND_I2S;
+  cfg.dma_buf_count = 4;
+  cfg.dma_buf_len = 256;
+  cfg.tx_desc_auto_clear = true;        // play silence when we send nothing
+
+  i2s_pin_config_t pins = {};
+  pins.mck_io_num = I2S_PIN_NO_CHANGE;
+  pins.bck_io_num = I2S_BCLK;
+  pins.ws_io_num = I2S_LRC;
+  pins.data_out_num = I2S_DOUT;
+  pins.data_in_num = I2S_PIN_NO_CHANGE;
+
+  if (i2s_driver_install(I2S_NUM_0, &amp;cfg, 0, NULL) != ESP_OK ||
+      i2s_set_pin(I2S_NUM_0, &amp;pins) != ESP_OK) {
+    Serial.println("I2S setup failed - check the pin numbers");
+    while (true) delay(1000);
+  }
+}
+
+// Play one sine tone. It fades in and out over 5 ms so it doesn't click.
+void beep(float hz, int ms) {
+  const int total = RATE * ms / 1000, fade = RATE * 5 / 1000;
+  int16_t buf[128 * 2];                 // left + right for each sample
+  int n = 0;
+  while (n &lt; total) {
+    int count = min(128, total - n);
+    for (int i = 0; i &lt; count; i++, n++) {
+      float edge = min(1.0f, min(n, total - n) / (float)fade);
+      int16_t s = (int16_t)(sinf(2 * PI * hz * n / RATE) * 32767 * VOLUME * edge);
+      buf[2 * i] = s;
+      buf[2 * i + 1] = s;
+    }
+    size_t written;
+    i2s_write(I2S_NUM_0, buf, count * 2 * sizeof(int16_t), &amp;written, portMAX_DELAY);
+  }
+}
+
+float readDistanceCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  unsigned long t = pulseIn(ECHO, HIGH, 25000UL);
+  if (t == 0) return -1;                // no echo
+  return t * 0.0343 / 2.0;
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  audioSetup();
+  beep(660, 120); beep(880, 120); beep(1320, 180);   // "hello, I'm alive"
+}
+
+void loop() {
+  float d = readDistanceCm();
+  Serial.printf("distance: %.1f cm\n", d);
+  if (d &lt; 0 || d &gt; FAR_CM) { delay(100); return; }   // nothing near: stay quiet
+
+  beep(1000, 60);
+  float closeness = constrain((d - NEAR_CM) / (FAR_CM - NEAR_CM), 0.0f, 1.0f);
+  delay(80 + (int)(closeness * 620));                // near = short gap, far = long gap
+}</code></pre></div>
+</details>
+<div class="callout note"><p>Sketch 11 is a bench test and replaces the program on the ESP32. Upload sketch 09 or 10 again to drive the robot.</p></div>
+
+<h3>If something goes wrong</h3>
+<div class="tablewrap"><table>
+<tr><th>Symptom</th><th>Try this</th></tr>
+<tr><td>Speaker is dead, or cuts out when loud</td><td>Measure the cell. Below about 3.2 V it needs charging. Then check the red plug.</td></tr>
+<tr><td>Route A: no beeps</td><td>Is the laptop's sound output set to the speaker? Does <code>ros2 topic echo /distance</code> show numbers?</td></tr>
+<tr><td>Route A: beeps lag behind</td><td>Bluetooth adds a short delay. That's normal, so never use the beeps as a safety stop.</td></tr>
+<tr><td>Route A: beeps work but <code>/say</code> is silent</td><td>Run <code>sudo apt install espeak-ng</code> and restart the node.</td></tr>
+<tr><td>Route B: silence</td><td>Check that BCLK, LRC and DIN aren't swapped, and that the amplifier has 5 V.</td></tr>
+<tr><td>Route B: crackling or resets</td><td>Lower <code>VOLUME</code>, shorten the power wires, and add the 470 µF capacitor to the 5 V rail.</td></tr>
+</table></div>
+
+<div class="callout tip"><p><b>Go further:</b> make the wanderer publish to <code>/say</code> when it meets an obstacle • play a victory tune when the ball tracker reaches the ball • for Route B, add a <code>/beep</code> subscriber to sketch 10 so any ROS 2 node can trigger the sound.</p></div>
+</section>
+<details class="engineer"><summary><span>🎓 Engineer's corner</span><small>for advanced builders: the deeper why</small></summary><ul>
+<li><b>Why a bridge output can't touch GND.</b> The MAX98357A drives both speaker terminals in antiphase (a bridge-tied load), which doubles the voltage swing across the coil and gives up to four times the power of a single-ended output. Grounding either terminal shorts half of the bridge.</li>
+<li><b>Power budget.</b> A few watts of audio from 5 V means current peaks of several hundred mA, on a rail where the L298N's 78M05 already feeds the ESP32 and servo. <code>VOLUME = 0.15</code> cuts the power to about 2 % of full scale (power goes with amplitude squared). For loud audio, add a separate 5 V buck converter.</li>
+<li><b>I²S vs PWM audio.</b> I²S sends 16-bit samples by DMA with its own clocks, so <code>pulseIn()</code> doesn't disturb a playing tone. It also leaves the LEDC channels to the motors and servo.</li>
+<li><b>Latency.</b> Bluetooth audio commonly adds 100–300 ms. At 0.2 m/s ROSBot travels 2–6 cm in that time, so the beep informs people while the 15 cm stop stays in the firmware.</li>
+</ul></details>
+<nav class="levelnav"><a class="prev" href="rosbot-microros.html">← 🛰️ micro-ROS</a><div class="nexts"><a class="next" href="index.html">Back to the map 🗺️</a></div></nav>
+</main>
+<footer class="sitefoot">Robot Quest · a 5-day robotics workshop · ROS 2 · Arduino · ESP32 · progress is saved in this browser only</footer>
+<script type="application/json" id="quest-data">{"levels": [{"id": "B1", "file": "basecamp-safety.html", "title": "Safety & electricity", "icon": "🛡️", "track": "base", "prereq": [], "badge": ["Safety First", "🛡️"], "optional": false, "missions": [{"id": "B1-rules", "xp": 20}, {"id": "B1-gnd", "xp": 20}, {"id": "B1-div", "xp": 30}, {"id": "B1-pins", "xp": 20}]}, {"id": "B2", "file": "basecamp-arduino.html", "title": "Arduino & power", "icon": "⚡", "track": "base", "prereq": ["B1"], "badge": ["First Spark", "⚡"], "optional": false, "missions": [{"id": "B2-ide", "xp": 20}, {"id": "B2-blink", "xp": 30}, {"id": "B2-led", "xp": 30}, {"id": "B2-ir", "xp": 40}, {"id": "B2-power", "xp": 20}]}, {"id": "B3", "file": "parts-codex.html", "title": "Parts codex", "icon": "📖", "track": "base", "prereq": ["B2"], "badge": ["Collector", "📖"], "optional": false, "missions": [{"id": "B3-match", "xp": 20}, {"id": "B3-ohm", "xp": 20}, {"id": "B3-volt", "xp": 30}]}, {"id": "L1", "file": "linebot-loadout.html", "title": "LineBot: load & wire", "icon": "🧩", "track": "line", "prereq": ["B3"], "badge": ["LineBot Wired", "🔌"], "optional": false, "missions": [{"id": "L1-load", "xp": 40}, {"id": "L1-wire", "xp": 60}, {"id": "L1-mount", "xp": 40}, {"id": "L1-real", "xp": 60}]}, {"id": "L2", "file": "linebot-build.html", "title": "LineBot: build & code", "icon": "🏁", "track": "line", "prereq": ["L1"], "badge": ["Line Master", "🏁"], "optional": false, "missions": [{"id": "L2-motor", "xp": 40}, {"id": "L2-bar", "xp": 30}, {"id": "L2-tune", "xp": 30}, {"id": "L2-lap", "xp": 80}, {"id": "L2-pd", "xp": 50}]}, {"id": "L3", "file": "linebot-remote.html", "title": "Gesture remote", "icon": "✋", "track": "line", "prereq": ["L2"], "badge": ["Jedi Hands", "✋"], "optional": false, "missions": [{"id": "L3-wire", "xp": 30}, {"id": "L3-tx", "xp": 30}, {"id": "L3-rx", "xp": 30}, {"id": "L3-drive", "xp": 60}, {"id": "L3-auto", "xp": 40}]}, {"id": "R1", "file": "rosbot-loadout.html", "title": "ROSBot: load & wire", "icon": "🧩", "track": "ros", "prereq": ["B3"], "badge": ["ROSBot Wired", "🔌"], "optional": false, "missions": [{"id": "R1-load", "xp": 40}, {"id": "R1-wire", "xp": 60}, {"id": "R1-bms", "xp": 40}, {"id": "R1-real", "xp": 60}]}, {"id": "R2", "file": "rosbot-build.html", "title": "ROSBot: sensors", "icon": "📡", "track": "ros", "prereq": ["R1"], "badge": ["Sense Maker", "📡"], "optional": false, "missions": [{"id": "R2-radar", "xp": 40}, {"id": "R2-imu", "xp": 40}, {"id": "R2-enc", "xp": 40}, {"id": "R2-avoid", "xp": 80}]}, {"id": "R3", "file": "ros2-basics.html", "title": "ROS 2 basics", "icon": "🐢", "track": "ros", "prereq": ["B2"], "badge": ["Node Wrangler", "🐢"], "optional": false, "missions": [{"id": "R3-install", "xp": 40}, {"id": "R3-turtle", "xp": 30}, {"id": "R3-graph", "xp": 20}, {"id": "R3-nodes", "xp": 50}]}, {"id": "R4", "file": "rosbot-microros.html", "title": "micro-ROS", "icon": "🛰️", "track": "ros", "prereq": ["R2", "R3"], "badge": ["Connected", "🛰️"], "optional": false, "missions": [{"id": "R4-agent", "xp": 30}, {"id": "R4-flash", "xp": 40}, {"id": "R4-node", "xp": 30}, {"id": "R4-teleop", "xp": 60}, {"id": "R4-servo", "xp": 30}]}, {"id": "R5", "file": "rosbot-vision.html", "title": "Ball vision", "icon": "🟠", "track": "ros", "prereq": ["R4"], "badge": ["Ball Hunter", "🟠"], "optional": false, "missions": [{"id": "R5-hsv", "xp": 40}, {"id": "R5-track", "xp": 60}, {"id": "R5-wander", "xp": 40}]}, {"id": "F", "file": "demo-day.html", "title": "Demo Day", "icon": "🏆", "track": "final", "prereq": ["L2", "R4"], "badge": ["Roboticist", "🏆"], "optional": false, "missions": [{"id": "F-c1", "xp": 50}, {"id": "F-c2", "xp": 50}, {"id": "F-c3", "xp": 50}, {"id": "F-c4", "xp": 50}, {"id": "F-quiz", "xp": 40}]}, {"id": "X1", "file": "rosbot-speaker.html", "title": "Speaker rescue", "icon": "🔊", "track": "ros", "prereq": ["R4"], "badge": ["Second Life", "♻️"], "optional": true, "missions": [{"id": "X1-check", "xp": 20}, {"id": "X1-charge", "xp": 30}, {"id": "X1-mount", "xp": 20}, {"id": "X1-voice", "xp": 60}]}], "ranks": [[0, "Rookie"], [150, "Tinkerer"], [400, "Builder"], [800, "Engineer"], [1300, "Roboticist"], [1800, "ROS Master"]]}</script>
+<script src="assets/quest.js"></script>
+</body>
+</html>
